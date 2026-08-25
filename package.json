@@ -4,7 +4,7 @@
   "description": "Overwatch Atlas — interactive lore timeline",
   "packageManager": "pnpm@11.19.0",
   "engines": {
-    "node": ">=20.11"
+    "node": ">=22.13"
   },
   "scripts": {
     "start": "node scripts/generate-manifest.js && node src/server.js",
