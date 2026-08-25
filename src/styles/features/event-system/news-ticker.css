@@ -1,0 +1,124 @@
+/* ========================================
+   NEWS TICKER
+   ======================================== */
+
+/* News ticker container - top band of footer (headline strip) */
+.news-ticker-container {
+    position: absolute;
+    top: 0;
+    left: 140px; /* Start after Atlas News logo (120px width + 20px margin) */
+    right: 0;
+    height: 75%; /* Match headline strip height */
+    overflow: hidden;
+    display: none; /* Hidden by default, shown when timeline is loaded */
+    z-index: 705; /* Above dock chrome, below Atlas News trapezoid/logo */
+    pointer-events: auto; /* Headlines are interactive (hover + click) */
+    padding: 2px 0; /* Minimal vertical padding to reduce white space */
+}
+
+/* Show ticker when timeline is loaded - but let service control visibility */
+footer.timeline-loaded .news-ticker-container {
+    /* Display controlled by service based on whether headlines exist */
+}
+
+/* News ticker content - scrolling text */
+.news-ticker-content {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    height: 100%;
+    padding: 0 20px;
+    margin: 0; /* Remove any default margins */
+    color: rgba(255, 255, 255, 0.95); /* White on dark blue headline strip (default palette) */
+    font-size: 18px; /* Increased from 14px */
+    font-weight: 700; /* Bolder - increased from 500 */
+    line-height: 0.85; /* Further reduced to decrease vertical spacing */
+    letter-spacing: 0.15em; /* Increased spacing between letters */
+    text-transform: uppercase; /* All caps */
+    will-change: transform; /* Optimize for animation */
+    position: relative; /* Ensure proper positioning */
+}
+
+/* Duplicate content for seamless loop */
+.news-ticker-content-duplicate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden; /* Hide until positioned correctly by JavaScript */
+}
+
+/* Individual ticker items */
+.news-ticker-item {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.news-ticker-item:hover,
+.news-ticker-item:focus-visible {
+    color: var(--accent-primary); /* Blue on default palette, orange on gray palette */
+    text-shadow: 0 0 14px rgba(var(--accent-primary-rgb), 0.25);
+}
+
+/* Separator between headlines */
+.news-ticker-separator {
+    display: inline-block;
+    margin: 0 15px; /* Space between headlines */
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 700; /* Match boldness of headlines */
+    letter-spacing: 0.15em; /* Match letter spacing */
+}
+
+/* Gray palette: white text on gray headline strip */
+body.color-palette-gray .news-ticker-content {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+body.color-palette-gray .news-ticker-separator {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* Crimson palette: white text on dark crimson headline strip */
+body.color-palette-crimson .news-ticker-content {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+body.color-palette-crimson .news-ticker-separator {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .news-ticker-container {
+        left: 120px; /* Adjust for smaller Atlas News logo on mobile (100px + 20px margin) */
+    }
+    
+    .news-ticker-content {
+        font-size: 16px; /* Increased from 12px */
+        padding: 0 15px;
+        letter-spacing: 0.12em; /* Slightly less spacing on mobile */
+    }
+    
+    .news-ticker-separator {
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .news-ticker-container {
+        left: 105px; /* Adjust for smaller Atlas News logo on very small screens (85px + 20px margin) */
+    }
+    
+    .news-ticker-content {
+        font-size: 14px; /* Increased from 11px */
+        padding: 0 10px;
+        letter-spacing: 0.1em; /* Slightly less spacing on very small screens */
+    }
+    
+    .news-ticker-separator {
+        margin: 0 8px;
+    }
+}

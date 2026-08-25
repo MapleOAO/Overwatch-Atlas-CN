@@ -1,0 +1,395 @@
+/* Dialogue Theater — stage overlay (scene + alternating character renders) */
+
+.event-image-overlay.dialogue-theater-stage-overlay {
+    background: #000;
+    pointer-events: auto;
+    cursor: default;
+    overflow: visible;
+}
+
+/* Story overlay defaults imgs to opacity 0 until fade-in; theater stage must stay visible */
+.event-image-overlay.dialogue-theater-stage-overlay img {
+    opacity: 1;
+}
+
+/* Override story overlay defaults — scene fills frame; renders keep aspect ratio */
+.event-image-overlay.dialogue-theater-stage-overlay .dialogue-theater-stage__scene {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.event-image-overlay.dialogue-theater-stage-overlay .dialogue-theater-stage__render {
+    width: auto;
+    height: auto;
+    max-height: var(--stage-render-max-height);
+    max-width: var(--stage-render-max-width);
+    object-fit: contain;
+    object-position: center bottom;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    filter: none;
+}
+
+.event-image-overlay.dialogue-theater-stage-overlay .event-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.dialogue-theater-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: #050a12;
+    --dialogue-box-bottom: clamp(18px, 3vh, 32px);
+    /* Info-panel stage renders — bigger, lower, pulled inward vs list thumbnails */
+    --stage-render-bottom: -25%;
+    --stage-render-bottom-extent: 25%;
+    --stage-render-top-gutter: 2%;
+    /* Base fit height (no head clip) then scale up from the feet */
+    --stage-render-scale: 1.72;
+    --stage-render-max-height: calc(
+        100% + var(--stage-render-bottom-extent) - var(--stage-render-top-gutter)
+    );
+    --stage-render-max-width: min(300%, 3600px);
+    --stage-render-inset-x: 24%;
+}
+
+body:has(#paginationDock) .dialogue-theater-stage {
+    --dialogue-box-bottom: calc(
+        var(--dock-border-img-h, 80px) + clamp(36px, 5.5vh, 64px)
+    );
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .dialogue-theater-stage {
+    --dialogue-box-bottom: clamp(20px, 3.5vh, 36px);
+}
+
+.dialogue-theater-stage__scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    opacity: 1;
+    box-shadow: none;
+}
+
+/* Palette-tinted wash over the scene — transparent top, heavy dark accent bottom (behind renders) */
+.dialogue-theater-stage__scene-gradient,
+.dialogue-theater-list-thumb__scene-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            transparent 38%,
+            rgba(0, 0, 0, 0.52) 72%,
+            rgba(0, 0, 0, 0.82) 100%
+        ),
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            transparent 42%,
+            rgba(var(--accent-primary-rgb), 0.38) 78%,
+            rgba(var(--accent-primary-rgb), 0.72) 100%
+        );
+}
+
+.dialogue-theater-stage__render {
+    position: absolute;
+    bottom: var(--stage-render-bottom, -25%);
+    z-index: 2;
+    opacity: 1;
+    transition:
+        opacity 0.28s ease,
+        transform 0.28s ease;
+}
+
+.dialogue-theater-stage__render--left {
+    left: 0;
+    transform: translateX(calc(-1 * var(--stage-render-inset-x, 24%)))
+        scale(var(--stage-render-scale, 1.72));
+    transform-origin: bottom left;
+}
+
+.dialogue-theater-stage__render--right {
+    right: 0;
+    transform: translateX(var(--stage-render-inset-x, 24%)) scale(var(--stage-render-scale, 1.72));
+    transform-origin: bottom right;
+}
+
+.dialogue-theater-stage__partner-stack {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dialogue-theater-stage__partner-stack[hidden] {
+    display: none !important;
+}
+
+.dialogue-theater-stage__render--partner {
+    right: 0;
+    transform-origin: bottom right;
+    /* Fan slightly inward/left so AND stacks read as a group beside the speaker */
+    transform: translateX(
+            calc(
+                var(--stage-render-inset-x, 24%) -
+                    (var(--partner-stack-from-front, 0) * 4.5%)
+            )
+        )
+        translateY(calc(var(--partner-stack-from-front, 0) * -1.2%))
+        scale(calc(var(--stage-render-scale, 1.72) - (var(--partner-stack-from-front, 0) * 0.04)));
+}
+
+.dialogue-theater-stage__render--speaking {
+    filter: none;
+}
+
+.dialogue-theater-stage__render--left.dialogue-theater-stage__render--speaking {
+    transform: translateX(calc(-1 * var(--stage-render-inset-x, 24%)))
+        scale(calc(var(--stage-render-scale, 1.72) * 1.05));
+}
+
+    .dialogue-theater-stage__render--right.dialogue-theater-stage__render--speaking {
+        transform: translateX(var(--stage-render-inset-x, 24%))
+            scale(calc(var(--stage-render-scale, 1.72) * 1.05));
+    }
+
+    .dialogue-theater-stage__render--partner {
+        transform: translateX(
+                calc(
+                    var(--stage-render-inset-x, 18%) -
+                        (var(--partner-stack-from-front, 0) * 3.5%)
+                )
+            )
+            translateY(calc(var(--partner-stack-from-front, 0) * -1%))
+            scale(calc(var(--stage-render-scale, 1.45) - (var(--partner-stack-from-front, 0) * 0.03)));
+    }
+
+.dialogue-theater-stage__dialogue {
+    position: absolute;
+    left: 50%;
+    bottom: var(--dialogue-box-bottom, clamp(18px, 3vh, 32px));
+    z-index: 4;
+    width: min(840px, 92%);
+    max-width: calc(100% - 20px);
+    padding: 20px 26px 22px;
+    border-radius: 14px;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 12, 22, 0.94) 0%,
+        rgba(4, 10, 18, 0.9) 100%
+    );
+    border: 2px solid rgba(var(--accent-primary-rgb), 0.58);
+    box-shadow:
+        0 14px 44px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(var(--accent-primary-rgb), 0.22),
+        inset 0 1px 0 rgba(var(--accent-primary-rgb), 0.18);
+    transform: translateX(-50%);
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+}
+
+.dialogue-theater-stage__dialogue::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 14px;
+    right: 14px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(
+        90deg,
+        rgba(var(--accent-primary-rgb), 0.15) 0%,
+        rgba(var(--accent-primary-rgb), 0.95) 50%,
+        rgba(var(--accent-primary-rgb), 0.15) 100%
+    );
+}
+
+.dialogue-theater-stage__dialogue-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(var(--accent-primary-rgb), 0.28);
+}
+
+.dialogue-theater-stage__dialogue-icon-wrap {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(var(--accent-primary-rgb), 0.14);
+    border: 1px solid rgba(var(--accent-primary-rgb), 0.42);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialogue-theater-stage__dialogue-icon-wrap--empty {
+    opacity: 0.35;
+}
+
+.dialogue-theater-stage__dialogue-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.dialogue-theater-stage__dialogue-name {
+    font-size: clamp(18px, 2.8vmin, 23px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent-primary);
+    line-height: 1.2;
+    text-shadow: 0 1px 8px rgba(var(--accent-primary-rgb), 0.35);
+}
+
+.dialogue-theater-stage__dialogue-text {
+    margin: 0;
+    font-size: clamp(17px, 2.5vmin, 21px);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.96);
+    white-space: pre-wrap;
+}
+
+.dialogue-theater-stage__dialogue-text .dialogue-theater-subtitle__em {
+    font-style: italic;
+}
+
+.dialogue-theater-stage__dialogue-text .dialogue-theater-subtitle__sfx {
+    font-size: 0.86em;
+    color: rgba(255, 255, 255, 0.55);
+    font-style: normal;
+    font-weight: 400;
+}
+
+.dialogue-theater-stage__dialogue[hidden] {
+    display: none !important;
+}
+
+.dialogue-theater-stage__render[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    /*
+     * Dialogue entries: taller stage strip than story (same formula shape, higher floor/cap + multiplier).
+     * Story: min(max(16:9, 40vh), 52vh) * 1.25 → up to ~65vh portrait.
+     */
+    html:has(#eventSlide.event-slide--dialogue-theater.open) {
+        --event-mobile-image-strip-height: calc(
+            min(
+                max(calc(100vw * 9 / 16), 46vh),
+                52vh
+            ) * 1.35
+        );
+    }
+
+    @media (orientation: portrait) {
+        html:has(#eventSlide.event-slide--dialogue-theater.open) {
+            --event-mobile-image-strip-height: calc(
+                min(
+                    max(calc(100vw * 9 / 16), 52vh),
+                    56vh
+                ) * 1.35
+            );
+        }
+    }
+
+    /*
+     * Theater stage overlay — shares --event-mobile-image-strip-height with #eventSlide.
+     */
+    .event-image-overlay.dialogue-theater-stage-overlay {
+        overflow: hidden !important;
+        background: #050a12;
+    }
+
+    .event-image-overlay.dialogue-theater-stage-overlay .dialogue-theater-stage__scene {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: var(--event-mobile-image-object-position, center 6%) !important;
+    }
+
+    .event-image-overlay.dialogue-theater-stage-overlay .event-image-container,
+    .event-image-overlay.dialogue-theater-stage-overlay .dialogue-theater-stage {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .dialogue-theater-stage {
+        --stage-render-bottom: -53%;
+        --stage-render-bottom-extent: 53%;
+        --stage-render-top-gutter: 0%;
+        --stage-render-scale: 1.09;
+        --stage-render-max-height: calc(
+            100% + var(--stage-render-bottom-extent) - var(--stage-render-top-gutter)
+        );
+        --stage-render-max-width: min(229%, 2230px);
+        --stage-render-inset-x: 38%;
+    }
+
+    @media (orientation: portrait) {
+        .dialogue-theater-stage {
+            --stage-render-bottom: -77%;
+            --stage-render-bottom-extent: 77%;
+            --stage-render-scale: 1.05;
+            --stage-render-inset-x: 34%;
+        }
+    }
+
+    .dialogue-theater-stage__render--left.dialogue-theater-stage__render--speaking {
+        transform: translateX(calc(-1 * var(--stage-render-inset-x, 38%)))
+            scale(calc(var(--stage-render-scale, 1.09) * 1.05));
+    }
+
+    .dialogue-theater-stage__render--right.dialogue-theater-stage__render--speaking {
+        transform: translateX(var(--stage-render-inset-x, 38%))
+            scale(calc(var(--stage-render-scale, 1.09) * 1.05));
+    }
+
+    /* Subtitle box lives in #eventSlide on mobile — hide the stage overlay copy */
+    .dialogue-theater-stage > .dialogue-theater-stage__dialogue {
+        display: none !important;
+    }
+
+    .dialogue-theater-stage__dialogue {
+        width: min(96%, 560px);
+        padding: 16px 18px 18px;
+    }
+
+    .dialogue-theater-stage__dialogue-icon-wrap {
+        width: 56px;
+        height: 56px;
+    }
+
+    /* Beat mobile .event-image-container img { width: 100% !important } */
+    .event-image-overlay.dialogue-theater-stage-overlay .dialogue-theater-stage__render {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: var(--stage-render-max-width) !important;
+        height: auto !important;
+        max-height: var(--stage-render-max-height) !important;
+        object-fit: contain !important;
+    }
+}

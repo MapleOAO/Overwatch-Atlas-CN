@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script>
+    (function () {
+        function mobileLandscapeBlocked() {
+            var w = window.innerWidth;
+            var h = window.innerHeight;
+            if (w <= h) return false;
+            if (Math.min(w, h) > 768) return false;
+            return (
+                (navigator.maxTouchPoints || 0) > 0 ||
+                window.matchMedia('(hover: none) and (pointer: coarse)').matches
+            );
+        }
+        function syncMobilePortraitGateClass() {
+            document.documentElement.classList.toggle(
+                'mobile-landscape-blocked',
+                mobileLandscapeBlocked()
+            );
+        }
+        syncMobilePortraitGateClass();
+        window.addEventListener('resize', syncMobilePortraitGateClass);
+        window.addEventListener('orientationchange', syncMobilePortraitGateClass);
+    })();
+    </script>
+    <script>
+    (function () {
+      var LS_KEY = 'timelineEvents';
+      var STAMP_KEY = 'timelineEventsBundleStamp';
+      function cleanResetParam() {
+        try {
+          var p = new URLSearchParams(location.search);
+          if (p.get('resetTimeline') !== '1') return false;
+          localStorage.removeItem(LS_KEY);
+          localStorage.removeItem(STAMP_KEY);
+          p.delete('resetTimeline');
+          var q = p.toString();
+          history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+          return true;
+        } catch (e) { return false; }
+      }
+      if (cleanResetParam()) return;
+      try {
+        var deploy = document.querySelector('meta[name="timeline-deploy"]');
+        if (!deploy || String(deploy.getAttribute('content')).toLowerCase() !== 'static') return;
+        var stampMeta = document.querySelector('meta[name="timeline-bundle-stamp"]');
+        if (!stampMeta) return;
+        var bundleStamp = String(stampMeta.getAttribute('content') || '');
+        if (!bundleStamp) return;
+        // Cache was derived from this exact deploy → keep it (protects live in-browser
+        // edits made between deploys).
+        if (localStorage.getItem(STAMP_KEY) === bundleStamp) return;
+        // Any other case — a new deploy landed, or the cache carries a legacy/absent
+        // stamp — means the shipped bundle is authoritative. Drop the cached rows so
+        // the deployed timeline loads. The stamp is a content hash, so this fires on
+        // every content change (new rows, edits, reorders), not just count changes.
+        localStorage.removeItem(LS_KEY);
+      } catch (e) {}
+    })();
+    </script>
+    <script>
+    (function () {
+      // Dialogue Theater: clear stale localStorage BEFORE ES modules load.
+      // Module imports are not consistently cache-busted, so ?resetDialogue=1 inside
+      // DialogueTheaterDataService.js can never run on a pinned old module. This head
+      // script mirrors the timeline deploy-stamp pattern and makes push/deploy 1:1.
+      var LS_KEY = 'dialogueTheaterConversations';
+      var STAMP_KEY = 'dialogueTheaterBundleStamp';
+      var DELETED_KEY = 'dialogueTheaterDeletedConversationIds';
+      var NAME_RESET_KEY = 'dialogueTheaterNameResetAt';
+      function clearDialogueCache() {
+        try {
+          localStorage.removeItem(LS_KEY);
+          localStorage.removeItem(STAMP_KEY);
+          localStorage.removeItem(DELETED_KEY);
+          localStorage.removeItem(NAME_RESET_KEY);
+        } catch (e) {}
+      }
+      function cleanResetParam() {
+        try {
+          var p = new URLSearchParams(location.search);
+          if (p.get('resetDialogue') !== '1') return false;
+          clearDialogueCache();
+          p.delete('resetDialogue');
+          var q = p.toString();
+          history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+          return true;
+        } catch (e) { return false; }
+      }
+      if (cleanResetParam()) return;
+      try {
+        var deploy = document.querySelector('meta[name="timeline-deploy"]');
+        var isStatic =
+          deploy && String(deploy.getAttribute('content') || '').toLowerCase() === 'static';
+        // GitHub Pages cannot Save to the repo — always load the shipped JSON.
+        // A matching stamp alone is not enough: a prior merge can leave numbered
+        // titles in localStorage while the stamp still matches the named file.
+        if (isStatic) {
+          clearDialogueCache();
+          return;
+        }
+        var stampMeta = document.querySelector('meta[name="dialogue-theater-bundle-stamp"]');
+        if (!stampMeta) return;
+        var bundleStamp = String(stampMeta.getAttribute('content') || '');
+        if (!bundleStamp) return;
+        if (localStorage.getItem(STAMP_KEY) === bundleStamp) return;
+        clearDialogueCache();
+      } catch (e) {}
+    })();
+    </script>
+    <title>守望先锋时空图鉴</title>
+    <link rel="icon" type="image/webp" href="src/assets/images/Website%20Logo.webp">
+    <link rel="stylesheet" href="src/styles/app.css?v=98">
+    <link rel="stylesheet" href="src/styles/entry.css?v=24">
+    <script type="module" src="src/locales/zh-CN/runtime.js?v=1"></script>
+</head>
+<body class="app-timeline-default">
+    <div
+        id="mobilePortraitGate"
+        class="mobile-portrait-gate"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mobilePortraitGateTitle"
+        aria-describedby="mobilePortraitGateDesc"
+        aria-hidden="true"
+    >
+        <div class="mobile-portrait-gate__panel">
+            <img
+                class="mobile-portrait-gate__logo"
+                src="src/assets/images/Website%20Logo.webp"
+                alt=""
+                width="120"
+                height="120"
+                decoding="async"
+                draggable="false"
+                aria-hidden="true"
+            />
+            <h1 class="mobile-portrait-gate__title" id="mobilePortraitGateTitle">Rotate your device</h1>
+            <p class="mobile-portrait-gate__text" id="mobilePortraitGateDesc">
+                Overwatch Atlas is built for portrait on mobile. Turn your phone upright to continue.
+            </p>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-hub" id="headerHub" aria-label="Mode hub">
+            <div class="header-hub-stack" id="headerHubMapStack" aria-label="View controls" data-header-order="30"></div>
+            <div class="header-hub-group" id="headerHubButtonGroup" data-header-order="31" aria-label="Primary apps"></div>
+        </div>
+        <div class="header-hub header-hub--right" id="headerHubRight" aria-label="Main menu">
+            <div class="header-hub-group" id="headerHubRightButtonGroup" aria-label="Session controls"></div>
+        </div>
+        <a class="header-title-badge header-title-badge--link" id="headerTitleBadge" href="https://ow.blizzard.cn/" target="_blank" rel="noopener noreferrer" aria-label="Open official Overwatch website" title="Go to official website">
+            <svg class="header-title-badge-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path class="header-title-badge-path" vector-effect="non-scaling-stroke" d="M8 10 H92 L94 22 L82 98 H18 L6 22 Z"></path>
+            </svg>
+            <img class="header-title-badge-logo" src="src/assets/images/Misc/Website%20Icons/Website.png" alt="Overwatch Website" />
+            <span class="header-title-badge-sr">Overwatch Atlas</span>
+        </a>
+    </header>
+
+    <div class="header-subbar" id="headerRotateSubBar" aria-label="Rotation controls">
+        <div class="header-subbar-inner" id="headerRotateSubBarInner"></div>
+    </div>
+
+    <div id="dockGlobeRailLeft" class="dock-globe-rail dock-globe-rail--left" aria-label="Transport and weather"></div>
+    <div id="dockGlobeRailCenter" class="dock-globe-rail dock-globe-rail--center" aria-label="Pagination and navigation"></div>
+    <div id="dockGlobeRailRight" class="dock-globe-rail dock-globe-rail--right" aria-label="Map view and rotation"></div>
+
+    <div class="layout-container">
+        <!-- Event Slide Panel (left side) -->
+        <div class="event-slide" id="eventSlide">
+            <button class="event-slide-action-btn event-slide-edit-btn" id="eventSlideEditBtn" title="Edit description" type="button">Edit</button>
+            <button class="event-slide-action-btn event-slide-save-btn" id="eventSlideSaveBtn" title="Save description" type="button" style="display: none;">Save</button>
+            <div class="event-slide-close-cluster" id="eventSlideCloseCluster">
+                <div class="event-slide-close" id="eventSlideClose" role="button" tabindex="0" aria-label="Close">&times;</div>
+                <button type="button" class="event-slide-back-btn" id="eventSlideBack" aria-label="Back to previous entry" title="Back" style="display: none;">
+                    <img class="event-slide-back-btn__icon" src="src/assets/images/Icons/Utility%20Icons/Back%20Arrow.png" alt="" width="36" height="36" decoding="async" />
+                </button>
+            </div>
+            <div class="event-slide-content" id="eventSlideContent">
+                <div class="event-slide-top" id="eventSlideTop">
+                    <p id="eventSlideEra" class="event-slide-era-heading event-slide-era-heading--empty" aria-hidden="true"></p>
+                    <div class="event-slide-order-row" id="eventSlideOrderRow" hidden aria-hidden="true">
+                        <label class="event-slide-order-row__label" for="eventSlideEditEventNumber">List order</label>
+                        <input class="event-slide-order-row__input" id="eventSlideEditEventNumber" type="number" min="1" step="1" inputmode="numeric" autocomplete="off" title="1 = first in the timeline list. Save moves this event to that position and shifts others." />
+                    </div>
+                    <div id="eventVariantToggles" style="display: none; margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap;"></div>
+                    <div class="event-slide-title-row" id="eventSlideTitleRow">
+                        <h2 id="eventSlideTitle">Event</h2>
+                        <button type="button" id="eventGlitchToggle" class="event-glitch-toggle-btn" style="display: none;" aria-label="Glitch effect" aria-pressed="false"><span class="event-glitch-toggle-btn__icon" aria-hidden="true"></span></button>
+                    </div>
+                    <p id="eventSlideLocation" class="event-slide-location" style="display: none;"></p>
+                    <p id="eventSlideTimelineMeta" class="event-slide-timeline-meta" style="display: none;" aria-live="polite"></p>
+                    <p id="eventSlideFactionTypeDisplay" class="event-slide-faction-type-display" hidden aria-live="polite"></p>
+                    <p id="eventSlideNpcCategoryDisplay" class="event-slide-faction-type-display" hidden aria-live="polite"></p>
+                    <p id="eventSlideHeroRoleDisplay" class="event-slide-faction-type-display" hidden aria-live="polite"></p>
+                    <p id="eventSlideHeroBirthdayDisplay" class="event-slide-faction-type-display" hidden aria-live="polite"></p>
+                    <div id="eventSlideHeroLocationsEdit" class="event-slide-hero-locations-edit" hidden>
+                        <div id="eventSlideFactionTypeBioPanel" class="event-slide-hero-locations-edit__faction-type" hidden>
+                            <div class="event-slide-hero-locations-edit__toolbar">
+                                <label class="event-slide-hero-locations-edit__label" for="eventSlideEditFactionTypeBio">Faction type</label>
+                            </div>
+                            <input class="event-slide-inline-editor__input" id="eventSlideEditFactionTypeBio" type="text" spellcheck="true" autocomplete="on" placeholder="e.g. Major Player, Criminal Groups (optional)" style="width: 100%; box-sizing: border-box; margin-top: 6px;" />
+                        </div>
+                        <div id="eventSlideNpcCategoryBioPanel" class="event-slide-hero-locations-edit__faction-type" hidden>
+                            <div class="event-slide-hero-locations-edit__toolbar">
+                                <label class="event-slide-hero-locations-edit__label" for="eventSlideEditNpcCategoryBio">NPC category</label>
+                            </div>
+                            <input class="event-slide-inline-editor__input" id="eventSlideEditNpcCategoryBio" type="text" list="eventSlideNpcCategoryList" spellcheck="true" autocomplete="on" placeholder="e.g. MEKA, Phreaks, Talon (optional)" style="width: 100%; box-sizing: border-box; margin-top: 6px;" />
+                            <datalist id="eventSlideNpcCategoryList">
+                                <option value="MEKA"></option>
+                                <option value="Phreaks"></option>
+                                <option value="Deadlock"></option>
+                                <option value="Yokai"></option>
+                                <option value="Shimada"></option>
+                                <option value="Junkers"></option>
+                                <option value="Lucheng"></option>
+                                <option value="Overwatch"></option>
+                                <option value="Talon"></option>
+                                <option value="Influential Figures"></option>
+                                <option value="Civilians"></option>
+                                <option value="Other"></option>
+                            </datalist>
+                        </div>
+                        <div id="eventSlideHeroRoleBioPanel" class="event-slide-hero-locations-edit__faction-type" hidden>
+                            <div class="event-slide-hero-locations-edit__toolbar">
+                                <label class="event-slide-hero-locations-edit__label" for="eventSlideEditHeroRoleBio">Role</label>
+                            </div>
+                            <select class="event-slide-inline-editor__input" id="eventSlideEditHeroRoleBio" aria-label="Hero role" style="width: 100%; box-sizing: border-box; margin-top: 6px;">
+                                <option value="">None</option>
+                                <option value="Tank">Tank</option>
+                                <option value="Damage">Damage</option>
+                                <option value="Support">Support</option>
+                            </select>
+                        </div>
+                        <div id="eventSlideHeroSubRoleBioPanel" class="event-slide-hero-locations-edit__faction-type" hidden>
+                            <div class="event-slide-hero-locations-edit__toolbar">
+                                <label class="event-slide-hero-locations-edit__label" for="eventSlideEditHeroSubRoleBio">Subrole</label>
+                            </div>
+                            <select class="event-slide-inline-editor__input" id="eventSlideEditHeroSubRoleBio" aria-label="Hero subrole" style="width: 100%; box-sizing: border-box; margin-top: 6px;"></select>
+                        </div>
+                        <div id="eventSlideHeroBirthdayBioPanel" class="event-slide-hero-locations-edit__faction-type" hidden>
+                            <div class="event-slide-hero-locations-edit__toolbar">
+                                <span class="event-slide-hero-locations-edit__label">Birthday</span>
+                            </div>
+                            <div class="event-slide-hero-birthday-fields" style="margin-top: 6px;">
+                                <div class="event-slide-hero-birthday-field">
+                                    <label class="event-slide-hero-birthday-field__label" for="eventSlideEditHeroBirthdayDay">Day</label>
+                                    <input class="event-slide-inline-editor__input event-slide-hero-birthday-field__input" id="eventSlideEditHeroBirthdayDay" type="number" min="1" max="31" inputmode="numeric" autocomplete="off" placeholder="12" />
+                                </div>
+                                <div class="event-slide-hero-birthday-field event-slide-hero-birthday-field--month">
+                                    <label class="event-slide-hero-birthday-field__label" for="eventSlideEditHeroBirthdayMonth">Month</label>
+                                    <div class="event-slide-hero-birthday-month-wrap">
+                                        <input class="event-slide-inline-editor__input event-slide-hero-birthday-field__input" id="eventSlideEditHeroBirthdayMonth" type="text" spellcheck="false" autocomplete="off" placeholder="May" />
+                                        <div id="eventSlideHeroBirthdayMonthList" class="filter-autocomplete-list event-slide-hero-birthday-month-list" hidden role="listbox" aria-label="Month suggestions"></div>
+                                    </div>
+                                </div>
+                                <div class="event-slide-hero-birthday-field">
+                                    <label class="event-slide-hero-birthday-field__label" for="eventSlideEditHeroBirthdayYear">Year</label>
+                                    <input class="event-slide-inline-editor__input event-slide-hero-birthday-field__input" id="eventSlideEditHeroBirthdayYear" type="number" min="1" max="9999" inputmode="numeric" autocomplete="off" placeholder="2048" />
+                                </div>
+                            </div>
+                        </div>
+                        <div id="eventSlideBioDescriptionEditHost" class="event-slide-hero-locations-edit__description-host">
+                            <div class="event-slide-hero-locations-edit__toolbar" style="margin-top: 14px;">
+                                <span class="event-slide-hero-locations-edit__label">Description</span>
+                            </div>
+                        </div>
+                        <div class="event-slide-hero-locations-edit__toolbar" style="margin-top: 14px;">
+                            <span class="event-slide-hero-locations-edit__label">Relevant locations</span>
+                            <button type="button" class="event-slide-inline-editor__small-btn" id="eventSlideAddRelevantLocationBtn">+ Add</button>
+                        </div>
+                        <p class="event-slide-hero-locations-edit__hint">Each row: location name, country (autocomplete like story <strong>Secondary countries</strong> — drives the flag), and why it matters (e.g. Place of birth, Former base).</p>
+                        <div id="eventSlideEditRelevantLocations" class="event-slide-inline-editor__sources event-slide-inline-editor__relevant-locations-sources"></div>
+                        <div class="event-slide-hero-locations-edit__toolbar" style="margin-top: 14px;">
+                            <span class="event-slide-hero-locations-edit__label">Lifetime range</span>
+                        </div>
+                        <p class="event-slide-hero-locations-edit__hint">Optional story-event span for when this entry exists. Leave <strong>Born / founded at</strong> empty if they existed before the timeline or for an unknown time. Leave <strong>Until</strong> empty if they are still active.</p>
+                        <div id="eventSlideEditEntryLifetime" class="event-slide-inline-editor__sources event-slide-inline-editor__relevant-locations-sources"></div>
+                        <div class="event-slide-hero-locations-edit__toolbar" style="margin-top: 14px;">
+                            <span class="event-slide-hero-locations-edit__label">Connections</span>
+                        </div>
+                        <p class="event-slide-hero-locations-edit__hint">Use the <strong>Hero</strong>, <strong>Faction</strong>, and <strong>NPC</strong> blocks. In each block, <strong>+ Add</strong> adds a row: <strong>This entry</strong> (you), relationship lines in the middle, and one linked name (autocomplete for that type only). Choose <strong>A (left)</strong> or <strong>B (right)</strong> for this entry on the slide; the linked side uses the other letter. Legacy rows without a letter default to A. Saving mirrors onto the linked row in <strong>this same archive</strong> when that row exists; cross-archive links are not duplicated.</p>
+                        <div id="eventSlideEditBioConnections" class="event-slide-inline-editor__sources event-slide-inline-editor__relevant-locations-sources"></div>
+                        <div class="event-slide-hero-locations-edit__toolbar event-slide-hero-locations-edit__toolbar--delete">
+                            <button type="button" class="event-slide-inline-editor__delete-btn" id="eventSlideBioDeleteBtn" hidden>Delete entry</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-slide-mid-controls" id="eventSlideMidControls" aria-label="Event display options">
+                    <div class="event-control-buttons">
+                    </div>
+                </div>
+                <div class="event-slide-scrollable" id="eventSlideScrollable">
+                    <p id="eventSlideText">Placeholder text for event information.</p>
+                    <div id="eventRelevantLocationsSection" class="event-relevant-locations-section" style="display: none;">
+                        <h4 class="event-filter-header">Relevant locations</h4>
+                        <div id="eventSlideRelevantLocations" class="event-slide-relevant-locations" aria-live="polite"></div>
+                    </div>
+                    <div id="eventBioConnectionsSection" class="event-relevant-locations-section event-bio-connections-section" style="display: none;" aria-live="polite">
+                        <h4 class="event-filter-header">Connections</h4>
+                        <div id="eventSlideBioConnections" class="event-slide-bio-connections"></div>
+                    </div>
+                    <div id="eventStoryFilterPlacesSection" class="event-relevant-locations-section event-story-filter-places-section" style="display: none;" aria-live="polite"></div>
+                    <div class="event-sources-section" id="eventSourcesSection" style="display: none;">
+                        <h4 class="event-filter-header">Sources:</h4>
+                        <div class="event-sources-list" id="eventSourcesList"></div>
+                    </div>
+                    <div class="event-filters-section" id="eventFiltersSection" style="display: none;">
+                        <div class="event-filters-list" id="eventFiltersList"></div>
+                    </div>
+                </div>
+                <div class="event-slide-bottom" id="eventSlideBottom">
+                    <div class="event-control-buttons">
+                    </div>
+                    <div class="event-navigation-buttons">
+                        <button type="button" id="eventPrevBtn" class="event-nav-btn event-nav-btn--pagination-arrow" title="Previous Event" aria-label="Previous event"><img class="ui-pagination-arrow" src="src/assets/images/Icons/Utility%20Icons/Arrow%20Icon.png" alt="" width="26" height="26" decoding="async" /></button>
+                        <button type="button" id="eventImageToggle" class="event-image-toggle-btn">Show Image</button>
+                        <button type="button" id="eventNextBtn" class="event-nav-btn event-nav-btn--pagination-arrow" title="Next Event" aria-label="Next event"><img class="ui-pagination-arrow ui-pagination-arrow--flip-h" src="src/assets/images/Icons/Utility%20Icons/Arrow%20Icon.png" alt="" width="26" height="26" decoding="async" /></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main id="content">
+            <div id="globe-container"></div>
+            <!-- Zoom Controls -->
+            <div class="zoom-controls" id="zoomControls">
+                <button class="zoom-btn zoom-in-btn" id="zoomInBtn" title="Zoom In">+</button>
+                <button class="zoom-btn zoom-reset-btn" id="zoomResetBtn" title="Reset zoom and view">=</button>
+                <button class="zoom-btn zoom-out-btn" id="zoomOutBtn" title="Zoom Out">−</button>
+            </div>
+            <!-- Event Image Overlay (over globe) -->
+            <div class="event-image-overlay" id="eventImageOverlay">
+                <div class="event-image-container" id="eventImageContainer">
+                    <img id="eventImage" src="" alt="Event Image" style="display: none;">
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay (fades in during Globe Components loading) -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-status-overlay">
+                <img src="src/assets/images/Misc/GIFs/loading.webp" alt="Loading" class="loading-gif" id="loadingGif">
+                <h3>Loading Status</h3>
+                <div class="loading-progress-container">
+                    <div class="loading-progress-bar" id="loadingProgressBar"></div>
+                </div>
+                <div id="overlayStatusContent"></div>
+            </div>
+        </div>
+        
+        <!-- Event list UI for Data Archive only (hidden pool; overlay slide removed). -->
+        <div id="eventsManagePanelDetachedHost" class="events-manage-panel-detached-host" hidden>
+        <div class="events-manage-panel" id="eventsManagePanel">
+            <div class="events-manage-close" id="eventsManageClose">&times;</div>
+            <div class="events-manage-content">
+                <div class="events-manage-header">
+                    <div class="events-manage-title-section">
+                        <div class="events-manage-title-row">
+                            <h2 class="events-manage-title">Event Management</h2>
+                            <button type="button" id="eventsManageToolbarToggleBtn" class="events-manage-toolbar-toggle-btn" aria-pressed="true" title="Hide or show search, filters, country, and pagination bar">Show controls</button>
+                        </div>
+                        <p class="events-manage-count" id="eventsCount">0 Events</p>
+                    </div>
+                    <div class="events-manage-actions">
+                        <button id="addEventBtn" class="events-manage-action-btn">+ Add Event</button>
+                        <button id="saveEventsBtn" class="events-manage-action-btn save-btn">💾 Save</button>
+                        <button id="exportEventsBtn" class="events-manage-action-btn export-btn">📥 Export</button>
+                        <button id="importEventsBtn" class="events-manage-action-btn import-btn" type="button">📤 Import</button>
+                        <button id="mergeEventsBtn" class="events-manage-action-btn merge-btn" type="button">🔀 Merge</button>
+                        <input type="file" id="importEventsFile" accept="application/json,.json" aria-hidden="true" tabindex="-1" style="position:absolute;width:0;height:0;opacity:0;pointer-events:none;" />
+                        <input type="file" id="mergeEventsFile" accept="application/json,.json" aria-hidden="true" tabindex="-1" style="position:absolute;width:0;height:0;opacity:0;pointer-events:none;" />
+                    </div>
+                </div>
+                <div class="events-manage-controls" id="eventsManageControls">
+                    <h3 class="events-manage-controls-title">Search &amp; filters</h3>
+                    <div class="events-manage-search" id="eventsManageSearch">
+                    <div class="events-manage-search-row events-manage-search-row--primary">
+                        <label for="eventsSearchInput" class="events-search-label">Search:</label>
+                        <span id="eventsSearchResultCount" class="events-search-result-count" aria-live="polite">0</span>
+                        <input type="text" id="eventsSearchInput" class="events-search-input events-search-input--title" placeholder="By title..." autocomplete="off" />
+                        <label for="eventsSearchFilters" class="events-search-label">Filters:</label>
+                        <div class="events-search-field events-search-field--filters">
+                            <input type="text" id="eventsSearchFilters" class="events-search-input" placeholder="Hero, faction, or NPC (comma-separated)..." autocomplete="off" />
+                            <div id="eventsSearchFiltersSuggestions" class="events-search-suggestions" style="display: none;"></div>
+                        </div>
+                        <label for="eventsSearchCountry" class="events-search-label">Country:</label>
+                        <div class="events-search-field events-search-field--country">
+                            <input type="text" id="eventsSearchCountry" class="events-search-input" placeholder="By flag / country name, comma-separated..." autocomplete="off" />
+                            <div id="eventsSearchCountrySuggestions" class="events-search-suggestions" style="display: none;"></div>
+                        </div>
+                    </div>
+                    <div class="events-manage-search-row events-manage-search-row--secondary">
+                        <label class="events-search-checkbox events-search-checkbox--use-filter-selection-hidden" title="Use the currently selected Filters panel items for this search">
+                            <input type="checkbox" id="eventsUseFilterSelectionCheckbox" checked />
+                            Use filter selection
+                        </label>
+                        <div class="events-per-page-group">
+                            <label for="eventsPerPageInput" class="events-search-label">Per page:</label>
+                            <input type="number" id="eventsPerPageInput" class="events-search-input events-search-input-small" min="1" step="1" value="50" />
+                        </div>
+                        <label class="events-search-checkbox" title="Show all events in one long page">
+                            <input type="checkbox" id="eventsShowAllCheckbox" />
+                            Show all
+                        </label>
+                        <button type="button" id="eventsSearchClear" class="events-search-clear-btn">Clear</button>
+                    </div>
+                    </div>
+                </div>
+                <div class="events-list" id="eventsList">
+                    <!-- Events will be dynamically generated here -->
+                </div>
+                <!-- Pagination controls will be inserted here -->
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-atlas-news">
+            <img src="src/assets/images/Misc/Atlas%20News.webp" alt="Atlas News" />
+        </div>
+        <p>&copy; Original Work by Blizzard Entertainment.</p>
+    </footer>
+
+    <!-- InteractionController dependencies - load before LoadingOrchestrator (which imports InteractionController) -->
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMarkerPulseRingsMixin.js?v=1"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMarkerPulse.js?v=10"></script>
+    <script type="module" src="src/features/system-interface/interface-shared/previewBadgeHoverDisplay.js?v=7"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMarkerHoverCallout.js?v=34"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMapEdgeGlow.js?v=8"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewCameraControl.js?v=8"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMouseInteraction.js?v=8"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewTouchInteraction.js?v=8"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMarkerInteractionHandlersMixin.js?v=3"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewMarkerInteraction.js?v=12"></script>
+    <script src="src/features/world/worldview-controls-ui/runtime/WorldviewStationFollow.js?v=9"></script>
+    
+    <!-- Load component loader for globe/menu/features -->
+    <script type="module" src="src/features/universal-features/atlas-boot/LoadingOrchestrator.js?v=102"></script>
+    
+    <!-- Load services -->
+    <script type="module" src="src/features/universal-features/atlas-sound-effects/SoundEffectsService.js?v=10"></script>
+    <script type="module" src="src/features/universal-features/atlas-character-audio/CharacterVolumeService.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/slide-effects/GlitchTextOverlay.js?v=11"></script>
+    <script type="module" src="src/features/system-interface/interface-info-display/eventSlideMetaDisplays.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/factionIdMatching.js?v=1"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/data/EventDataService.js?v=32"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/lookup/LocationLabelResolver.js?v=11"></script>
+    <script src="src/features/world/worldview-shared-assets/data/flagFileByCommonName.js?v=8"></script>
+    <!-- LocationFlagHelpers: 7 slice modules + 1 facade that builds window.LocationFlagHelpers. -->
+    <script src="src/features/system-interface/interface-shared/flags/flagFileResolver.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/flags/flagLocationContext.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/flags/secondaryCountryFlags.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/flags/relevancyRowFilterHighlight.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/npcNameAliasesShim.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/flags/slideBioConnections.js?v=2"></script>
+    <script src="src/features/system-interface/interface-shared/flags/slideRelevantLocations.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/flags/slideStoryFilterPlaces.js?v=1"></script>
+    <script type="module" src="src/features/gallery/gallery-mode/bioChipPortraitBackground.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/flags/LocationFlagHelpers.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/eventTimelineFields.js?v=9"></script>
+    <script src="src/features/system-interface/interface-load-unload/integration/timelineMarkerSync.js?v=2"></script>
+    <script type="module" src="src/features/system-interface/interface-shared/hover-badge/eraHoverPreviewTheme.js?v=1"></script>
+    <script type="module" src="src/features/system-interface/interface-shared/hover-badge/SummaryInfoBadge.js?v=7"></script>
+    <script type="module" src="src/features/data-workshop/archive-category-shared/ArchiveCategoryTypes.js?v=1"></script>
+    <script type="module" src="src/features/data-workshop/archive-category-factions/ArchiveFactionOrdering.js?v=1"></script>
+    <script type="module" src="src/features/data-workshop/archive-category-heroes/ArchiveHeroRoles.js?v=1"></script>
+    <script type="module" src="src/features/data-workshop/archive-category-heroes/ArchiveHeroSubroles.js?v=1"></script>
+    <script type="module" src="src/features/data-workshop/archive-category-heroes/ArchiveHeroSorting.js?v=1"></script>
+    <script type="module" src="src/features/data-workshop/archive-category-shared/ArchiveLegacyHelpers.js?v=1"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/render/EventRenderService.js?v=26"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/edit/EventEditService.js?v=14"></script>
+    <script src="src/features/system-interface/interface-platform-input/news-ticker/FooterNewsTicker.js?v=9"></script>
+    <!-- EventFormService dependencies - load before EventFormService -->
+    <script src="src/features/system-interface/interface-left-panel/event-system/form/fields/LocationTypeFields.js?v=1"></script>
+    <script type="module" src="src/features/system-interface/interface-shared/storyEventLocationAutocomplete.js?v=3"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/form/fields/SourcePairFields.js?v=3"></script>
+    <script src="src/features/system-interface/interface-left-panel/event-system/form/fields/HeadlineFields.js?v=1"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/form/autocomplete/FormTokenAutocomplete.js?v=3"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/form/EventFormService.js?v=14"></script>
+    <script src="src/features/system-interface/interface-shared/bio-archive/HeroRelevantLocationsEditor.js?v=5"></script>
+    <script src="src/features/system-interface/interface-shared/bio-archive/mirrorBioArchiveConnections.js?v=10"></script>
+    <script type="module" src="src/features/system-interface/interface-shared/bio-archive/bioArchiveConnectionRangesBridge.js?v=2"></script>
+    <script src="src/features/system-interface/interface-shared/bio-archive/BioArchiveEntryLifetimeEditor.js?v=1"></script>
+    <script src="src/features/system-interface/interface-shared/bio-archive/BioArchiveConnectionsEditor.js?v=13"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/drag-drop/EventListReorderDragDrop.js?v=13"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/listeners/EventListenerService.js?v=14"></script>
+    <script type="module" src="src/features/system-interface/interface-left-panel/event-system/interaction/EventInteractionService.js?v=14"></script>
+    <script src="src/features/system-interface/interface-left-panel/event-system/boot/runEventManagerInit.js?v=10"></script>
+    <script src="src/features/system-interface/interface-left-panel/event-system/lookup/CityCoordinateLookup.js?v=11"></script>
+    <script src="src/features/system-interface/interface-shared/EventImagePathResolver.js?v=1"></script>
+    <script src="src/features/world/worldview-event-sync/WorldviewGlobeSync.js?v=9"></script>
+    <!-- MusicService — single ES module entry; pulls in all sibling Music*Service modules. -->
+    <script type="module" src="src/features/universal-features/atlas-music/MusicService.js?v=101"></script>
+    <!-- Filters panel: single ES module entry; pulls in state, images, manifest, buttons, tabs, wiring. -->
+    <script type="module" src="src/features/system-interface/interface-filter-menu/FiltersPanel.js?v=17"></script>
+    <script type="module" src="src/features/system-interface/interface-platform-input/shortcuts/installAppKeyboardShortcuts.js?v=12"></script>
+    <script type="module" src="src/features/system-interface/interface-platform-input/panel-resize/installPanelResize.js?v=15"></script>
+    
+    <!-- Load main script -->
+    <script src="src/script.js?v=8"></script>
+    
+    <!-- Shared page initialization (loader, zoom controls) -->
+    <script type="module" src="src/features/universal-features/atlas-boot/AppInitializer.js?v=102"></script>
+</body>
+</html>

@@ -1,0 +1,799 @@
+/* ========================================
+   EVENT PAGINATION CONTROLS (Globe View)
+   ======================================== */
+
+/* ----------------------------------------
+   PAGINATION DOCK
+   Shown when #paginationDock exists (all viewports; mobile stays collapsed via JS).
+   ---------------------------------------- */
+.pagination-dock {
+    display: none; /* Hidden on mobile */
+}
+
+/*
+ * Zero-height row between .layout-container and #paginationDock — holds the collapse control
+ * entirely above the dock (same idea as panel edge draggers, but horizontal).
+ */
+.pagination-dock-collapse-strip {
+    display: none;
+    flex: 0 0 0;
+    min-height: 0;
+    height: 0;
+    width: 100%;
+    position: relative;
+    /* Keep collapse handle above event slide/image layers (~500). */
+    z-index: 670;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Pagination dock when #paginationDock exists (all viewports) */
+
+    body:has(#paginationDock) .pagination-dock-collapse-strip {
+        display: block;
+    }
+
+    body:has(#paginationDock) .pagination-dock-border-image {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    body:has(#paginationDock) .pagination-dock {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        width: 100%;
+        height: var(--pagination-dock-height, 500px);
+        min-height: var(--pagination-dock-height, 500px);
+        max-height: var(--pagination-dock-height, 500px);
+        /* Base tint; texture is on ::before so it always paints (see .pagination-dock > * fix below). */
+        background-color: var(--bg-main, #0a1929);
+        box-sizing: border-box;
+        position: relative;
+        /* Keep dock chrome (including top border image) above event slide/image layers (~500). */
+        z-index: 620;
+        flex: 0 0 var(--pagination-dock-height, 500px);
+        /* Clicks pass through the dock chrome; only .event-pagination (and its controls) receive hits */
+        pointer-events: none;
+        /* Allow collapse pill to protrude upward like panel edge draggers */
+        overflow: visible;
+        isolation: isolate;
+        transition:
+            height var(--pagination-dock-transition-duration, 0.42s)
+                var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
+            min-height var(--pagination-dock-transition-duration, 0.42s)
+                var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
+            max-height var(--pagination-dock-transition-duration, 0.42s)
+                var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
+            flex-basis var(--pagination-dock-transition-duration, 0.42s)
+                var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1));
+    }
+
+    /*
+     * Dock top cap: left border | trapezoid | right border (mirrored), anchored above the dock.
+     */
+    body:has(#paginationDock) .pagination-dock-top-cap-row {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(100% + var(--dock-top-cap-lift, -5px));
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 0;
+        box-sizing: border-box;
+        line-height: 0;
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-border-side {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-border-side .pagination-dock-top-border-img {
+        display: block;
+        width: 100%;
+        height: var(--dock-border-img-h, 80px);
+        object-fit: fill;
+        object-position: center bottom;
+        flex-shrink: 0;
+        user-select: none;
+        -webkit-user-drag: none;
+        position: relative;
+        z-index: 0;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-border-side--right .pagination-dock-top-border-img {
+        transform: scaleX(-1);
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-cap-row .pagination-dock-top-trapezoid {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: translateY(var(--dock-trapezoid-offset-y, 12px));
+        z-index: 2;
+        flex: 0 0 auto;
+        width: var(--dock-trapezoid-width, min(820px, 88vw));
+        height: var(--dock-border-img-h, 80px);
+        pointer-events: none;
+        line-height: 0;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        /* Stretch so the center rail fills the trapezoid band (clip-path aligns with SVG). */
+        justify-content: stretch;
+        align-items: stretch;
+        gap: 0;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-trapezoid__svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-trapezoid__svg .pagination-dock-top-trapezoid__fill {
+        fill: var(--dock-trapezium-segment-bg);
+    }
+
+    /* White trapezium outline above the flex rail (sibling after #dockGlobeRailCenter). */
+    body:has(#paginationDock) .pagination-dock-top-trapezoid__border-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        pointer-events: none;
+    }
+
+    /*
+     * Pattern.png (same as globe/map overlay in GlobeInitHelpers).
+     * ::before = tiled texture; ::after = uTintColor-style tint (getPaletteAccentHex → --dock-pattern-tint-rgb).
+     */
+    body:has(#paginationDock) .pagination-dock::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: url('../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+        background-repeat: repeat;
+        /*
+         * One length + `auto` preserves the PNG aspect ratio (no horizontal/vertical squash).
+         * Larger scale so the loop reads; repeat still tiles the dock.
+         */
+        background-size: clamp(720px, 58vw, 1360px) auto;
+        background-position: center center;
+        opacity: 0.62;
+    }
+
+    /* Palette-specific pattern images for dock */
+    body.color-palette-blue:has(#paginationDock) .pagination-dock::before {
+        background-image: url('../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+    }
+
+    body.color-palette-gray:has(#paginationDock) .pagination-dock::before {
+        background-image: url('../../../assets/images/Background%20Pattern/Pattern Dark.webp');
+    }
+
+    body.color-palette-crimson:has(#paginationDock) .pagination-dock::before {
+        background-image: url('../../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+    }
+
+    body.color-palette-nulled:has(#paginationDock) .pagination-dock::before {
+        background-image: url('../../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+    }
+
+    body:has(#paginationDock) .pagination-dock::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28);
+        mix-blend-mode: color;
+    }
+
+    body:has(#paginationDock).pagination-dock-collapsed {
+        --pagination-dock-height: 200px !important;
+    }
+    
+    /* JS still inserts this node; texture is drawn on .pagination-dock::before instead. */
+    body:has(#paginationDock) .pagination-dock-pattern {
+        display: none !important;
+    }
+
+    /*
+     * Do not target .pagination-dock-pattern here: `.pagination-dock > * { position: relative }`
+     * overrides its position:absolute and collapses the layer to 0 height (invisible).
+     */
+    body:has(#paginationDock)
+        .pagination-dock
+        > *:not(.pagination-dock-pattern):not(.pagination-dock-top-cap-row) {
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* 
+     * Body is scaled via --desktop-scale with width/height at --desktop-scale-inverse to fill viewport.
+     * We need the content to exactly fill 100vh visually (inverse % in body coordinates).
+     * Setting max-height prevents flex from distributing extra space.
+     */
+    body:has(#paginationDock) {
+        /* Single source of truth for dock chrome alignment (collapse + center rail). */
+        --dock-border-bottom-offset: 0px;
+        --dock-border-height: 190px;
+        --dock-collapse-bottom: 70px;
+        --dock-center-rail-y: 0px;
+        /* Cap row vs dock top: positive = up, negative = down (border imgs + trapezium). */
+        --dock-top-cap-lift: -5px;
+        --dock-trapezoid-offset-y: 3px;
+        /* Extra vertical shift for center rail inside trapezoid (negative = up). */
+        --dock-trapezoid-rail-shift-y: -3px;
+        --dock-trapezoid-width: min(820px, 88vw);
+        /* Dock side border art + trapezoid band: fixed height (no vertical shrink when narrowing width); SVG uses preserveAspectRatio none for horizontal stretch. */
+        --dock-border-img-h: 80px;
+        --dock-collapse-pill-width: min(280px, 46vw);
+        --dock-collapse-pill-top-radius: 22px;
+        /* Shift collapse pill + border art slightly toward the dock seam */
+        --dock-collapse-pill-nudge-y: 6px;
+        /*
+         * Side-panel bottom Cut / Mirrored Cut bands (panel-resize.css): when the pagination dock is
+         * expanded, shorten them from the panel bottom so they end above dock top border imgs.
+         * Cap row uses --dock-border-img-h; negative --dock-top-cap-lift pulls the row slightly past
+         * the dock top — add |lift| so panel chrome clears that band too.
+         */
+        --side-panel-dock-cut-bottom-lift: calc(
+            var(--dock-border-img-h, 80px) + max(0px, -1 * var(--dock-top-cap-lift, 0px))
+        );
+        /* Main menu / floating content: clear dock trapezoid cap above the dock box */
+        --main-menu-trapezoid-clearance: calc(
+            var(--side-panel-dock-cut-bottom-lift) + clamp(6px, 1.2vh, 12px)
+        );
+        /* Info-panel-only intentional overlap into dock top border art (eyeball tuning knob). */
+        --event-info-dock-border-overlap: 50px;
+        /* Filters/music mirrored cut overlap uses separate geometry; tune independently. */
+        --filters-music-dock-border-overlap: 50px;
+        max-height: var(--desktop-scale-inverse, 199.004975%) !important;
+        overflow: hidden !important;
+    }
+    
+    /* Layout-container fills remaining space */
+    body:has(#paginationDock) .layout-container {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /*
+     * Mobile: viewport.css pins layout-container to dvh − header − footer and ignores the dock
+     * flex child — release height so flex can shrink main above dock + footer.
+     */
+    @media (max-width: 768px) {
+        body:has(#paginationDock) .layout-container {
+            height: auto !important;
+            max-height: none !important;
+        }
+    }
+    
+    /* Main content area fills layout-container */
+    body:has(#paginationDock) .layout-container main,
+    body:has(#paginationDock) .layout-container #content {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+    }
+    
+    /* Override entry/globe timeline bottom inset once dock exists (sibling layout, not overlapping strip) */
+    body:has(#paginationDock) #globe-container {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        bottom: 0 !important;
+    }
+    
+    /* Footer stays fixed height */
+    body:has(#paginationDock) footer {
+        flex: 0 0 var(--footer-height, 65px) !important;
+    }
+
+/* Mobile / short-edge: dock is locked collapsed — no expand control */
+body.pagination-dock-mobile-locked .pagination-dock-collapse-strip {
+    display: none !important;
+}
+
+/* Mobile-locked mode: desktop-like dock chrome (portrait + landscape). */
+body.pagination-dock-mobile-locked:has(#paginationDock) {
+    --dock-border-bottom-offset: 0px;
+    --dock-border-height: 190px;
+    --dock-collapse-bottom: 70px;
+    --dock-center-rail-y: 0px;
+    --dock-top-cap-lift: -5px;
+    --dock-trapezoid-offset-y: 3px;
+    --dock-trapezoid-rail-shift-y: -2px;
+    --dock-border-img-h: 88px;
+    --dock-trapezoid-width: min(820px, 98vw);
+    --dock-segment-slant: 4px;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .pagination-dock {
+    align-items: stretch !important;
+    justify-content: center !important;
+}
+
+/*
+ * Symmetric inset — the collapsed-dock news-ticker rule uses heavy left padding on desktop;
+ * on mobile compact that shoves the slider + number strip off-center.
+ */
+body.pagination-dock-mobile-locked:has(#paginationDock) .event-pagination,
+body.pagination-dock-mobile-locked:has(#paginationDock):has(footer.timeline-loaded) .event-pagination {
+    align-items: stretch !important;
+    justify-content: center !important;
+    padding-left: calc(env(safe-area-inset-left, 0px) + clamp(12px, 3.5vw, 24px)) !important;
+    padding-right: calc(env(safe-area-inset-right, 0px) + clamp(12px, 3.5vw, 24px)) !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .event-page-slider-row,
+body.pagination-dock-mobile-locked:has(#paginationDock) .event-page-slider-wrap {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .event-pagination-thumb-row {
+    justify-content: center !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .event-pagination-thumb-row
+    .event-number-buttons.event-number-buttons--thumbs-desktop {
+    justify-content: center !important;
+    margin-inline: auto;
+}
+
+/* Trapezoid cap: keep page field readable on narrow segments */
+body.pagination-dock-mobile-locked:has(#paginationDock) .pagination-dock-top-trapezoid {
+    overflow: visible;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail.dock-globe-rail--center {
+    --dock-segment-slant: 4px;
+    overflow: visible;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > .page-input-container {
+    flex: 1.2 1 0 !important;
+    clip-path: none !important;
+    padding: 2px 4px !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > .page-input-container
+    .page-label,
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > .page-input-container
+    .page-total {
+    display: none !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > .page-input-container
+    .page-input {
+    width: 2.25rem !important;
+    min-width: 34px !important;
+    max-width: 48px !important;
+    height: 26px !important;
+    padding: 0 4px !important;
+    font-size: 14px !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > #prevEventBtn.globe-control-btn,
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > #nextEventBtn.globe-control-btn {
+    flex: 0.55 1 0 !important;
+    padding: 0 2px !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > #globalImageToggle.dock-globe-rail__btn,
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .pagination-dock-top-trapezoid
+    .dock-globe-rail--center
+    > #erasToggle.dock-globe-rail__btn {
+    flex: 0.75 1 0 !important;
+    padding: 0 2px !important;
+}
+
+/* Page slider visible on mobile compact (same as desktop dock) */
+body.pagination-dock-mobile-locked:has(#paginationDock) .event-page-slider-row.event-page-slider-row--desktop-only {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    min-height: 56px !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+}
+
+/*
+ * Mobile-locked dock: match desktop collapsed slots (dark numerals on white — base .event-number-btn is color: white).
+ */
+body.pagination-dock-mobile-locked .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__key {
+    display: none !important;
+}
+
+body.pagination-dock-mobile-locked .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__variant-badge {
+    display: none !important;
+}
+
+body.pagination-dock-mobile-locked .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__visual {
+    display: none !important;
+}
+
+body.pagination-dock-mobile-locked .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__num {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', sans-serif);
+    font-size: clamp(1.05rem, 2.8vmin, 1.35rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #1a1a1a !important;
+    text-shadow: none;
+}
+
+/* Mobile compact: skewed white number slots (matches desktop collapsed dock) */
+body.pagination-dock-mobile-locked:has(#paginationDock) .event-pagination-thumb-row {
+    align-items: stretch !important;
+}
+
+body.pagination-dock-mobile-locked .event-pagination-thumb-row .page-btn.page-btn--thumb-rail {
+    --thumb-skew: -11deg;
+    min-height: 48px !important;
+    max-height: 52px !important;
+    height: 48px !important;
+    width: clamp(44px, 4.2vw, 56px) !important;
+    min-width: 44px !important;
+    max-width: none !important;
+    aspect-ratio: unset !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    transform: skewX(var(--thumb-skew)) !important;
+    border-radius: 14px !important;
+}
+
+body.pagination-dock-mobile-locked .event-pagination-thumb-row .page-btn.page-btn--thumb-rail .page-btn__arrow-inner {
+    transform: skewX(11deg);
+}
+
+body.pagination-dock-mobile-locked .event-pagination-thumb-row .page-btn.page-btn--thumb-rail:hover:not(:disabled) {
+    transform: skewX(var(--thumb-skew)) scale(1.06) !important;
+}
+
+body.pagination-dock-mobile-locked .event-pagination-thumb-row .page-btn.page-btn--thumb-rail:active:not(:disabled) {
+    transform: skewX(var(--thumb-skew)) scale(0.97) !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock)
+    .event-pagination-thumb-row
+    .event-number-buttons.event-number-buttons--thumbs-desktop {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: auto !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    align-self: stretch !important;
+    gap: 14px !important;
+    padding: 2px 0 6px !important;
+    box-sizing: border-box !important;
+}
+
+body.pagination-dock-mobile-locked .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn {
+    --thumb-skew: -11deg;
+    position: relative;
+    min-height: 44px !important;
+    max-height: 52px !important;
+    height: 48px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    aspect-ratio: unset !important;
+    flex: 0 0 calc((100% - 9 * 14px) / 10) !important;
+    max-width: calc((100% - 9 * 14px) / 10) !important;
+    transform: skewX(var(--thumb-skew)) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    background: #ffffff !important;
+    border-width: 4px 0 !important;
+    border-style: solid !important;
+    border-color: rgba(0, 0, 0, 0.14) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important;
+    color: #1a1a1a !important;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box !important;
+}
+
+body.pagination-dock-mobile-locked .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:hover:not(:disabled),
+body.pagination-dock-mobile-locked
+    .event-number-buttons.event-number-buttons--thumbs-desktop
+    .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+    transform: skewX(var(--thumb-skew)) scale(1.06) !important;
+    background: #f3f7ff !important;
+    border-color: rgba(255, 186, 80, 0.95) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+body:has(#paginationDock) .page-controls-row--mobile-only {
+    display: flex !important;
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0 clamp(14px, 4vw, 28px) 4px;
+    box-sizing: border-box;
+    flex-wrap: nowrap !important;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only {
+    display: none !important;
+}
+
+/* Style Events and Filters buttons in page controls row on desktop */
+@media (min-width: 769px) {
+    body:has(#paginationDock) .page-controls-row--mobile-only {
+        gap: 12px !important;
+    }
+
+    /* Apply dock-globe-rail__btn styling to buttons in page controls row */
+    body:has(#paginationDock) .page-controls-row--mobile-only .globe-control-btn.dock-globe-rail__btn {
+        position: relative !important;
+        inset: auto !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: skewX(-11deg) !important;
+        width: auto !important;
+        min-width: 100px !important;
+        max-width: 140px !important;
+        height: 48px !important;
+        padding: 0 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        pointer-events: auto;
+        font-size: 13px;
+        border-style: solid !important;
+        border-width: 2px 2px 2px 6px !important;
+        border-color: rgba(255, 255, 255, 0.93) !important;
+        background: var(--btn-primary-bg) !important;
+        flex-shrink: 0 !important;
+    }
+
+    body:has(#paginationDock) .page-controls-row--mobile-only .globe-control-btn.dock-globe-rail__btn:hover {
+        transform: skewX(-11deg) translateY(-3px) scale(1.04) !important;
+        background: var(--btn-primary-bg-hover) !important;
+        border-color: #fff !important;
+    }
+
+    /* Counter-skew content inside buttons */
+    body:has(#paginationDock) .page-controls-row--mobile-only .globe-control-btn.dock-globe-rail__btn > * {
+        transform: skewX(11deg) !important;
+    }
+
+    /* Counter-skew icons and images inside buttons (grandchildren) */
+    body:has(#paginationDock) .page-controls-row--mobile-only .globe-control-btn.dock-globe-rail__btn > * > * {
+        transform: skewX(11deg) !important;
+    }
+
+    /* Images should NOT be counter-skewed again (they're inside counter-skewed spans) */
+    body:has(#paginationDock) .page-controls-row--mobile-only .globe-control-btn.dock-globe-rail__btn img {
+        transform: none !important;
+    }
+
+    body:has(#paginationDock) .page-controls-row--mobile-only #eventsManageToggle .header-hub-btn-label,
+    body:has(#paginationDock) .page-controls-row--mobile-only #erasToggle .header-hub-btn-label,
+    body:has(#paginationDock) .page-controls-row--mobile-only #eventsManageToggle span:not([id$="Icon"]),
+    body:has(#paginationDock) .page-controls-row--mobile-only #erasToggle span:not([id$="Icon"]) {
+        display: inline !important;
+    }
+
+    body:has(#paginationDock) .page-controls-row--mobile-only #eventsManageToggle [id$="Icon"],
+    body:has(#paginationDock) .page-controls-row--mobile-only #erasToggle [id$="Icon"] {
+        width: 24px !important;
+        height: 24px !important;
+        margin-right: 6px !important;
+    }
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-input-container,
+body:has(#paginationDock) .page-controls-row--mobile-only .page-input-container {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 400px;
+    min-height: 48px;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-label,
+body:has(#paginationDock) .page-controls-row--mobile-only .page-label {
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', sans-serif);
+    font-size: clamp(15px, 3.5vmin, 18px);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-input,
+body:has(#paginationDock) .page-controls-row--mobile-only .page-input {
+    flex: 0 1 auto;
+    min-width: 52px;
+    width: 4.5rem;
+    max-width: 96px;
+    height: 36px;
+    margin: 0;
+    padding: 0 8px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.98);
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', sans-serif);
+    font-size: clamp(17px, 4vmin, 22px);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1;
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-input:focus,
+body:has(#paginationDock) .page-controls-row--mobile-only .page-input:focus {
+    outline: none;
+    border-color: rgba(255, 200, 100, 0.85);
+    box-shadow:
+        0 0 0 2px rgba(255, 200, 100, 0.35),
+        0 2px 14px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.32);
+}
+
+body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-total,
+body:has(#paginationDock) .page-controls-row--mobile-only .page-total {
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', sans-serif);
+    font-size: clamp(15px, 3.5vmin, 18px);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+body.pagination-dock-mobile-locked.pagination-dock-collapsed:has(#paginationDock) .event-pagination {
+    gap: 6px;
+}
+
+/*
+ * Mobile event info panel is position:fixed (z-index ~540) and extends over the dock band.
+ * Pin the cap row to the viewport so border art + trapezium always paint above the panel.
+ */
+@media (max-width: 768px) {
+    body:has(#paginationDock) .pagination-dock {
+        z-index: 680 !important;
+    }
+
+    body:has(#paginationDock) .pagination-dock-collapse-strip {
+        z-index: 685 !important;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-cap-row {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        bottom: calc(
+            var(--footer-height, 60px)
+            + var(--pagination-dock-height, 200px)
+            + var(--dock-top-cap-lift, -5px)
+        ) !important;
+        z-index: 690 !important;
+        pointer-events: none;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-cap-row .pagination-dock-top-trapezoid,
+    body:has(#paginationDock) .pagination-dock-top-cap-row .dock-globe-rail,
+    body:has(#paginationDock) .pagination-dock-top-cap-row .dock-globe-rail__btn,
+    body:has(#paginationDock) .pagination-dock-top-cap-row .page-input-container {
+        pointer-events: auto;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-border-side .pagination-dock-top-border-img {
+        z-index: 3 !important;
+    }
+
+    body:has(#paginationDock) .pagination-dock-top-cap-row .pagination-dock-top-trapezoid {
+        z-index: 4 !important;
+    }
+}
+

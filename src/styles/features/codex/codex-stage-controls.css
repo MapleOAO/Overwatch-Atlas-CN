@@ -1,0 +1,6 @@
+/* Retired — targeted selection + display toggles moved to dock rail / timeline filters. */
+.codex-stage-controls {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

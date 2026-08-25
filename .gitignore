@@ -1,0 +1,27 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+node_modules/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+.tmp-*
+
+# GitHub Pages local build output
+_site/
+
+# Audit/wiki scratch lives outside the repo (see scripts/lib/auditWorkspace.mjs).
+# Keep these ignores as a safety net if anything is recreated under scripts/.
+scripts/_wiki-quotes-cache/
+scripts/_audit-*
+scripts/_partners-*
+reports/*.generated.json
+reports/

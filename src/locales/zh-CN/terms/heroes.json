@@ -1,0 +1,489 @@
+{
+  "locale": "zh-CN",
+  "source": {
+    "id": "netease-overwatch-cn-hero-config",
+    "authority": "official-cn",
+    "landingUrl": "https://ow.blizzard.cn/heroes/",
+    "dataUrl": "https://ld5.res.netease.com/pc/zt/20241115153332/static/heroConfigs.json"
+  },
+  "count": 53,
+  "terms": [
+    {
+      "key": "Ana",
+      "translation": "安娜",
+      "officialId": "ana",
+      "role": "Support",
+      "subRole": "战术",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Anran",
+      "translation": "安燃",
+      "officialId": "anran",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Ashe",
+      "translation": "艾什",
+      "officialId": "ashe",
+      "role": "Damage",
+      "subRole": "神准",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Baptiste",
+      "translation": "巴蒂斯特",
+      "officialId": "baptiste",
+      "role": "Support",
+      "subRole": "战术",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Bastion",
+      "translation": "堡垒",
+      "officialId": "bastion",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Brigitte",
+      "translation": "布丽吉塔",
+      "officialId": "brigitte",
+      "role": "Support",
+      "subRole": "生存",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Cassidy",
+      "translation": "卡西迪",
+      "officialId": "cassidy",
+      "role": "Damage",
+      "subRole": "神准",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "D.mon",
+      "translation": "D.Mon",
+      "officialId": "dmon",
+      "role": "Tank",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "D.va",
+      "translation": "D.VA",
+      "officialId": "dva",
+      "role": "Tank",
+      "subRole": "先锋",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Domina",
+      "translation": "金驭",
+      "officialId": "domina",
+      "role": "Tank",
+      "subRole": "铁壁",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Doomfist",
+      "translation": "末日铁拳",
+      "officialId": "doomfist",
+      "role": "Tank",
+      "subRole": "先锋",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Echo",
+      "translation": "回声",
+      "officialId": "echo",
+      "role": "Damage",
+      "subRole": "侦察",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Emre",
+      "translation": "埃姆雷",
+      "officialId": "emre",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Freja",
+      "translation": "弗蕾娅",
+      "officialId": "freja",
+      "role": "Damage",
+      "subRole": "侦察",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Genji",
+      "translation": "源氏",
+      "officialId": "genji",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Hanzo",
+      "translation": "半藏",
+      "officialId": "hanzo",
+      "role": "Damage",
+      "subRole": "神准",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Hazard",
+      "translation": "骇灾",
+      "officialId": "hazard",
+      "role": "Tank",
+      "subRole": "先锋",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Illari",
+      "translation": "伊拉锐",
+      "officialId": "illari",
+      "role": "Support",
+      "subRole": "生存",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Jetpack Cat",
+      "translation": "飞天猫",
+      "officialId": "jetpackcat",
+      "role": "Support",
+      "subRole": "战术",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Junker Queen",
+      "translation": "渣客女王",
+      "officialId": "junker-queen",
+      "role": "Tank",
+      "subRole": "铁壁",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Junkrat",
+      "translation": "狂鼠",
+      "officialId": "junkrat",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Juno",
+      "translation": "朱诺",
+      "officialId": "juno",
+      "role": "Support",
+      "subRole": "生存",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Kiriko",
+      "translation": "雾子",
+      "officialId": "kiriko",
+      "role": "Support",
+      "subRole": "医疗",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Lifeweaver",
+      "translation": "生命之梭",
+      "officialId": "lifeweaver",
+      "role": "Support",
+      "subRole": "医疗",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Lúcio",
+      "translation": "卢西奥",
+      "officialId": "lucio",
+      "role": "Support",
+      "subRole": "战术",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Mauga",
+      "translation": "毛加",
+      "officialId": "mauga",
+      "role": "Tank",
+      "subRole": "斗士",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Mei",
+      "translation": "美",
+      "officialId": "mei",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Mercy",
+      "translation": "天使",
+      "officialId": "mercy",
+      "role": "Support",
+      "subRole": "医疗",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Mizuki",
+      "translation": "瑞稀",
+      "officialId": "mizuki",
+      "role": "Support",
+      "subRole": "生存",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Moira",
+      "translation": "莫伊拉",
+      "officialId": "moira",
+      "role": "Support",
+      "subRole": "医疗",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Orisa",
+      "translation": "奥丽莎",
+      "officialId": "orisa",
+      "role": "Tank",
+      "subRole": "斗士",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Pharah",
+      "translation": "法老之鹰",
+      "officialId": "pharah",
+      "role": "Damage",
+      "subRole": "侦察",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Ramattra",
+      "translation": "拉玛刹",
+      "officialId": "ramattra",
+      "role": "Tank",
+      "subRole": "铁壁",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Reaper",
+      "translation": "死神",
+      "officialId": "reaper",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Reinhardt",
+      "translation": "莱因哈特",
+      "officialId": "reinhardt",
+      "role": "Tank",
+      "subRole": "铁壁",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Roadhog",
+      "translation": "路霸",
+      "officialId": "roadhog",
+      "role": "Tank",
+      "subRole": "斗士",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Shion",
+      "translation": "死怨",
+      "officialId": "shion",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Sierra",
+      "translation": "西拉",
+      "officialId": "sierra",
+      "role": "Damage",
+      "subRole": "侦察",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Sigma",
+      "translation": "西格玛",
+      "officialId": "sigma",
+      "role": "Tank",
+      "subRole": "铁壁",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Sojourn",
+      "translation": "索杰恩",
+      "officialId": "sojourn",
+      "role": "Damage",
+      "subRole": "神准",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Soldier 76",
+      "translation": "士兵：76",
+      "officialId": "soldier-76",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Sombra",
+      "translation": "黑影",
+      "officialId": "sombra",
+      "role": "Damage",
+      "subRole": "侦察",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Symmetra",
+      "translation": "秩序之光",
+      "officialId": "symmetra",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Torbjörn",
+      "translation": "托比昂",
+      "officialId": "torbjorn",
+      "role": "Damage",
+      "subRole": "专业",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Tracer",
+      "translation": "猎空",
+      "officialId": "tracer",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Vendetta",
+      "translation": "斩仇",
+      "officialId": "vendetta",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Venture",
+      "translation": "探奇",
+      "officialId": "venture",
+      "role": "Damage",
+      "subRole": "奇袭",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Widowmaker",
+      "translation": "黑百合",
+      "officialId": "widowmaker",
+      "role": "Damage",
+      "subRole": "神准",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Winston",
+      "translation": "温斯顿",
+      "officialId": "winston",
+      "role": "Tank",
+      "subRole": "先锋",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Wrecking Ball",
+      "translation": "破坏球",
+      "officialId": "wrecking-ball",
+      "role": "Tank",
+      "subRole": "先锋",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Wuyang",
+      "translation": "无漾",
+      "officialId": "wuyang",
+      "role": "Support",
+      "subRole": "生存",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Zarya",
+      "translation": "查莉娅",
+      "officialId": "zarya",
+      "role": "Tank",
+      "subRole": "斗士",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    },
+    {
+      "key": "Zenyatta",
+      "translation": "禅雅塔",
+      "officialId": "zenyatta",
+      "role": "Support",
+      "subRole": "战术",
+      "status": "official",
+      "source": "netease-overwatch-cn-hero-config"
+    }
+  ]
+}

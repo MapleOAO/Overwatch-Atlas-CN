@@ -1,0 +1,11 @@
+/**
+ * Mobile styles ? manifest.
+ * Split per deslop: Separation of Concerns, Modularity. Each partial
+ * is under ~500 lines. app.css imports this file; this file
+ * imports the partials in order (viewport first, then component blocks).
+ */
+
+@import url('mobile/viewport.css?v=25');
+@import url('mobile/music.css?v=4');
+@import url('mobile/events-manage.css?v=4');
+@import url('mobile/event-item.css?v=3');

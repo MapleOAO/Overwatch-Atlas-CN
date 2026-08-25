@@ -1,0 +1,214 @@
+/* ========================================
+   EVENT IMAGE OVERLAY
+   ======================================== */
+
+/* Event Image Overlay (over globe) — absolute so panel open/close never reflows main#content */
+.event-image-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0); /* Transparent by default - will be set to black if no image */
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0; /* Remove padding to fill completely */
+    pointer-events: none; /* Allow clicks to pass through when hidden */
+    opacity: 0;
+    transition:
+        opacity 0.6s ease,
+        background 0.6s ease,
+        pointer-events 0s; /* Slower fade for more noticeable effect */
+    margin: 0;
+    box-sizing: border-box;
+    box-shadow: none; /* Remove shadow to prevent overlap */
+    flex: none;
+}
+
+.event-image-overlay.open {
+    display: flex !important;
+    opacity: 1;
+    pointer-events: auto; /* Capture clicks to allow hiding by clicking the image */
+    cursor: pointer; /* Show clickable cursor */
+}
+
+.event-image-overlay.fade-in {
+    opacity: 1;
+    pointer-events: auto; /* Capture clicks to allow hiding by clicking the image */
+    cursor: pointer;
+}
+
+.event-image-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none; /* Allow clicks to pass through when fading out */
+    cursor: default;
+}
+
+.event-image-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none; /* Remove shadow */
+    opacity: 0;
+    transition: opacity 0.6s ease; /* Slower fade for more noticeable effect */
+    pointer-events: auto; /* Capture clicks on the image itself */
+    border-radius: 0; /* Remove rounded edges */
+    margin: 0;
+    padding: 0;
+}
+
+.event-image-overlay img.fade-in {
+    opacity: 1;
+}
+
+.event-image-overlay img.fade-out {
+    opacity: 0;
+}
+
+.event-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto; /* Capture clicks on the image container */
+}
+
+.event-source-media-embed,
+.event-youtube-embed,
+.event-pdf-embed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 2;
+}
+
+.event-source-media-embed__frame,
+.event-youtube-embed__frame,
+.event-pdf-embed__frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+}
+
+.event-image-overlay[data-media-mode='youtube'],
+.event-image-overlay[data-media-mode='pdf'] {
+    cursor: default;
+}
+
+.event-image-overlay[data-media-mode='youtube'] .event-source-media-embed,
+.event-image-overlay[data-media-mode='youtube'] .event-youtube-embed,
+.event-image-overlay[data-media-mode='pdf'] .event-source-media-embed,
+.event-image-overlay[data-media-mode='pdf'] .event-pdf-embed {
+    pointer-events: auto;
+}
+
+.event-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0; /* Remove rounded edges */
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Desktop: no special positioning needed with flexbox layout */
+
+/* Mobile: Image overlay — top strip; height shared with #eventSlide via custom properties */
+@media (max-width: 768px) {
+    :root {
+        --event-mobile-image-top: var(--header-height, 60px);
+        /*
+         * Taller strip for vertical breathing room. Width stays edge-to-edge via cover;
+         * object-position top keeps the headline / sky portion visible when cropping.
+         */
+        --event-mobile-image-strip-height: calc(
+            min(
+                max(calc(100vw * 9 / 16), 36vh),
+                48vh
+            ) * 1.25
+        );
+        --event-mobile-image-object-position: center 6%;
+        /* Info panel sits above stage (500) but below dock chrome (620+). */
+        --event-mobile-image-overlay-z: 500;
+        --event-mobile-info-panel-z: 540;
+    }
+
+    body:has(#paginationDock) {
+        /* Panel may extend under dock; trapezium + border imgs paint above via dock z-index. */
+        --event-mobile-panel-bottom: var(--footer-height);
+    }
+
+    @media (orientation: portrait) {
+        :root {
+            --event-mobile-image-strip-height: calc(
+                min(
+                    max(calc(100vw * 9 / 16), 40vh),
+                    52vh
+                ) * 1.25
+            );
+        }
+    }
+
+    .event-image-overlay {
+        position: fixed !important;
+        top: var(--event-mobile-image-top) !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        height: var(--event-mobile-image-strip-height) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-sizing: border-box !important;
+        z-index: var(--event-mobile-image-overlay-z, 500) !important;
+        overflow: hidden !important;
+    }
+
+    /* Story / timeline hero image (#eventImage) — full width, top-anchored crop */
+    .event-image-overlay:not(.dialogue-theater-stage-overlay) #eventImage,
+    .event-image-overlay:not(.dialogue-theater-stage-overlay) .event-image-container #eventImage {
+        object-fit: cover !important;
+        object-position: var(--event-mobile-image-object-position, center top) !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .event-image-overlay:not(.open) {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+    }
+
+    .event-image-overlay.slide-open {
+        left: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+    }
+
+    /* Mobile: Image container fills strip; img top-anchored under cover */
+    .event-image-overlay:not(.dialogue-theater-stage-overlay) .event-image-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+    }
+}

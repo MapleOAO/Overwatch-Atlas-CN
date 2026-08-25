@@ -1,0 +1,317 @@
+{
+  "events": [
+    {
+      "name": "Adawe",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Antonio",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Asa",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Athena",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Aurora",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "B.O.B",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Bars",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Bez",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Benicio",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": []
+    },
+    {
+      "name": "Boomslang",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Casino",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Chikasa",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Claudio",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Efi",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Emily",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Frankie",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Geiger",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Gerard",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Harold",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Hector",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Iggy",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Ingrid",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Jackdaw",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Jiayi",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Kace",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Katya",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Kendra",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "King",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Lanet",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Liao",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Lynx 17",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Mason",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Maximillien",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Meri",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Mondatta",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Nameless",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Nobuto",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Overlord",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Revel",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Ryota",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Sakura",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Sanjay",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Susannah",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Sven",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "The Triplets",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Toshiro",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Touch Up",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Vialli",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Zera",
+      "description": "",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Dae-Hyun",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Ngumi",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "connections": []
+    },
+    {
+      "name": "Adeyemi",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "connections": []
+    }
+  ]
+}

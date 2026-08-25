@@ -1,0 +1,3559 @@
+{
+  "events": [
+    {
+      "name": "Hazard",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Glasgow",
+          "country": "United Kingdom",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Initiator",
+      "birthday": "11 November 2054",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "The Phreaks",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Oasis Ministries",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Susannah",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Touch Up",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Doomfist",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Oyo",
+          "country": "Nigeria",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Initiator",
+      "birthday": "25 May 2031",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Lucheng Interstellar",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Numbani City of Harmony",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Chao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Harold",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Adeyemi",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Antonio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Maximillien",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Ngumi",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sanjay",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Vialli",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Winston",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Congo Basin",
+          "country": "Democratic Republic of the Congo",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Initiator",
+      "birthday": "6 June 2047",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Lucheng Interstellar",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Chao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Harold",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Athena",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Wrecking Ball",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Horizon Lunar Colony",
+          "country": "Horizon Lunar Colony",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Initiator",
+      "birthday": "15 October 2062",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Junker Monarchy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Lucheng Interstellar",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Chao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Harold",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "D.va",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Busan",
+          "country": "South Korea",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Initiator",
+      "birthday": "22 June 2057",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "M.E.K.A Squad",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Dae-Hyun",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Mauga",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Apia",
+          "country": "Samoa",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Bruiser",
+      "birthday": "19 August 2041",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Caribbean Coalition",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Deepsea Raiders",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Orisa",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "City State of Numbani",
+          "country": "Numbani",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Bruiser",
+      "birthday": "9 May 2078",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Null Sector",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Anubis Directives",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Numbani City of Harmony",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Adawe",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Efi",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Roadhog",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "The Outback",
+          "country": "Australia",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Bruiser",
+      "birthday": "12 September 2028",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Junker Monarchy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Mason",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Zarya",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Novoanskoye",
+          "country": "Russia",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Bruiser",
+      "birthday": "4 December 2048",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Volskaya Industries",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Katya",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Lynx 17",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "D.mon",
+      "description": "",
+      "relevantLocations": [],
+      "heroRole": "Tank",
+      "heroSubRole": "Stalwart",
+      "birthday": "21 April 2051",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "D.mon",
+            "x": 1216,
+            "y": 1300.96,
+            "scale": 2.5,
+            "portraitKey": "D.mon"
+          },
+          {
+            "id": "gcc-link-hero-d-va",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "D.va",
+            "x": 1216,
+            "y": 406.113,
+            "scale": 2.5,
+            "portraitKey": "D.va"
+          },
+          {
+            "id": "gcc-link-npc-dae-hyun",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Dae-Hyun",
+            "x": 1934.64,
+            "y": 1644,
+            "scale": 1.5,
+            "portraitKey": "Dae-Hyun"
+          },
+          {
+            "id": "gcc-link-faction-m-e-k-a-squad",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "M.E.K.A Squad",
+            "x": 634,
+            "y": 1536,
+            "scale": 3,
+            "bgColor": "#74f1ab",
+            "factionFilename": "M.E.K.A Squad"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-d-va"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-dae-hyun"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-m-e-k-a-squad"
+          },
+          {
+            "fromId": "gcc-link-hero-d-va",
+            "toId": "gcc-link-npc-dae-hyun"
+          },
+          {
+            "fromId": "gcc-link-faction-m-e-k-a-squad",
+            "toId": "gcc-link-npc-dae-hyun"
+          },
+          {
+            "fromId": "gcc-link-faction-m-e-k-a-squad",
+            "toId": "gcc-link-hero-d-va"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": -39.30366478514952,
+          "panY": -142.0081655053134,
+          "zoom": 0.3782347161600001
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "M.E.K.A Squad",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Dae-Hyun",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Domina",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "London",
+          "country": "United Kingdom",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Stalwart",
+      "birthday": "28 August 2046",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Vishkar Corporation",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Colosseo Gladiatori",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Bhatt",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Junker Queen",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "The Outback",
+          "country": "Australia",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Stalwart",
+      "birthday": "14 June 2047",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Junker Monarchy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Mason",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Meri",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ramattra",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Secret Omnium",
+          "country": "Antarctica",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Stalwart",
+      "birthday": "29 March 2051",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Null Sector",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Anubis Directives",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Shambali Order",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Revel",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Nameless",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Anubis",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Mondatta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Reinhardt",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Stuttgrat",
+          "country": "Germany",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Stalwart",
+      "birthday": "26 June 2015",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Crusader Initiative",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Balderich",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sigma",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "The Hague",
+          "country": "Netherlands",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Tank",
+      "heroSubRole": "Stalwart",
+      "birthday": "15 March 2015",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Lucheng Interstellar",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Chao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Harold",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Anran",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Chengdu",
+          "country": "China",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "8 August 2056",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wuxing University",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Genji",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Hanamura",
+          "country": "Japan",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "28 October 2041",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Shimada Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Blackwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Asa",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sojiro",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Toshiro",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Reaper",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Los Angeles",
+          "country": "United States",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "14 December 2018",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Shimada Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Blackwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Gérard",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Antonio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Naughton",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Shion",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "9 September 2050",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "Shion",
+            "x": 1417.11,
+            "y": 1164.04,
+            "scale": 2.5,
+            "portraitKey": "Shion"
+          },
+          {
+            "id": "gcc-link-faction-hashimoto-clan",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Hashimoto Clan",
+            "x": 1790.16,
+            "y": 634.908,
+            "scale": 3,
+            "factionFilename": "Hashimoto Clan"
+          },
+          {
+            "id": "gcc-link-hero-mauga",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Mauga",
+            "x": 826.538,
+            "y": 791.066,
+            "scale": 2.5,
+            "portraitKey": "Mauga"
+          },
+          {
+            "id": "gcc-link-hero-mizuki",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Mizuki",
+            "x": 1779.78,
+            "y": 1521.75,
+            "scale": 2.5,
+            "portraitKey": "Mizuki"
+          },
+          {
+            "id": "gcc-link-npc-pompamoto",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Pompamoto",
+            "x": 1489.11,
+            "y": 704.747,
+            "scale": 1.5,
+            "portraitKey": "Pompamoto"
+          },
+          {
+            "id": "gcc-link-faction-talon-empire",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Talon Empire",
+            "x": 430.895,
+            "y": 1213.87,
+            "scale": 5,
+            "bgColor": "#000000",
+            "factionFilename": "Talon Empire"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-hashimoto-clan"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-mauga"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-mizuki"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-pompamoto"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-talon-empire"
+          },
+          {
+            "fromId": "gcc-link-faction-hashimoto-clan",
+            "toId": "gcc-link-hero-mizuki"
+          },
+          {
+            "fromId": "gcc-link-faction-hashimoto-clan",
+            "toId": "gcc-link-npc-pompamoto"
+          },
+          {
+            "fromId": "gcc-link-faction-hashimoto-clan",
+            "toId": "gcc-link-faction-talon-empire"
+          },
+          {
+            "fromId": "gcc-link-faction-talon-empire",
+            "toId": "gcc-link-hero-mauga"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": -85.41633918179686,
+          "panY": -204.33925165216192,
+          "zoom": 0.4236228820992001
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Hashimoto Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Pompamoto",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Tracer",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "London",
+          "country": "England",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "17 February 2049",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "Tracer",
+            "x": 1176,
+            "y": 1160,
+            "scale": 2.5,
+            "portraitKey": "Tracer"
+          },
+          {
+            "id": "gcc-link-npc-emily",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Emily",
+            "x": 1216,
+            "y": 528,
+            "scale": 1.5,
+            "portraitKey": "Emily"
+          },
+          {
+            "id": "gcc-link-npc-iggy",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Iggy",
+            "x": 1798,
+            "y": 864,
+            "scale": 2,
+            "portraitKey": "Iggy"
+          },
+          {
+            "id": "gcc-link-hero-l-cio",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Lúcio",
+            "x": 1798,
+            "y": 1536,
+            "scale": 2.5,
+            "portraitKey": "Lúcio"
+          },
+          {
+            "id": "gcc-link-hero-mei",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Mei",
+            "x": 1216,
+            "y": 1872,
+            "scale": 2.5,
+            "portraitKey": "Mei"
+          },
+          {
+            "id": "gcc-link-faction-overwatch",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Overwatch",
+            "x": 500.646,
+            "y": 1475.35,
+            "scale": 5,
+            "bgColor": "#003b62",
+            "factionFilename": "Overwatch"
+          },
+          {
+            "id": "gcc-link-hero-winston",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Winston",
+            "x": 634,
+            "y": 864,
+            "scale": 2.5,
+            "portraitKey": "Winston"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-emily"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-iggy"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-l-cio"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-mei"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-overwatch"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-winston"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": 63.99999999999994,
+          "panY": 34.25,
+          "zoom": 0.256875
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Emily",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Iggy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Vendetta",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Rome",
+          "country": "Italy",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "15 February 2050",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Colosseo Gladiatori",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Antonio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Maximillien",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Vialli",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Venture",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Nova Scotia",
+          "country": "Canada",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Flanker",
+      "birthday": "6 August 2052",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Los Muertos",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Palak",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Echo",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Oslo",
+          "country": "Norway",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Recon",
+      "birthday": "5 February 2065",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "The Chernobog Conspiracy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Helix Securities",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Athena",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Claudio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Hector",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Liao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Anubis",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Aurora",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sven",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Freja",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Copenhagen",
+          "country": "Denmark",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Recon",
+      "birthday": "6 September 2044",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Search & Rescue",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Maximillien",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Pharah",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Cairo",
+          "country": "Egypt",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Recon",
+      "birthday": "15 April 2045",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Helix Securities",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sam",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sierra",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Appalachian Virginia",
+          "country": "United States",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Recon",
+      "birthday": "17 April 2054",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Helix Securities",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Search & Rescue",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Kendra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sombra",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Castillo",
+          "country": "Mexico",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Recon",
+      "birthday": "31 December 2046",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "The Sombra Collective",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Los Muertos",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Volskaya Industries",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Katya",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Lynx 17",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Bastion",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Gothenburg",
+          "country": "Sweden",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "2046",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Null Sector",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Los Muertos",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Caribbean Coalition",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Anubis Directives",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Emre",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Istanbul",
+          "country": "Turkey",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "8 November 2034",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "The Chernobog Conspiracy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Search & Rescue",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Chernobog",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Junkrat",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "The Outback",
+          "country": "Australia",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "29 February 2052",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Junker Monarchy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Mei",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Xi'an",
+          "country": "China",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "5 September 2036",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Ecopoints",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Jiayi",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Soldier 76",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Bloomington",
+          "country": "United States",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "27 January 2021",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Naughton",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Vincent",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Symmetra",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Hyderabad",
+          "country": "India",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "2 October 2048",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "Symmetra",
+            "x": 1144.77,
+            "y": 992.002,
+            "scale": 2.5,
+            "portraitKey": "Symmetra"
+          },
+          {
+            "id": "gcc-link-npc-bhatt",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Bhatt",
+            "x": 1216,
+            "y": 528,
+            "scale": 1.5,
+            "portraitKey": "Bhatt"
+          },
+          {
+            "id": "gcc-link-hero-domina",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Domina",
+            "x": 1615.79,
+            "y": 221.218,
+            "scale": 2.5,
+            "portraitKey": "Domina"
+          },
+          {
+            "id": "gcc-link-hero-lifeweaver",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Lifeweaver",
+            "x": 1774.5,
+            "y": 1393.64,
+            "scale": 2.5,
+            "portraitKey": "Lifeweaver"
+          },
+          {
+            "id": "gcc-link-faction-vishkar-corporation",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Vishkar Corporation",
+            "x": 2036.85,
+            "y": 642.274,
+            "scale": 3,
+            "bgColor": "#aff7f1",
+            "factionFilename": "Vishkar Corporation"
+          },
+          {
+            "id": "gcc-link-hero-zenyatta",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Zenyatta",
+            "x": 577,
+            "y": 992,
+            "scale": 2.5,
+            "portraitKey": "Zenyatta"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-bhatt"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-domina"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-lifeweaver"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-vishkar-corporation"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-zenyatta"
+          },
+          {
+            "fromId": "gcc-link-npc-bhatt",
+            "toId": "gcc-link-faction-vishkar-corporation"
+          },
+          {
+            "fromId": "gcc-link-hero-domina",
+            "toId": "gcc-link-faction-vishkar-corporation"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": -70.85344569845583,
+          "panY": 3.3243217591505356,
+          "zoom": 0.36089088000000014
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Vishkar Corporation",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Bhatt",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Torbjörn",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Gothenburg",
+          "country": "Sweden",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Specialist",
+      "birthday": "21 September 2019",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Ironclad Guild",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Caribbean Coalition",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Claudio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Hector",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Liao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Anubis",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Ingrid",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sven",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ashe",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Bellaire",
+          "country": "United States",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Sharpshooter",
+      "birthday": "1 October 2037",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Deadlock Rebels",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "B.O.B",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Liao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Cassidy",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Austin",
+          "country": "United States",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Sharpshooter",
+      "birthday": "31 July 2039",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Deadlock Rebels",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Blackwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Liao",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Hanzo",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Hanamura",
+          "country": "Japan",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Sharpshooter",
+      "birthday": "3 November 2038",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Shimada Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Asa",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sojiro",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Toshiro",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sojourn",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Toronto",
+          "country": "Canada",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Sharpshooter",
+      "birthday": "12 January 2028",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "IJC",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Efi",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Kendra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Trembley",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Widowmaker",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Annecy",
+          "country": "France",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Damage",
+      "heroSubRole": "Sharpshooter",
+      "birthday": "19 November 2043",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Shimada Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Blackwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Gérard",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Mondatta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Naughton",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Baptiste",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Tortuga Island",
+          "country": "Haiti",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Tactician",
+      "birthday": "12 March 2041",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Los Muertos",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Caribbean Coalition",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ana",
+      "description": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "relevantLocations": [
+        {
+          "locationName": "Cairo",
+          "country": "Egypt",
+          "reasoning": "Place of Birth, Primary center of Operations"
+        },
+        {
+          "locationName": "Zurich",
+          "country": "Switzerland",
+          "reasoning": "Overwatch HQ"
+        },
+        {
+          "locationName": "Moscow",
+          "country": "Russia",
+          "reasoning": "Permanently forbidden to ender the country following the Xie Incident"
+        },
+        {
+          "locationName": "Warsaw",
+          "country": "Poland",
+          "reasoning": "Went MIA during a Sniper Duel"
+        },
+        {
+          "locationName": "Necropolis",
+          "country": "Egypt",
+          "reasoning": "Former Hideout"
+        },
+        {
+          "locationName": "Watchpoint: Gibraltar",
+          "country": "Gibraltar",
+          "reasoning": "Temporary Alliance with Overwatch"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Tactician",
+      "birthday": "1 January 2017",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "Ana",
+            "x": 1215.43,
+            "y": 1180.83,
+            "scale": 2.5,
+            "portraitKey": "Ana"
+          },
+          {
+            "id": "gcc-link-hero-cassidy",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Cassidy",
+            "x": 1216,
+            "y": 528,
+            "scale": 2.5,
+            "portraitKey": "Cassidy"
+          },
+          {
+            "id": "gcc-link-hero-emre",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Emre",
+            "x": 1691,
+            "y": 725,
+            "scale": 2.5,
+            "portraitKey": "Emre"
+          },
+          {
+            "id": "gcc-link-faction-overwatch",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Overwatch",
+            "x": 1899.09,
+            "y": 980,
+            "scale": 5,
+            "bgColor": "#003b62",
+            "factionFilename": "Overwatch"
+          },
+          {
+            "id": "gcc-link-hero-pharah",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Pharah",
+            "x": 1691,
+            "y": 1675,
+            "scale": 2.5,
+            "portraitKey": "Pharah"
+          },
+          {
+            "id": "gcc-link-hero-reaper",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Reaper",
+            "x": 1216,
+            "y": 1872,
+            "scale": 2.5,
+            "portraitKey": "Reaper"
+          },
+          {
+            "id": "gcc-link-hero-reinhardt",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Reinhardt",
+            "x": 741,
+            "y": 1675,
+            "scale": 2.5,
+            "portraitKey": "Reinhardt"
+          },
+          {
+            "id": "gcc-link-npc-sam",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Sam",
+            "x": 634,
+            "y": 1536,
+            "scale": 1.5,
+            "portraitKey": "Sam"
+          },
+          {
+            "id": "gcc-link-faction-search-rescue",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Search & Rescue",
+            "x": 544,
+            "y": 1200,
+            "scale": 2,
+            "bgColor": "#e8b460",
+            "factionFilename": "Search & Rescue"
+          },
+          {
+            "id": "gcc-link-hero-soldier-76",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Soldier 76",
+            "x": 741,
+            "y": 725,
+            "scale": 2.5,
+            "portraitKey": "Soldier 76"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-cassidy"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-emre"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-overwatch"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-pharah"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-reaper"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-reinhardt"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-search-rescue"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-soldier-76"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-sam"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": 19.427637513659562,
+          "panY": -111.26781920742194,
+          "zoom": 0.2534138880000001
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Search & Rescue",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Sam",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Jetpack Cat",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Lijiang",
+          "country": "China",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Tactician",
+      "birthday": "date unknown",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Lúcio",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Rio de Janeiro",
+          "country": "Brazil",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Tactician",
+      "birthday": "20 March 2051",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Vishkar Corporation",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Benicio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Iggy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Zenyatta",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Detroit",
+          "country": "United States",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Tactician",
+      "birthday": "14 July 2045",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Shambali Order",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Bhatt",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Mondatta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Kiriko",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Kanezaka",
+          "country": "Japan",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Medic",
+      "birthday": "7 July 2057",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "Kiriko",
+            "x": 1500.86,
+            "y": 636.589,
+            "scale": 2.5,
+            "portraitKey": "Kiriko"
+          },
+          {
+            "id": "gcc-link-npc-asa",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Asa",
+            "x": 763.057,
+            "y": 1515.11,
+            "scale": 1.5,
+            "portraitKey": "Asa"
+          },
+          {
+            "id": "gcc-link-hero-hanzo",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Hanzo",
+            "x": 691.057,
+            "y": 433.571,
+            "scale": 2.5,
+            "portraitKey": "Hanzo"
+          },
+          {
+            "id": "gcc-link-npc-kamori-san",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Kamori-san",
+            "x": 328.005,
+            "y": 1078.24,
+            "scale": 1.5,
+            "portraitKey": "Kamori-san"
+          },
+          {
+            "id": "gcc-link-hero-mizuki",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Mizuki",
+            "x": 1764.93,
+            "y": 1513.03,
+            "scale": 2.5,
+            "portraitKey": "Mizuki"
+          },
+          {
+            "id": "gcc-link-npc-toshiro",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Toshiro",
+            "x": 1120.15,
+            "y": 1868.57,
+            "scale": 2,
+            "portraitKey": "Toshiro"
+          },
+          {
+            "id": "gcc-link-faction-yamagami-blades",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Yamagami Blades",
+            "x": 1121.51,
+            "y": 1087.81,
+            "scale": 2,
+            "factionFilename": "Yamagami Blades"
+          },
+          {
+            "id": "gcc-link-faction-yokai-gang",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Yokai Gang",
+            "x": 2032.11,
+            "y": 785.654,
+            "scale": 3,
+            "bgColor": "#5acfe5",
+            "factionFilename": "Yokai Gang"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-asa"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-hanzo"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-kamori-san"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-mizuki"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-yamagami-blades"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-yokai-gang"
+          },
+          {
+            "fromId": "gcc-link-npc-asa",
+            "toId": "gcc-link-faction-yamagami-blades"
+          },
+          {
+            "fromId": "gcc-link-hero-mizuki",
+            "toId": "gcc-link-faction-yokai-gang"
+          },
+          {
+            "fromId": "gcc-link-hero-hanzo",
+            "toId": "gcc-link-npc-asa"
+          },
+          {
+            "fromId": "gcc-link-npc-asa",
+            "toId": "gcc-link-npc-kamori-san"
+          },
+          {
+            "fromId": "gcc-link-npc-asa",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-link-hero-hanzo",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-link-npc-kamori-san",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-link-hero-mizuki",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-link-faction-yamagami-blades",
+            "toId": "gcc-link-npc-toshiro"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": -31.203248742187725,
+          "panY": -117.74218896679702,
+          "zoom": 0.3608908800000002
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Yokai Gang",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Yamagami Blades",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Asa",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Kamori-san",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Toshiro",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Lifeweaver",
+      "description": "No description available.",
+      "relevantLocations": [
+        {
+          "locationName": "Chiang Mai City",
+          "country": "Thailand",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Medic",
+      "birthday": "28 April 2048",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "The Martins Collective",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Bhatt",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Palak",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Mercy",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Zurich",
+          "country": "Switzerland",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Medic",
+      "birthday": "13 May 2039",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Ingrid",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Moira",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Dublin",
+          "country": "Ireland",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Medic",
+      "birthday": "4 April 2029",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Oasis Ministries",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Talon Empire",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Shimada Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Blackwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Naughton",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Brigitte",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Gothenburg",
+          "country": "Sweden",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Survivor",
+      "birthday": "22 September 2053",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Ironclad Guild",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Ingrid",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Illari",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Runasapi",
+          "country": "Peru",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Survivor",
+      "birthday": "21 December 2060",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Inti Warriors",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Los Muertos",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wayfinder Society",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Juno",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Red Promise Colony",
+          "country": "Red Promise Colony",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Survivor",
+      "birthday": "22 March 2060",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Lucheng Interstellar",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Jiayi",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Athena",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Mizuki",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Fukuoka",
+          "country": "Japan",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Survivor",
+      "birthday": "9 April 2057",
+      "connectionCanvas": {
+        "v": 1,
+        "nodes": [
+          {
+            "id": "gcc-subject",
+            "kind": "hero",
+            "role": "subject",
+            "entityKind": "hero",
+            "entityName": "Mizuki",
+            "x": 543.351,
+            "y": 1112.35,
+            "scale": 2.5,
+            "portraitKey": "Mizuki"
+          },
+          {
+            "id": "gcc-link-faction-hashimoto-clan",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Hashimoto Clan",
+            "x": 1912.18,
+            "y": 1660.32,
+            "scale": 3,
+            "factionFilename": "Hashimoto Clan"
+          },
+          {
+            "id": "gcc-link-hero-kiriko",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Kiriko",
+            "x": 1871.63,
+            "y": 777.997,
+            "scale": 2.5,
+            "portraitKey": "Kiriko"
+          },
+          {
+            "id": "gcc-link-npc-nobuto",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Nobuto",
+            "x": 1034.54,
+            "y": 355.708,
+            "scale": 1.5,
+            "portraitKey": "Nobuto"
+          },
+          {
+            "id": "gcc-link-hero-shion",
+            "kind": "hero",
+            "role": "linked",
+            "entityKind": "hero",
+            "entityName": "Shion",
+            "x": 1176,
+            "y": 1696.32,
+            "scale": 2.5,
+            "portraitKey": "Shion"
+          },
+          {
+            "id": "gcc-link-npc-toshiro",
+            "kind": "npc",
+            "role": "linked",
+            "entityKind": "npc",
+            "entityName": "Toshiro",
+            "x": 1579.99,
+            "y": 1145.58,
+            "scale": 2,
+            "portraitKey": "Toshiro"
+          },
+          {
+            "id": "gcc-link-faction-yokai-gang",
+            "kind": "faction",
+            "role": "linked",
+            "entityKind": "faction",
+            "entityName": "Yokai Gang",
+            "x": 1708.53,
+            "y": 247.708,
+            "scale": 3,
+            "bgColor": "#5acfe5",
+            "factionFilename": "Yokai Gang"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-hashimoto-clan"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-kiriko"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-nobuto"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-hero-shion"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-subject",
+            "toId": "gcc-link-faction-yokai-gang"
+          },
+          {
+            "fromId": "gcc-link-hero-kiriko",
+            "toId": "gcc-link-faction-yokai-gang"
+          },
+          {
+            "fromId": "gcc-link-npc-nobuto",
+            "toId": "gcc-link-faction-yokai-gang"
+          },
+          {
+            "fromId": "gcc-link-faction-hashimoto-clan",
+            "toId": "gcc-link-hero-shion"
+          },
+          {
+            "fromId": "gcc-link-faction-hashimoto-clan",
+            "toId": "gcc-link-npc-toshiro"
+          },
+          {
+            "fromId": "gcc-link-hero-kiriko",
+            "toId": "gcc-link-npc-toshiro"
+          }
+        ],
+        "display": {
+          "showAngles": true,
+          "showBreaks": true,
+          "showPackets": true,
+          "snapAngles": true
+        },
+        "view": {
+          "panX": -83.6958388221878,
+          "panY": -70.183968166797,
+          "zoom": 0.3608908800000002
+        }
+      },
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Yokai Gang",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Hashimoto Clan",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Toshiro",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Nobuto",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Wuyang",
+      "description": "",
+      "relevantLocations": [
+        {
+          "locationName": "Chengdu",
+          "country": "China",
+          "reasoning": "Place of Birth"
+        }
+      ],
+      "heroRole": "Support",
+      "heroSubRole": "Survivor",
+      "birthday": "1 May 2060",
+      "connections": [
+        {
+          "kind": "faction",
+          "name": "Overwatch",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "faction",
+          "name": "Wuxing University",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "B",
+          "showInCodex": true
+        },
+        {
+          "kind": "npc",
+          "name": "Ming",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    }
+  ]
+}

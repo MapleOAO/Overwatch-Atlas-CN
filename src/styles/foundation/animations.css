@@ -1,0 +1,138 @@
+﻿.glitchy-text-container {
+    position: relative;
+    display: inline-block;
+    line-height: inherit;
+    vertical-align: baseline;
+    cursor: pointer;
+}
+
+/* Plain-name tap target when glitch is off (same regex matches as glitch spans) */
+.glitchy-text-toggle-target {
+    cursor: pointer;
+}
+
+.event-slide--inline-editing .glitchy-text-container,
+.event-slide--inline-editing .glitchy-text-toggle-target {
+    cursor: text;
+}
+
+.glitchy-text-base {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+    white-space: nowrap; /* Prevent wrapping */
+    opacity: 0.5; /* Half opacity so overlay is more visible */
+}
+
+.glitchy-text-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: rgba(255, 50, 255, 0.9); /* Bright purple - slightly transparent so base shows through */
+    z-index: 10; /* Higher z-index to ensure it's on top */
+    pointer-events: none;
+    animation: glitchChars 0.1s infinite, glitchTextColorFlicker 0.15s infinite;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    white-space: nowrap;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+@keyframes glitchChars {
+    0%, 100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-0.5px, 0.5px);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(0.5px, -0.5px);
+    }
+    75% {
+        opacity: 1;
+        transform: translate(-0.5px, -0.5px);
+    }
+}
+
+@keyframes glitchTextColorFlicker {
+    0%, 100% {
+        color: #FF66FF; /* First color */
+    }
+    33% {
+        color: #FFCCFF; /* Second color */
+    }
+    66% {
+        color: #C99BFF; /* Third color */
+    }
+}
+
+/* Ensure glitchy text doesn't overlap with other content */
+.event-slide-content h2 .glitchy-text-container,
+.event-slide-content p .glitchy-text-container {
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hacked overlay - appears over glitchy text */
+.hacked-overlay {
+    position: absolute; /* Positioned relative to .glitchy-text-container (which is position: relative) */
+    z-index: 200; /* Above everything */
+    pointer-events: none;
+    display: block; /* Changed from none to block since we control visibility with opacity */
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    overflow: visible; /* Allow image to show fully */
+}
+
+.hacked-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Show full image */
+    display: block;
+}
+
+/* Glitch effect applied at midpoint when fully visible */
+.hacked-overlay.hacked-glitch {
+    animation: hackedGlitchFilter 0.15s infinite, hackedGlitchTransform 0.15s infinite;
+}
+
+@keyframes hackedGlitchFilter {
+    0%, 100% {
+        filter: hue-rotate(0deg);
+    }
+    25% {
+        filter: hue-rotate(90deg);
+    }
+    50% {
+        filter: hue-rotate(180deg);
+    }
+    75% {
+        filter: hue-rotate(270deg);
+    }
+}
+
+@keyframes hackedGlitchTransform {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-1px, 1px);
+    }
+    50% {
+        transform: translate(1px, -1px);
+    }
+    75% {
+        transform: translate(-1px, -1px);
+    }
+}
+

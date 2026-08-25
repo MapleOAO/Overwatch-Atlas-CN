@@ -1,0 +1,13 @@
+{
+  "scope": "src/assets",
+  "baseline": {
+    "maxTotalBytes": 260000000,
+    "maxSingleFileBytes": 5000000
+  },
+  "target": {
+    "maxTotalBytes": 250000000,
+    "maxSingleFileBytes": 5000000,
+    "preferredImageFormats": [".avif", ".webp", ".svg"],
+    "preferredAudioFormats": [".opus", ".ogg"]
+  }
+}

@@ -1,0 +1,4 @@
+/* Event slide panel — aggregator */
+@import url('./event-slide-shell.css?v=3');
+@import url('./event-slide-content.css?v=3');
+@import url('./event-slide-mobile.css?v=8');

@@ -1,0 +1,101 @@
+/* ========================================
+   EVENT PAGINATION
+   ======================================== */
+
+/* Events List */
+.events-list {
+    display: grid;
+    /* Wider event manager panel gains more cards per row instead of ultra-wide cards */
+    grid-template-columns: repeat(auto-fill, minmax(198px, 1fr));
+    /* Same as dock thumb row: .event-number-buttons--thumbs-desktop --thumb-row-gap */
+    gap: 18px;
+    margin-bottom: 15px;
+    margin-top: 15px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    padding-left: 10px;
+    padding-right: 14px;
+    min-height: 0;
+    box-sizing: border-box;
+    align-content: start;
+    width: 100%;
+    max-width: 100%;
+}
+
+.events-list::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+}
+
+.events-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--scrollbar-radius);
+}
+
+.events-list::-webkit-scrollbar-thumb {
+    background: rgba(33, 150, 243, 0.6); /* Light blue for default blue palette */
+    border-radius: var(--scrollbar-radius);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.events-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(33, 150, 243, 0.8);
+}
+
+/* Firefox scrollbar */
+.events-list {
+    scrollbar-width: var(--scrollbar-firefox-width);
+    scrollbar-color: rgba(33, 150, 243, 0.6) rgba(0, 0, 0, 0.2);
+}
+
+/* Gray palette: orange scrollbar */
+body.color-palette-gray .events-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 102, 0, 0.6);
+}
+
+body.color-palette-gray .events-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 102, 0, 0.8);
+}
+
+body.color-palette-gray .events-list {
+    scrollbar-color: rgba(255, 102, 0, 0.6) rgba(0, 0, 0, 0.2);
+}
+
+/* Factions archive: full-width type row in the Event Manager grid */
+.events-list .event-archive-type-separator {
+    grid-column: 1 / -1;
+    margin: 16px 0 8px;
+    padding: 10px 6px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    border-bottom: 2px solid rgba(33, 150, 243, 0.55);
+    user-select: none;
+    pointer-events: auto;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+body.color-palette-gray .events-list .event-archive-type-separator {
+    color: rgba(255, 255, 255, 0.9);
+    border-bottom-color: rgba(255, 102, 0, 0.65);
+}
+
+/* Heroes archive: subrole divider under role (Event Manager grid) */
+.events-list .event-archive-hero-subrole-separator {
+    margin: 6px 0 4px 10px;
+    padding: 6px 6px 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    border-bottom: none;
+    border-left: 3px solid rgba(33, 150, 243, 0.45);
+}
+
+body.color-palette-gray .events-list .event-archive-hero-subrole-separator {
+    border-left-color: rgba(255, 102, 0, 0.55);
+}
+

@@ -1,0 +1,197 @@
+/* ========================================
+   EVENT FILTERS SECTION
+   ======================================== */
+
+/* Event Filters Section */
+.event-filters-section {
+    margin: 20px 0 10px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-small);
+    border-left: 3px solid var(--accent-primary);
+}
+
+.event-filters-section h3 {
+    color: var(--accent-primary);
+    font-size: 1rem;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.event-filter-header {
+    color: var(--accent-primary);
+    font-size: 0.9rem;
+    margin: 10px 0 8px 0;
+    font-weight: 600;
+    width: 100%;
+}
+
+.event-filter-header:first-child {
+    margin-top: 0;
+}
+
+.event-filter-header--category {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-filter-header-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.event-filter-header-label {
+    flex: 1;
+    min-width: 0;
+}
+
+.event-filters-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.event-filter-tag {
+    background: rgba(var(--accent-primary-rgb), 0.2);
+    color: var(--accent-primary);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(var(--accent-primary-rgb), 0.3);
+    transition: all var(--panel-transition);
+}
+
+/* Icon-only chips for event slide: show hero/faction images instead of text */
+.event-filter-tag.event-filter-tag--icon {
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0; /* sharp edges */
+}
+
+.event-filter-tag.event-filter-tag--clickable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.event-filter-tag.event-filter-tag--clickable:focus-visible {
+    outline: 2px solid var(--accent-primary, #ff6600);
+    outline-offset: 2px;
+}
+
+.event-filter-tag.event-filter-tag--icon .event-filter-image-container {
+    width: 64px;
+    height: 64px;
+    background: var(--event-filter-icon-bg);
+    border-radius: 0; /* sharp edges */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all var(--panel-transition);
+    overflow: hidden;
+}
+
+.event-filter-tag.event-filter-tag--icon.selected .event-filter-image-container,
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country.selected .event-filter-image-container {
+    position: relative;
+    overflow: visible; /* underline sits below the tile, not inside it */
+}
+
+/* Room for the underline so rows don’t clip or collide */
+.event-filter-tag.event-filter-tag--icon.selected {
+    margin-bottom: 10px;
+}
+
+.event-filter-tag.event-filter-tag--icon.selected:not(.event-filter-tag--country) .event-filter-image-container {
+    background: rgba(27, 94, 32, 0.9); /* match Filters panel selected */
+}
+
+/* Thin selected line below the chip (not stacked inside the tile) */
+.event-filter-tag.event-filter-tag--icon.selected .event-filter-image-container::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: calc(100% + 5px);
+    height: 2px;
+    border-radius: 1px;
+    background: rgba(76, 175, 80, 0.95);
+}
+
+.event-filter-tag.event-filter-tag--icon:hover .event-filter-image-container {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(var(--accent-primary-rgb), 0.4);
+}
+
+.event-filter-tag.event-filter-tag--icon .event-filter-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+    display: block;
+}
+
+/* Relevant countries: no plate behind the chip — icon carries background / hover / selected */
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country .event-filter-image-container {
+    background: transparent;
+}
+
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country .event-filter-icon--country {
+    background: var(--event-filter-icon-bg);
+    object-fit: contain;
+    transition: transform var(--panel-transition), box-shadow var(--panel-transition), background var(--panel-transition);
+}
+
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country.selected .event-filter-image-container {
+    background: transparent;
+}
+
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country.selected .event-filter-icon--country {
+    background: rgba(27, 94, 32, 0.9);
+    box-shadow: none;
+}
+
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country:hover .event-filter-image-container {
+    transform: none;
+    box-shadow: none;
+}
+
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country:hover .event-filter-icon--country {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(var(--accent-primary-rgb), 0.4);
+}
+
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country.selected:hover .event-filter-icon--country {
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(var(--accent-primary-rgb), 0.45);
+}
+
+/* Icon chips: keep outer tag clear when selected (themes add green tint to .selected) */
+.event-filter-tag.event-filter-tag--icon.event-filter-tag--country.selected {
+    background: transparent !important;
+    border: none !important;
+}
+
+.event-filter-tag.selected {
+    background: rgba(76, 175, 80, 0.3);
+    color: #4caf50;
+    border-color: #4caf50;
+    font-weight: 600;
+}

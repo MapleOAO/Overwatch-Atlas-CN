@@ -1,0 +1,875 @@
+/* Dialogue Theater — list mode aligned with Story viewer embedded layout */
+
+.dialogue-theater-list-host {
+    --story-archive-list-max-width: 2905px;
+    --story-archive-list-gutter: 13.5px;
+    --story-archive-bar-control-height: 36px;
+}
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Search controls stack above entry cards so pair-search suggestions stay visible */
+.dialogue-theater-panel-embedded #dialogueTheaterManageControls {
+    position: relative;
+    z-index: 20;
+    overflow: visible;
+}
+
+.dialogue-theater-panel-embedded #dialogueTheaterManageSearch {
+    position: relative;
+    z-index: 21;
+    overflow: visible;
+}
+
+.dialogue-theater-panel-embedded #dialogueTheaterList {
+    position: relative;
+    z-index: 1;
+}
+
+/* Larger cards than story list — room for scene + two character renders */
+.story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterList {
+    --em-visual-min: 236px;
+    --em-visual-max: 352px;
+}
+
+.story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterList .event-item {
+    min-height: 312px;
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+@media (min-width: 1201px) {
+    .story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterList.events-list {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1200px) and (min-width: 769px) {
+    .story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterList.events-list {
+        grid-template-columns: repeat(auto-fill, minmax(224px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterList .event-item {
+        min-height: 272px;
+    }
+}
+
+.story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterList.events-list {
+    --thumb-column-gap: 38px;
+    padding-left: max(calc(var(--story-archive-list-gutter) + 14px), 26px);
+    padding-right: max(calc(var(--story-archive-list-gutter) + 14px), 26px);
+}
+
+/*
+ * List thumb — scene + first two idle renders.
+ * Extra counter-skew bleed on both sides — reduces bottom-left / bottom-right parallelogram clip.
+ */
+:is(#dialogueTheaterList) .event-item__thumb-visual {
+    width: 130%;
+    margin-left: -15%;
+    transform: skewX(11deg) scale(1.03);
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb {
+    background-color: rgba(8, 18, 32, 0.92);
+}
+
+:is(#dialogueTheaterList) .event-item .event-item__thumb-media .dialogue-theater-list-thumb .event-item-preview-image__photo.dialogue-theater-list-thumb__scene {
+    z-index: 0;
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__scene {
+    object-position: center center;
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__scene-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    max-height: 88%;
+    max-width: 72%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    opacity: 1;
+    inset: auto;
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render--left {
+    left: 0;
+    transform: translateX(calc(-18% - 40px)) translateY(60px) scale(1.42);
+    transform-origin: bottom left;
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render--right {
+    right: 0;
+    transform: translateX(calc(14% + 40px)) translateY(60px) scale(1.42);
+    transform-origin: bottom right;
+}
+
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb--solo-speaker .dialogue-theater-list-thumb__render--left {
+    left: 50%;
+    transform: translateX(-50%) translateY(60px) scale(1.42);
+    transform-origin: bottom center;
+}
+
+
+
+/* Search controls — mirror .story-viewer-panel-embedded #eventsManageControls */
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageControls {
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    padding: 10px 20px 16px;
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    flex-shrink: 0;
+
+}
+
+
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageControls > #dialogueTheaterToolbarToggleBtn {
+
+    align-self: flex-start;
+
+    margin: 0 0 10px 0;
+
+}
+
+
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageControls .events-manage-controls-title {
+
+    text-align: center;
+
+    color: transparent;
+
+    font-size: 0;
+
+    line-height: 0;
+
+    margin: 0 0 clamp(16px, 2.5vmin, 24px) 0;
+
+}
+
+
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageControls .events-manage-controls-title::after {
+
+    content: 'Search';
+
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', sans-serif);
+
+    color: var(--accent-primary);
+
+    font-size: 2.2rem;
+
+    line-height: 1.2;
+
+    font-weight: 600;
+
+    display: block;
+
+}
+
+
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageSearch .events-manage-search-row--primary:not(.dialogue-theater-pair-search-row) {
+
+    position: relative;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    flex-wrap: nowrap;
+
+    gap: clamp(16px, 2.6vmin, 26px);
+
+}
+
+
+
+/* Three equal columns: Character A | Search | Character B */
+
+.dialogue-theater-pair-search-row.events-manage-search-row--primary {
+
+    --dt-pair-search-col-w: min(280px, calc((100% - 2 * clamp(18px, 3vw, 36px)) / 3));
+
+    display: grid;
+
+    grid-template-columns: repeat(3, var(--dt-pair-search-col-w));
+
+    justify-content: center;
+
+    column-gap: clamp(18px, 3vw, 36px);
+
+    row-gap: 12px;
+
+    align-items: end;
+
+    width: 100%;
+
+    max-width: min(960px, 96vw);
+
+    margin: 0 auto;
+
+}
+
+
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageSearch .dialogue-theater-pair-search-row.events-manage-search-row--primary {
+
+    display: grid;
+
+    flex-direction: unset;
+
+    align-items: end;
+
+    justify-content: center;
+
+}
+
+
+
+.dialogue-theater-pair-search-col {
+
+    position: relative;
+
+    z-index: 2;
+
+    overflow: visible;
+
+    display: grid;
+
+    grid-template-rows: 72px auto;
+
+    align-items: center;
+
+    justify-items: stretch;
+
+    gap: 8px;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+
+.dialogue-theater-pair-search-col__icon {
+
+    grid-row: 1;
+
+    grid-column: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 72px;
+
+    min-height: 72px;
+
+    box-sizing: border-box;
+
+}
+
+
+
+.dialogue-theater-pair-search-col__icon--spacer {
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+
+.dialogue-theater-pair-search-col__icon-img {
+
+    display: block;
+
+    width: 72px;
+
+    height: 72px;
+
+    object-fit: contain;
+
+    object-position: center center;
+
+    border-radius: 8px;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+
+}
+
+
+
+.dialogue-theater-pair-search-col__icon-img[hidden] {
+
+    display: none;
+
+}
+
+
+
+.dialogue-theater-pair-search-row .dialogue-theater-pair-search-col__input,
+.dialogue-theater-pair-search-row .events-search-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.dialogue-theater-pair-search-col__input-wrap {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    /* Keep suggestions stacked above the entry thumbnail grid */
+    z-index: 40;
+    overflow: visible;
+}
+
+.dialogue-theater-pair-search-col__input-wrap .dialogue-theater-autocomplete-list--overlay {
+    position: absolute !important;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    width: 100%;
+    min-width: 0;
+    max-height: 240px;
+    margin: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+.dialogue-theater-pair-search-col__input-wrap .dialogue-theater-autocomplete-list--inline {
+    position: static;
+    z-index: auto;
+    width: 100%;
+    min-width: 0;
+    max-height: 240px;
+    margin-top: 6px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+
+
+
+.dialogue-theater-pair-search-col .dialogue-theater-autocomplete-list--overlay {
+
+    position: absolute !important;
+
+    top: calc(100% + 4px);
+
+    left: 0;
+
+    right: 0;
+
+    z-index: 50;
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-height: 240px;
+
+    margin: 0;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+
+}
+
+
+
+.story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterManageSearch .dialogue-theater-pair-search-row .events-search-input,
+
+.story-viewer-panel-embedded.dialogue-theater-panel-embedded #dialogueTheaterManageSearch .dialogue-theater-pair-search-row .events-search-input--title {
+
+    width: 100%;
+
+    max-width: none;
+
+    min-width: 0;
+
+}
+
+
+
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageSearch .dialogue-theater-pair-search-row label[for='dialogueTheaterPairSearchA'],
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded #dialogueTheaterManageSearch .dialogue-theater-pair-search-row label[for='dialogueTheaterPairSearchB'] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.dialogue-theater-pair-search-col--title .dialogue-theater-pair-search-col__search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Count sits in the hero-icon row above the title search input */
+.dialogue-theater-pair-search-col__icon--count {
+    visibility: visible;
+    pointer-events: none;
+}
+
+.dialogue-theater-pair-search-col--title > .dialogue-theater-pair-search-col__input,
+.dialogue-theater-pair-search-col--title > .events-search-input--title {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+}
+
+
+
+@media (min-width: 769px) and (max-width: 900px) {
+
+    .dialogue-theater-pair-search-row.events-manage-search-row--primary {
+
+        grid-template-columns: 1fr;
+
+        justify-items: stretch;
+
+        max-width: min(360px, 92vw);
+
+    }
+
+}
+
+
+
+.dialogue-theater-era-filter-row.events-manage-search-row--secondary {
+    --dt-pair-search-col-w: min(280px, calc((100% - 2 * clamp(18px, 3vw, 36px)) / 3));
+    display: grid;
+    grid-template-columns: repeat(3, var(--dt-pair-search-col-w));
+    justify-content: center;
+    column-gap: clamp(18px, 3vw, 36px);
+    row-gap: 12px;
+    align-items: end;
+    width: 100%;
+    max-width: min(960px, 96vw);
+    margin: 10px auto 0;
+}
+
+.dialogue-theater-era-filter-col {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    align-content: end;
+}
+
+.dialogue-theater-era-filter-col .events-search-label {
+    margin: 0;
+}
+
+.dialogue-theater-era-filter {
+    grid-column: 2;
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.dialogue-theater-era-filter__controls {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.dialogue-theater-era-filter__select.events-search-input,
+.dialogue-theater-era-filter__select {
+    display: block;
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+    border: 1px solid rgba(var(--accent-primary-rgb), 0.45);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    color-scheme: dark;
+}
+
+.dialogue-theater-era-filter__select:focus {
+    outline: none;
+    border-color: rgba(var(--accent-primary-rgb), 0.85);
+    box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb), 0.25);
+}
+
+.dialogue-theater-era-filter__select option {
+    background: #1b1f27;
+    color: #fff;
+}
+
+.dialogue-theater-incomplete-first-btn {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid rgba(220, 80, 80, 0.55);
+    border-radius: 6px;
+    background: rgba(220, 80, 80, 0.12);
+    color: rgba(255, 220, 220, 0.92);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dialogue-theater-incomplete-first-btn:hover {
+    background: rgba(220, 80, 80, 0.22);
+    border-color: rgba(220, 80, 80, 0.8);
+}
+
+.dialogue-theater-incomplete-first-btn.is-active,
+.dialogue-theater-incomplete-first-btn[aria-pressed="true"] {
+    background: rgba(220, 80, 80, 0.38);
+    border-color: rgba(255, 110, 110, 0.95);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(255, 110, 110, 0.35);
+}
+
+.dialogue-theater-list__era-tag {
+    margin: 2px 0 0;
+    font-size: 11px;
+    line-height: 1.25;
+    opacity: 0.78;
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .dialogue-theater-era-filter-row.events-manage-search-row--secondary {
+        grid-template-columns: 1fr;
+        justify-items: stretch;
+        max-width: min(360px, 92vw);
+    }
+
+    .dialogue-theater-era-filter {
+        grid-column: 1;
+    }
+}
+
+.dialogue-theater-list__import-input {
+
+    position: absolute;
+
+    width: 0;
+
+    height: 0;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+
+.dialogue-theater-list__empty {
+
+    grid-column: 1 / -1;
+
+    margin: 32px 8px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    background: rgba(0, 0, 0, 0.45);
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    border-radius: 8px;
+
+}
+
+
+
+.dialogue-theater-panel-embedded #dialogueTheaterBottomBar .events-manage-action-btn.save-btn--unsaved {
+
+    background: rgba(255, 235, 59, 0.22);
+
+    border-color: rgba(255, 235, 59, 0.85);
+
+    box-shadow: 0 0 12px rgba(255, 235, 59, 0.25);
+
+}
+
+
+
+.dialogue-theater-panel-embedded #dialogueTheaterBottomBar .events-manage-action-btn.save-btn--unsaved:hover {
+
+    background: rgba(255, 235, 59, 0.34);
+
+    border-color: rgba(255, 235, 59, 0.95);
+
+}
+
+
+
+.dialogue-theater-panel-embedded #dialogueTheaterList .event-item {
+
+    cursor: default;
+
+}
+
+
+
+.dialogue-theater-panel-embedded #dialogueTheaterList .event-item__thumb-block {
+
+    cursor: pointer;
+
+}
+
+
+
+.dialogue-theater-panel-embedded #dialogueTheaterList .event-item__thumb-block:focus-visible {
+
+    outline: 2px solid rgba(var(--accent-primary-rgb), 0.85);
+
+    outline-offset: 3px;
+
+}
+
+
+
+body:has(#paginationDock) .dialogue-theater-list-host.active .dialogue-theater-panel-embedded .events-manage-content {
+    padding-bottom: calc(24px + var(--story-archive-dock-clearance, 0px));
+}
+
+@media (max-width: 768px) {
+    .dialogue-theater-panel-embedded #dialogueTheaterBottomBar .events-manage-action-btn {
+
+        flex: 1 1 calc(50% - 5px);
+
+        min-width: 0;
+
+    }
+
+    /* Theater pair search: one row — Character A | Search | Character B */
+    .dialogue-theater-pair-search-row.events-manage-search-row--primary {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+        column-gap: clamp(6px, 2vw, 10px);
+        row-gap: 0;
+        justify-content: stretch;
+        align-items: end;
+        max-width: 100%;
+        width: 100%;
+        margin-inline: 0;
+    }
+
+    .dialogue-theater-panel-embedded.story-viewer-panel-embedded
+        #dialogueTheaterManageSearch
+        .dialogue-theater-pair-search-row.events-manage-search-row--primary {
+        display: grid;
+    }
+
+    .dialogue-theater-pair-search-col {
+        grid-template-rows: auto auto;
+        gap: 6px;
+    }
+
+    .dialogue-theater-pair-search-col__icon {
+        height: clamp(52px, 14vw, 64px);
+        min-height: clamp(52px, 14vw, 64px);
+    }
+
+    .dialogue-theater-pair-search-col__icon-img {
+        width: clamp(52px, 14vw, 64px);
+        height: clamp(52px, 14vw, 64px);
+    }
+
+    .dialogue-theater-pair-search-col--title .dialogue-theater-pair-search-col__icon--spacer,
+    .dialogue-theater-pair-search-col--title .dialogue-theater-pair-search-col__icon--count {
+        height: clamp(52px, 14vw, 64px);
+        min-height: clamp(52px, 14vw, 64px);
+        visibility: visible;
+    }
+
+    .dialogue-theater-pair-search-row .dialogue-theater-pair-search-col__input,
+    .dialogue-theater-pair-search-row .events-search-input--title {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 8px;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+
+    .dialogue-theater-pair-search-row .events-search-input--title {
+        padding: 8px 10px;
+    }
+}
+
+
+
+/* Info panel — Dialogue Theater mode on #eventSlide */
+
+#eventSlide.event-slide--dialogue-theater #eventImageOverlay,
+
+#eventSlide.event-slide--dialogue-theater #eventImageToggle,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideMidControls,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideBottom,
+
+#eventSlide.event-slide--dialogue-theater #eventVariantToggles,
+
+#eventSlide.event-slide--dialogue-theater #eventGlitchToggle,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideBack,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideEra,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideOrderRow,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideLocation,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideTimelineMeta,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideFactionTypeDisplay,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideNpcCategoryDisplay,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideHeroRoleDisplay,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideHeroBirthdayDisplay,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideHeroLocationsEdit,
+
+#eventSlide.event-slide--dialogue-theater #eventRelevantLocationsSection,
+
+#eventSlide.event-slide--dialogue-theater #eventBioConnectionsSection,
+
+#eventSlide.event-slide--dialogue-theater #eventStoryFilterPlacesSection,
+
+#eventSlide.event-slide--dialogue-theater #eventSourcesSection,
+
+#eventSlide.event-slide--dialogue-theater #eventFiltersSection,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideInlineEditor,
+
+#eventSlide.event-slide--dialogue-theater #eventSlideText {
+
+    display: none !important;
+
+}
+
+
+
+#eventSlide.event-slide--dialogue-theater #eventSlideTitle {
+
+    margin-bottom: 0;
+
+}
+
+
+
+#eventSlide.event-slide--dialogue-theater.event-slide--inline-editing #eventSlideTitle {
+    outline: 2px solid rgba(var(--accent-primary-rgb), 0.55);
+    outline-offset: 4px;
+    border-radius: 4px;
+    font-family: var(--font-default);
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+
+
+
+body.color-palette-gray #eventSlide.event-slide--dialogue-theater.event-slide--inline-editing #eventSlideTitle {
+
+    outline-color: rgba(255, 102, 0, 0.65);
+
+}
+
+
+
+#eventSlide.event-slide--dialogue-theater #eventSlideScrollable {
+
+    min-height: 0;
+
+}
+

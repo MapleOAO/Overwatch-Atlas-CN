@@ -1,0 +1,57 @@
+{
+  "name": "overwatch-atlas",
+  "version": "1.0.0",
+  "description": "Overwatch Atlas — interactive lore timeline",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node scripts/generate-manifest.js && node src/server.js",
+    "generate": "node scripts/generate-manifest.js",
+    "build:pages": "node scripts/generate-manifest.js && node scripts/prepare-github-pages.mjs",
+    "dev": "node scripts/generate-manifest.js && node src/server.js",
+    "launch": "node scripts/generate-manifest.js && start cmd /k \"node src/server.js\" && timeout /t 3 /nobreak >nul && start chrome.exe http://localhost:8000",
+    "flags:lookup": "node scripts/build-flags-lookup.mjs",
+    "scrape:interactions": "node scripts/scrape-wiki-interactions.mjs",
+    "scrape:interactions:all": "node scripts/scrape-all-wiki-interactions.mjs",
+    "import:interactions": "node scripts/import-interaction-folder.mjs",
+    "import:interactions:all": "node scripts/import-all-interaction-batches.mjs",
+    "import:favorite-animal-paths": "node scripts/import-favorite-animal-paths.mjs",
+    "import:periodic-table-paths": "node scripts/import-periodic-table-paths.mjs",
+    "audit:dialogue-duplicates": "node scripts/audit-dialogue-duplicate-conversations.mjs",
+    "cleanup:dialogue-theater": "node scripts/cleanup-dialogue-theater.mjs",
+    "backfill:heroic-renders": "node scripts/backfill-heroic-renders.mjs",
+    "seed:jetpack-cat-missing": "node scripts/seed-jetpack-cat-missing.mjs",
+    "repair:dialogue-paths": "node scripts/repair-dialogue-paths-from-wiki.mjs",
+    "import:missing-wiki-interactions": "node scripts/import-missing-wiki-interactions.mjs",
+    "l10n:sync:heroes": "node scripts/localization/sync-official-heroes.mjs",
+    "l10n:sync:dialogue": "node scripts/localization/sync-huiji-dialogue.mjs --refresh",
+    "l10n:dialogue:generate": "node scripts/localization/sync-huiji-dialogue.mjs",
+    "l10n:terms:generate": "node scripts/localization/generate-term-modules.mjs",
+    "l10n:audit": "node scripts/localization/generate-term-modules.mjs --check && node scripts/localization/sync-huiji-dialogue.mjs --check && node scripts/localization/audit-untranslated.mjs",
+    "assets:audit": "node scripts/assets/audit-assets.mjs",
+    "assets:optimize:core": "node scripts/assets/optimize-core-raster-assets.mjs",
+    "assets:optimize:archive": "node scripts/assets/optimize-archive-images.mjs",
+    "assets:optimize:voice": "node scripts/assets/optimize-voice-audio.mjs",
+    "assets:optimize:music": "node scripts/assets/optimize-music-audio.mjs",
+    "assets:optimize:interface-audio": "node scripts/assets/optimize-interface-audio.mjs",
+    "assets:dedupe:exact": "node scripts/assets/dedupe-exact-images.mjs",
+    "upstream:audit": "node scripts/upstream/sync-upstream.mjs --audit",
+    "upstream:setup": "node scripts/upstream/sync-upstream.mjs --setup",
+    "upstream:test": "node scripts/upstream/sync-upstream.mjs --self-test",
+    "upstream:watch": "node scripts/upstream/sync-upstream.mjs --remote-only --require-current",
+    "upstream:check": "node scripts/upstream/sync-upstream.mjs",
+    "upstream:apply": "node scripts/upstream/sync-upstream.mjs --apply",
+    "upstream:merge": "node scripts/upstream/sync-upstream.mjs --apply",
+    "upstream:post-sync": "node scripts/upstream/post-sync.mjs"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "ffmpeg-static": "5.3.0",
+    "sharp": "^0.33.5"
+  }
+}

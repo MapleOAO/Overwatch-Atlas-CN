@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/DiegoSolanoC/Overwatch-Atlas.git",
+  "branch": "main",
+  "remote": "upstream",
+  "integrationMode": "overlay-patch",
+  "fetchDepth": 64,
+  "lastIntegratedCommit": "d6dca1e9f8d8276815d4cd8afa88107018d62f16",
+  "lastIntegratedAt": "2026-08-23T16:16:04.000Z",
+  "protectedPaths": [
+    "src/locales/",
+    "scripts/localization/",
+    "docs/localization/",
+    "config/upstream-sync.json"
+  ],
+  "derivedAssetRoots": [
+    "src/assets/"
+  ],
+  "postSyncCommand": "pnpm upstream:post-sync"
+}

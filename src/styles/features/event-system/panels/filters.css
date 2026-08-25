@@ -1,0 +1,1117 @@
+/* ========================================
+   FILTERS PANEL
+   ======================================== */
+
+/* Filters Panel (right side) - flexbox layout like event slide */
+.filters-panel {
+    position: relative;
+    width: var(--panel-filters-width-collapsed);
+    min-width: var(--panel-filters-width-collapsed);
+    max-width: var(--panel-filters-width-collapsed);
+    flex: 0 0 var(--panel-filters-width-collapsed);
+    background: var(--bg-secondary); /* Dark blue for default blue palette */
+    box-shadow: none !important; /* Remove shadow to prevent overlap */
+    transition: width var(--panel-transition), min-width var(--panel-transition), max-width var(--panel-transition), flex-basis var(--panel-transition);
+    /* Match event-slide: above main stage (event image overlay z-index 500) for protruding resize handle */
+    z-index: 540;
+    overflow-y: hidden; /* Hide panel scrollbar - only grid scrolls */
+    color: white;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+}
+
+.filters-panel.open {
+    width: var(--user-panel-filters-width, var(--panel-filters-width));
+    min-width: var(--user-panel-filters-width, var(--panel-filters-width));
+    max-width: var(--user-panel-filters-width, var(--panel-filters-width));
+    flex: 0 0 var(--user-panel-filters-width, var(--panel-filters-width));
+}
+
+/* Hide panel content when fully collapsed — keep visible while width animates closed */
+.filters-panel:not(.open):not(.panel--closing) .filters-panel-content {
+    display: none;
+}
+
+.filters-panel.panel--closing {
+    pointer-events: none;
+}
+
+.filters-panel.panel--closing .filters-panel-content,
+.filters-panel.panel--closing .music-panel-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.filters-panel.panel--closing.filters-panel--music-mode .music-panel-content {
+    display: flex;
+    height: 100%;
+    padding: 20px 20px 20px 20px;
+}
+
+/* Close is outside .filters-panel-content — when collapsed it would still paint (often over the
+   center stage / Data Archive) and steal clicks as a “phantom ×”. Only show it while open. */
+.filters-panel:not(.open):not(.panel--closing) .filters-panel-close {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    /* Mobile: Filters panel takes full width, slides from right */
+    .filters-panel {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        top: var(--header-height) !important;
+        bottom: var(--footer-height) !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        transform: translateX(100%);
+        transition: transform 0.3s ease !important;
+        box-sizing: border-box !important;
+        z-index: 2000 !important;
+    }
+
+    .filters-panel.open {
+        transform: translateX(0) !important;
+    }
+
+    /* Mobile: Ensure close button doesn't cause overflow */
+    .filters-panel-close {
+        right: 10px !important;
+        left: auto !important;
+    }
+
+    /* Mobile: Ensure filters panel content is visible and scrollable */
+    .filters-panel-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        padding: 15px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+.filters-panel-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 48px;
+    cursor: pointer;
+    color: #fff;
+    line-height: 1;
+    z-index: 201;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.filters-panel-close:hover {
+    color: var(--accent-primary); /* Light blue for default blue palette */
+}
+
+/* Gray palette: dark gray background for filters panel */
+body.color-palette-gray .filters-panel {
+    background: var(--bg-secondary) !important;
+}
+
+/* Gray palette: orange hover for filters close */
+body.color-palette-gray .filters-panel-close:hover {
+    color: var(--accent-primary);
+}
+
+.filters-panel-content {
+    padding: 20px 20px 20px 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.filters-panel .music-panel-content {
+    display: none;
+}
+
+.filters-panel.filters-panel--music-mode .filters-panel-content {
+    display: none;
+}
+
+.filters-panel.filters-panel--music-mode .music-panel-content {
+    display: flex;
+    height: 100%;
+    padding: 20px 20px 20px 20px;
+}
+
+.filters-title {
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', sans-serif);
+    color: var(--accent-primary);
+    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+/* Toolbar: [tabs | centered search | Clear/Confirm] — equal grow space on both sides of search */
+.filters-toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 12px;
+    width: 100%;
+}
+
+.filters-search-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-self: center;
+    width: min(100%, 360px);
+    min-width: 0;
+}
+
+.filters-search-label {
+    font-family: var(--font-control-bold, var(--font-default));
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.filters-search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.32);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-family: var(--font-default);
+    font-size: 14px;
+    line-height: 1.2;
+    box-sizing: border-box;
+    transition: border-color var(--panel-transition), box-shadow var(--panel-transition), background var(--panel-transition);
+}
+
+.filters-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.filters-search-input:focus {
+    outline: none;
+    border-color: rgba(var(--accent-primary-rgb), 0.9);
+    box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb), 0.24);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.filters-tabs {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    min-width: 0;
+    justify-self: start;
+}
+
+.filter-count,
+.filter-tab .filter-count,
+.filter-tab.active .filter-count,
+body.color-palette-gray .filter-tab .filter-count,
+body.color-palette-gray .filter-tab.active .filter-count {
+    color: #4caf50 !important; /* Always green on both palettes */
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.2;
+    flex-shrink: 0;
+    letter-spacing: 0.4px;
+}
+
+/* Category tabs: same chrome as Clear/Confirm, scaled to similar footprint (icon + stacked label) */
+.filter-tab {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    padding: 10px 14px 10px;
+    cursor: pointer;
+    transition: all var(--panel-transition);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 120px;
+    max-width: 120px;
+    flex: 0 0 auto;
+    text-align: center;
+    font-family: inherit;
+}
+
+.filter-tab-graphic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    line-height: 0;
+}
+
+.filter-tab-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+}
+
+.filter-tab-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    width: 100%;
+}
+
+.filter-tab-label {
+    font-family: var(--font-control-bold, var(--font-default));
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.85px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.filter-tab:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.filter-tab:active {
+    transform: translateY(0);
+}
+
+.filter-tab.active {
+    background: rgba(var(--accent-primary-rgb), 0.35);
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(var(--accent-primary-rgb), 0.25);
+}
+
+.filter-tab.active .filter-tab-label {
+    color: #fff;
+}
+
+/* Factions archive: full-width type row inside the filters modal (same language as Event Manager list) */
+.filters-grid .filters-grid-type-separator {
+    grid-column: 1 / -1;
+    margin: 14px 0 6px;
+    padding: 8px 4px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    border-bottom: 2px solid rgba(33, 150, 243, 0.45);
+    user-select: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+body.color-palette-gray .filters-grid .filters-grid-type-separator {
+    border-bottom-color: rgba(255, 102, 0, 0.55);
+}
+
+/* Heroes archive: subrole row under Role (narrower band, same grid span) */
+.filters-grid .filters-grid-hero-subrole-separator {
+    grid-column: 1 / -1;
+    margin: 4px 0 2px 12px;
+    padding: 4px 4px 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    border-left: 3px solid rgba(33, 150, 243, 0.5);
+    user-select: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+body.color-palette-gray .filters-grid .filters-grid-hero-subrole-separator {
+    border-left-color: rgba(255, 102, 0, 0.55);
+}
+
+.filters-grid {
+    display: grid;
+    /* Extra panel width adds columns (~5 at default width), not stretched tiles */
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px; /* Reduced spacing between buttons */
+    margin-bottom: 15px;
+    margin-top: 8px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    min-height: 0; /* Allow flex child to shrink */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    align-content: start; /* Prevent rows from stretching when there's extra space */
+    align-items: start; /* Row height from tallest tile only; label height capped below */
+}
+
+/* Gallery Select File–style chip boards (heroes / factions / NPCs / countries) */
+.filters-grid.filters-grid--chip-board {
+    --filters-chip-rim: clamp(5px, 0.48vw, 8px);
+    --filters-chip-max-h: clamp(72px, 5.8vw, 96px);
+    --filters-chip-max-w: calc(var(--filters-chip-max-h) - 2 * var(--filters-chip-rim));
+    --filters-chip-label-band: clamp(17px, 1.35vw, 22px);
+    --filters-chip-label-rim: clamp(3px, 0.32vw, 5px);
+    --filters-chip-board-heading-h: calc(clamp(1.2rem, 2.2vw, 1.75rem) * 0.95 + 10px);
+    --filters-chip-board-row-gap: clamp(6px, 0.85vh, 12px);
+    --filters-chip-group-gap: clamp(14px, 1.2vw, 24px);
+    --hero-bio-chip-rim: var(--filters-chip-rim);
+    --hero-bio-chip-max-h: var(--filters-chip-max-h);
+    --hero-bio-chip-max-w: var(--filters-chip-max-w);
+    --hero-bio-label-band: var(--filters-chip-label-band);
+    --hero-bio-label-rim: var(--filters-chip-label-rim);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    grid-template-columns: none;
+    gap: var(--filters-chip-board-row-gap);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.filters-chip-board {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--filters-chip-board-row-gap);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filters-chip-board__heading {
+    margin: 0;
+    padding: 0 4px 4px;
+    min-height: var(--filters-chip-board-heading-h);
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'BigNoodleToo', 'Impact', 'Arial Black', sans-serif;
+    font-style: oblique;
+    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+    font-weight: normal;
+    line-height: 0.95;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.filters-chip-board__heading--spacer {
+    visibility: hidden;
+    color: transparent;
+    text-shadow: none;
+    pointer-events: none;
+    user-select: none;
+}
+
+.filters-chip-board__roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 22px);
+    width: 100%;
+    align-items: start;
+}
+
+.filters-chip-board__rows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--filters-chip-board-row-gap);
+    width: 100%;
+}
+
+.filters-chip-board__role-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--filters-chip-board-row-gap);
+    overflow: visible;
+}
+
+/* Heroes: stacked full-width role bands (not side-by-side columns) */
+.filters-chip-board--flat .filters-chip-board__role-band {
+    width: 100%;
+    align-items: center;
+}
+
+.filters-chip-board--flat .filters-chip-board__role-band .filters-chip-board__role-heading {
+    align-self: stretch;
+}
+
+.filters-chip-board--flat .filters-chip-board__role-band .filters-chip-board__subrow {
+    justify-content: center;
+    width: 100%;
+}
+
+.filters-chip-board__role-heading {
+    margin: 0 0 2px;
+    padding: 0 4px 4px;
+    text-align: center;
+    font-family: 'BigNoodleToo', 'Impact', 'Arial Black', sans-serif;
+    font-style: oblique;
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    font-weight: normal;
+    line-height: 0.95;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.filters-chip-board__subrow {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--filters-chip-group-gap);
+    width: 100%;
+    overflow: visible;
+}
+
+.filters-chip-board--flat .filters-chip-board__subrow {
+    gap: var(--filters-chip-group-gap);
+}
+
+.filters-chip-board__role-column .filters-chip-board__subrow {
+    gap: clamp(16px, 1.3vw, 26px);
+}
+
+.filters-chip-board__subrole-group {
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.filters-chip-board__chips-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(4px, 0.42vw, 7px);
+    width: max-content;
+    max-width: 100%;
+    align-self: center;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.filters-chip-board__chips-row--wrap {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+}
+
+.filters-chip-board--flat .filters-chip-board__country-band {
+    width: 100%;
+    align-items: center;
+}
+
+.filters-chip-board--flat .filters-chip-board__country-band .filters-chip-board__role-heading {
+    align-self: stretch;
+}
+
+.filters-chip-board--flat .filters-chip-board__country-band .filters-chip-board__chips-row--wrap {
+    justify-content: center;
+    gap: clamp(6px, 0.55vw, 10px);
+    row-gap: clamp(10px, 1.2vh, 16px);
+    padding: 0 4px;
+    box-sizing: border-box;
+}
+
+.filters-chip-board__subrole-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    margin: calc(var(--filters-chip-label-band) * 0.35 + clamp(1px, 0.2vh, 3px)) 0 0;
+    padding: 0;
+    width: 100%;
+    gap: clamp(4px, 0.45vw, 7px);
+    box-sizing: border-box;
+}
+
+.filters-chip-board__subrole-label-line {
+    flex: 1 1 auto;
+    height: var(--filters-chip-label-rim);
+    min-width: 8px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
+}
+
+.filters-chip-board__subrole-label-text {
+    flex: 0 0 auto;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: clamp(11px, 0.95vw, 14px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.filters-chip-board__subrole-label--empty .filters-chip-board__subrole-label-text {
+    min-width: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+.filters-chip-wrap {
+    position: relative;
+    flex: 0 0 var(--filters-chip-max-w);
+    width: var(--filters-chip-max-w);
+    min-width: var(--filters-chip-max-w);
+    max-width: var(--filters-chip-max-w);
+    z-index: 1;
+    overflow: visible;
+}
+
+/* Countries: flags are 8:5 (640×400) — wider chip so cover does not crop the flag */
+.filters-chip-wrap.filters-chip-wrap--flag {
+    --filters-chip-max-w: calc(
+        (var(--filters-chip-max-h) - 2 * var(--filters-chip-rim)) * 8 / 5
+    );
+}
+
+.filters-chip-wrap:hover,
+.filters-chip-wrap:focus-within {
+    z-index: 50;
+}
+
+.filters-chip-wrap:has(.filter-btn.selected) {
+    z-index: 45;
+}
+
+.filters-chip-wrap:has(.filter-btn.selected)::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: -3px;
+    bottom: calc(-1 * var(--filters-chip-label-band) - 5px);
+    border: 2px solid rgba(255, 186, 80, 0.95);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 6;
+    animation: filters-chip-golden-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes filters-chip-golden-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 8px rgba(255, 186, 80, 0.65),
+            0 0 18px rgba(255, 200, 100, 0.38);
+    }
+    50% {
+        box-shadow:
+            0 0 14px rgba(255, 186, 80, 0.95),
+            0 0 28px rgba(255, 210, 100, 0.62);
+    }
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip {
+    --filters-chip-hover-scale: 1.1;
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: var(--filters-chip-max-h);
+    max-width: var(--filters-chip-max-w);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    overflow: visible;
+    box-sizing: border-box;
+    cursor: pointer;
+    transform: scale(1) translateZ(0);
+    transform-origin: center bottom;
+    transition: transform 0.2s ease;
+    isolation: auto;
+    backface-visibility: visible;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip:hover,
+.filters-grid--chip-board .filter-btn.filters-chip.selected {
+    z-index: 12;
+    transform: scale(var(--filters-chip-hover-scale)) translateZ(0);
+    box-shadow: none;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip .filter-image-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: unset;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-top: var(--filters-chip-rim) solid rgba(255, 255, 255, 0.93);
+    border-bottom: var(--filters-chip-rim) solid rgba(255, 255, 255, 0.93);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bio-chip-portrait-bg, rgba(0, 0, 0, 0.5)) !important;
+    box-sizing: border-box;
+    line-height: 0;
+    transition:
+        border-color 0.18s ease,
+        border-radius 0.18s ease,
+        background-color 0.18s ease;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip.selected .filter-image-container {
+    background: var(--bio-chip-portrait-bg, rgba(0, 0, 0, 0.5)) !important;
+    border-color: rgba(255, 255, 255, 0.93) !important;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 0;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip .filter-label {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 8;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: none;
+    border-bottom: var(--filters-chip-rim) solid transparent;
+    border-radius: 0 0 10px 10px;
+    background: #fff !important;
+    color: #0f2840;
+    opacity: 0;
+    visibility: hidden;
+    overflow: visible;
+    pointer-events: none;
+    white-space: nowrap;
+    transition:
+        opacity 0.16s ease,
+        visibility 0.16s ease;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip .filter-label-text {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #0f2840 !important;
+    white-space: nowrap;
+    overflow: visible;
+    display: block;
+    word-break: normal;
+    -webkit-line-clamp: unset;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip:hover .filter-label,
+.filters-grid--chip-board .filter-btn.filters-chip.selected .filter-label {
+    opacity: 1;
+    visibility: visible;
+    z-index: 60;
+    min-height: var(--filters-chip-label-band);
+    padding: 1px 2px calc(1px + var(--filters-chip-label-rim));
+    border-top: var(--filters-chip-label-rim) solid rgba(255, 255, 255, 0.93);
+    border-bottom: var(--filters-chip-label-rim) solid rgba(255, 255, 255, 0.93);
+    background: #fff !important;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip:hover .filter-image-container,
+.filters-grid--chip-board .filter-btn.filters-chip.selected .filter-image-container {
+    border-bottom: 0 solid transparent;
+    border-radius: 10px 10px 0 0;
+}
+
+.filters-grid--chip-board .filter-btn.filters-chip.selected .filter-label {
+    background: #fff !important;
+}
+
+@media (max-width: 1100px) {
+    .filters-chip-board__roles {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Custom scrollbar styling for filters grid */
+.filters-grid::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+}
+
+.filters-grid::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--scrollbar-radius);
+}
+
+.filters-grid::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--scrollbar-radius);
+    border: 2px solid var(--scrollbar-track);
+}
+
+.filters-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox scrollbar */
+.filters-grid {
+    scrollbar-width: var(--scrollbar-firefox-width);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.filter-btn {
+    /* Same base as icon tile so scaled/hovered layout never shows a dark hairline */
+    background: var(--event-filter-icon-bg);
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: all var(--panel-transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    isolation: isolate;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Countries tab: visible during search but unused on any event */
+.filter-btn.filter-btn--zero-event-matches {
+    opacity: 0.42;
+    filter: grayscale(0.85);
+    pointer-events: auto;
+}
+
+.filter-btn.filter-btn--zero-event-matches:hover {
+    transform: none;
+    box-shadow: none;
+    opacity: 0.55;
+}
+
+.filter-btn.filter-btn--zero-event-matches .filter-label {
+    background: #3a4a5c;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+body.color-palette-gray .filter-btn.filter-btn--zero-event-matches .filter-label {
+    background: #4a4a4a;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.filter-btn.filter-btn--zero-event-matches.selected .filter-label,
+.filter-btn.filter-btn--zero-event-matches.selected .filter-image-container {
+    opacity: 0.75;
+}
+
+.filter-btn:hover {
+    /* translateZ reduces subpixel seams when scaling with box-shadow */
+    transform: translateY(-2px) scale(1.06) translateZ(0);
+    /* Inset biased downward — uniform inset + scale often draws a dark 1px band at the top */
+    box-shadow:
+        inset 0 5px 22px 3px rgba(255, 255, 255, 0.4),
+        0 0 18px 3px rgba(255, 255, 255, 0.55),
+        0 0 38px 6px rgba(255, 255, 255, 0.22);
+}
+
+.filter-btn .filter-image-container {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--event-filter-icon-bg);
+    border-radius: 0; /* Sharp edges */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; /* No padding - image matches exactly */
+    box-sizing: border-box;
+    transition: all var(--panel-transition);
+    overflow: hidden; /* Ensure image doesn't overflow */
+    flex-shrink: 0;
+}
+
+.filter-btn.selected .filter-image-container {
+    background: rgba(27, 94, 32, 0.9); /* Darker green shade for image container */
+}
+
+.filter-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0; /* Sharp edges */
+    display: block;
+}
+
+.filter-btn .filter-label {
+    width: 100%;
+    background: #1D4A77; /* Blue for default blue palette */
+    color: white; /* White text for contrast */
+    font-family: var(--font-control-bold, var(--font-default));
+    font-size: 20px; /* Larger font for better visibility */
+    font-weight: 700;
+    padding: 6px 4px;
+    /* Overlap icon tile by 1px to hide scale/transform hairline between regions */
+    margin-top: -1px;
+    position: relative;
+    z-index: 1;
+    border-radius: 0; /* Sharp edges */
+    transition: all var(--panel-transition);
+    box-sizing: border-box;
+    letter-spacing: 0.5px; /* Better readability */
+    flex: 0 0 auto;
+    height: 3rem;
+    min-height: 3rem;
+    max-height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Line clamp lives on inner span so the label flex can vertically center short names */
+.filter-btn .filter-label-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    hyphens: auto;
+    line-height: 1.2;
+    text-align: center;
+    width: 100%;
+    max-height: calc(1.2em * 2);
+}
+
+/* Gray palette: light gray background for filter label */
+body.color-palette-gray .filter-btn .filter-label {
+    background: #707070; /* Light gray background */
+}
+
+.filter-btn.selected .filter-label {
+    background: rgba(76, 175, 80, 0.9) !important; /* Light green for label background */
+    color: white;
+    font-weight: bold;
+}
+
+/* Gray palette: ensure selected state shows green even on gray palette */
+body.color-palette-gray .filter-btn.selected .filter-label {
+    background: rgba(76, 175, 80, 0.9) !important; /* Light green for label background */
+}
+
+.filters-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px 70px 12px 15px; /* Add right padding to avoid X button overlap */
+    border-bottom: 2px solid rgba(var(--accent-primary-rgb), var(--opacity-light));
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px 8px 0 0;
+    flex-shrink: 0;
+}
+
+body.color-palette-gray .filters-actions {
+    border-bottom: 2px solid rgba(var(--accent-primary-rgb), var(--opacity-light));
+}
+
+.filters-actions-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    justify-self: end;
+}
+
+/* Narrow panel: stack toolbar rows instead of crushing the search field */
+@media (max-width: 1100px) {
+    .filters-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-tabs,
+    .filters-search-wrap,
+    .filters-actions-buttons {
+        justify-self: stretch;
+        width: 100%;
+    }
+
+    .filters-search-wrap {
+        width: 100%;
+        max-width: none;
+    }
+
+    .filters-actions-buttons {
+        justify-content: flex-start;
+    }
+}
+
+.filters-action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    padding: 14px 28px; /* Bigger padding */
+    font-family: var(--font-control-bold, var(--font-default));
+    font-size: 16px; /* Larger font */
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--panel-transition);
+    min-width: 120px; /* Minimum width for consistency */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px 8px;
+    min-height: 86px;
+}
+
+.filters-action-btn__icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    pointer-events: none;
+    flex: 0 0 auto;
+}
+
+.filters-action-btn__label {
+    line-height: 1;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Match-count under Confirm — same green badge language as category tabs */
+.filters-confirm-btn .filter-count {
+    display: none;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.filters-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.filters-action-btn:active {
+    transform: translateY(0);
+}
+
+.filters-confirm-btn {
+    background: rgba(33, 150, 243, 0.4); /* Blue for default blue palette */
+    border-color: #2196F3;
+}
+
+.filters-confirm-btn:hover {
+    background: rgba(33, 150, 243, 0.6);
+    border-color: #42a5f5;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+/* Gray palette: orange confirm button */
+body.color-palette-gray .filters-confirm-btn {
+    background: rgba(255, 102, 0, 0.4);
+    border-color: #ff6600;
+}
+
+body.color-palette-gray .filters-confirm-btn:hover {
+    background: rgba(255, 102, 0, 0.6);
+    border-color: #ff8833;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.4);
+}
+
+/* Desktop: open filters via the right-edge panel handle (or F); header toggle is mobile-only. */
+@media (min-width: 769px) {
+    #filtersToggle {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+}

@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "codec": "libopus",
+  "files": {
+    "src/assets/audio/Themes/Null Sector.ogg": {
+      "kind": "theme",
+      "source": "src/assets/audio/Themes/Null Sector.mp3",
+      "sourceSha256": "cc98c23d6858df7d0844e16bebb389e98f73c253d7875c7c4a27fdaca1d53b65",
+      "sha256": "008d375502d5530f93500c68a62fe8a96233bc36bc1b6dd34a5622bdbabf15e1",
+      "bytes": 606339,
+      "bitrate": "64k",
+      "channels": 2
+    },
+    "src/assets/audio/Themes/Overwatch.ogg": {
+      "kind": "theme",
+      "source": "src/assets/audio/Themes/Overwatch.mp3",
+      "sourceSha256": "5d73642668a113998e7c03d6167325d698a3f9082e1ee110053b1ab0c7f3625a",
+      "sha256": "34a5e1acca7911fdb706c18c688a46e3569be7041e46530ca6dcfe715e24d84e",
+      "bytes": 675524,
+      "bitrate": "64k",
+      "channels": 2
+    },
+    "src/assets/audio/Themes/Talon.ogg": {
+      "kind": "theme",
+      "source": "src/assets/audio/Themes/Talon.mp3",
+      "sourceSha256": "a47b969cc9bd1778121722fabe37783f326007bd176a51ca8477306917d640e8",
+      "sha256": "fb4a2b196ca2a61e12361bd680946869304e9854383f483a85907dbb8df70d72",
+      "bytes": 692462,
+      "bitrate": "64k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Color Change.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Color Change.mp3",
+      "sourceSha256": "3cb54b2ad09e9c9e6947d18432721f7e0bc085644ef9fbd9f262e9169ce5abe5",
+      "sha256": "6177507edfc27fde54daabc9d4cba2a5f9fde55772b58884ba58aa69f80c79a9",
+      "bytes": 7173,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Event Click.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Event Click.mp3",
+      "sourceSha256": "30be29d4f736cb82e7c6ac68f4b08dad55a8670d33e43b5601b6c220d95457dc",
+      "sha256": "02d00e3da8925d5e267d48ad2a73ecb3e8179af5b926c1cdb25d914f6088fa62",
+      "bytes": 12822,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Event Manager.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Event Manager.mp3",
+      "sourceSha256": "6a8bcc2aacf8d32810728f552ff26c7d3e8c59446454d0f868f7c1dbbdd4b47c",
+      "sha256": "3fc86ed01ce7d4b1b54436b2a34babd6a897bfd6b280cff28d6396ad776fbb37",
+      "bytes": 7266,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Filter Button.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Filter Button.mp3",
+      "sourceSha256": "ff53964eff155670b0cf0ebc75ba34d1587abad70fa7a1cf516155dadc817aa9",
+      "sha256": "b087ed67c639005cd97c1ce0abfbd7ce43535f33ca58de875cf275624bb558c5",
+      "bytes": 7976,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Filter Clear.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Filter Clear.mp3",
+      "sourceSha256": "44012ba923b3f0bbe2f5aee722f65faf1b49139f164d4ffc0e8cf74fbada31d6",
+      "sha256": "26578c7c2c222b87d71b6110e3a6f2252759e07a7982723038738499ca9d270c",
+      "bytes": 11248,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Filter Confirm.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Filter Confirm.mp3",
+      "sourceSha256": "7ec24f2a164ae15faf94516f0b021cbcac98c23c7c70f4f8e07b0f6b4b46b4ba",
+      "sha256": "728752d0c902c72b69a63b6d37a0cf704d15c4d986527fcbe19f6423e8a691fd",
+      "bytes": 50465,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Filter Off.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Filter Off.mp3",
+      "sourceSha256": "d50298a0851a43e5f0a33d232cdab5e5524211a63f08f3fad4efd7c2ee744d9d",
+      "sha256": "71c4582007e454fc327889ebe24e8fc8e49d79bb485d3ca53fb685f803784f11",
+      "bytes": 14286,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Filter Pick.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Filter Pick.mp3",
+      "sourceSha256": "aedd0b98c09409cb0b68aaefa0d67c0e5296770ae553586deba718e747085302",
+      "sha256": "81adc4eaec6a4d0abce9fb51229d33360c92f8646e9c487916a823661fe60c55",
+      "bytes": 5321,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Hack Off.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Hack Off.mp3",
+      "sourceSha256": "8d83faefada5a1e654698ea4102ea53bd6d0b5b9f7d89909cff933cdf15d4440",
+      "sha256": "14ee89af851ab135cbb659568e13c8865b4c0ea135e117ed650ef72391d2eb41",
+      "bytes": 7063,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Hack On.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Hack On.mp3",
+      "sourceSha256": "66098ad4cd283604ad4fb217beffd49855e9d1cd5568280e084e6d56986d94fa",
+      "sha256": "bc1b48e4419cc77c6cd8cbef499394cc4b50a8505d94b04bd6947663e17f216a",
+      "bytes": 14700,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Image Display.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Image Display.mp3",
+      "sourceSha256": "6c66046a4307b88a2dae79f2cc0d7d0edb8a9f6be230c4210a9e9f8cc537f355",
+      "sha256": "74563383f5c5e70cb2b4a27642abde9d7f1e7c2b2d1f79fa5102f9c9d4604846",
+      "bytes": 9318,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Light.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Light.mp3",
+      "sourceSha256": "5e2e9e6743e81efb8dc3a738567b24f067e1c045819ef2df82f56d1f35c290f4",
+      "sha256": "626b2888291e8e92ca99f2be5544fb3269d07afadaa3fe5d6305941db6be1a93",
+      "bytes": 15439,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Mode Switch.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Mode Switch.mp3",
+      "sourceSha256": "b75d92e0e0211257e1fa653c59d9df8c82dc0521c7aa7bfa44471a9afb76e4df",
+      "sha256": "71aed1bd5e77bf364f3e91a625a2cdc304d7229ccef15db4dbd5f78da79741a1",
+      "bytes": 8011,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Music.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Music.mp3",
+      "sourceSha256": "379174ae20b900140c14c97cf1ff7fc1362081f0be1e2a66a924ddd5588f7e7a",
+      "sha256": "fbc9f482e8180ff2f15ff5aae720ba651d30dbd27b8818791f975d7fe5685ac2",
+      "bytes": 36481,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Node Select.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Node Select.mp3",
+      "sourceSha256": "c3368d283be32254db5f8d91b7ca6bacb1108e8f573de8b13cf7c52e070c26ba",
+      "sha256": "e7bc597ee6b0f80d9e1572d85370232842bce1dc112f6f680dc503b43746d37b",
+      "bytes": 9337,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Page.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Page.mp3",
+      "sourceSha256": "7c984210849256b8593d561f4b02f91c8136a7bb85045a2ee4db343c9fe68713",
+      "sha256": "6ef6d9c51dcfb2588eb40d4097c3c74f1a358dece7a58a913f196545f709e36e",
+      "bytes": 7395,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Radiate.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Radiate.mp3",
+      "sourceSha256": "8fad573fbab9fb88b200b0f73f02f65716a1179ed473e0ec9d1c747fb5c3634a",
+      "sha256": "3d03415ca6ffd42501db394f6815d340eb1bcd98b085ba9bc2f05b0a2d645799",
+      "bytes": 15772,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Rotation Toggle.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Rotation Toggle.mp3",
+      "sourceSha256": "62fcc55588b618a00ebcb323458afbadfa37e41e1a4b39d8a1d9ae6086d94e3c",
+      "sha256": "e63262c13b22bce68814924c80948b15fc8f07fe4891bfe07034a25d338df58d",
+      "bytes": 5160,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Space Panel Off.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Space Panel Off.mp3",
+      "sourceSha256": "532c12c80f5180bc871d838c6d85a45ed6a09f8e82a4f04c570d92ad2282b12e",
+      "sha256": "d5d9f0be8b3d82f06459d7aea2326e7e746c32d8ffb0c018011169056b517896",
+      "bytes": 8504,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Space Panel On.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Space Panel On.mp3",
+      "sourceSha256": "4d04baee54e0c0be3ac570625e949a22a69d2897ab6fe79d118b372df8423276",
+      "sha256": "950f79f7d898067272777890258f198b88787333d63978df2fd4ba623673ec20",
+      "bytes": 68886,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Switch Event.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Switch Event.mp3",
+      "sourceSha256": "83a42932197403370565362b25510a342b18d07b4e6fee3833273618ad68f8c3",
+      "sha256": "ea0ea92c3630651418c71b62e57f41729689b435b95d69da34f8c1563d2d9eeb",
+      "bytes": 12791,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Switch Map.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Switch Map.mp3",
+      "sourceSha256": "005623da7669c802441c5450d612f3310b93dbb853b1fa0bba76e5cb1a356a13",
+      "sha256": "84c01527de625d0b59dbff173dd12698ee2de52be5c99a9533a412878f334579",
+      "bytes": 9561,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/tick.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/tick.mp3",
+      "sourceSha256": "47431f9cb34e29852a374dba80544c55c4a09a6d22928d29ef5e55eb0ad154df",
+      "sha256": "834924effb349b61269571da40aadb8d14ac89dc4f17532244ad4138c5583279",
+      "bytes": 4935,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Transport Toggle.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Transport Toggle.mp3",
+      "sourceSha256": "5d57d7ffcfc55c531875f9186e836f4149b88e2da5dbcfed223697a9e088cd2d",
+      "sha256": "2fda7589b9eada27d1da430c50cd1c40ca4740d076c43f6f242d5a5258ddede8",
+      "bytes": 11626,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Weather.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Weather.mp3",
+      "sourceSha256": "2a1cc162ae8ee9b9dcf8f415f1e067ed5e0e309e7cfc7ff2be6268df7c5f782c",
+      "sha256": "44f090b07cb50ddb5daa61c2912fb48e6b99b7844c89039f1a3226c7830b815b",
+      "bytes": 10267,
+      "bitrate": "48k",
+      "channels": 2
+    },
+    "src/assets/audio/sfx/Welcome.ogg": {
+      "kind": "sfx",
+      "source": "src/assets/audio/sfx/Welcome.mp3",
+      "sourceSha256": "b50194f2d7ed4dedd3d67510a78c1690ce02a8c00784aa62a2856b6dd2d8d367",
+      "sha256": "6e154de9cfd18d759c0bc6221c93e234584b607b5bc59b1c0202c83656fc9788",
+      "bytes": 12041,
+      "bitrate": "48k",
+      "channels": 2
+    }
+  },
+  "generatedAt": "2026-08-24T16:08:28.745Z",
+  "optimizedThisRun": 0,
+  "retainedThisRun": 0,
+  "savedBytesThisRun": 0
+}

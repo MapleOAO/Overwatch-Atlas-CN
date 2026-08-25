@@ -1,0 +1,1344 @@
+{
+  "events": [
+    {
+      "name": "Casino",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "MEKA"
+    },
+    {
+      "name": "Dae-Hyun",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "MEKA",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "D.va",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "D.mon",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "King",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "MEKA"
+    },
+    {
+      "name": "Myung",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "MEKA"
+    },
+    {
+      "name": "Overlord",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "MEKA"
+    },
+    {
+      "name": "Boomslang",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Phreaks"
+    },
+    {
+      "name": "Jackdaw",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Phreaks"
+    },
+    {
+      "name": "Revel",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Phreaks",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Ramattra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Susannah",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Phreaks",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Hazard",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Touch Up",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Phreaks",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Hazard",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "B.O.B",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Deadlock",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Ashe",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Bars",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Deadlock"
+    },
+    {
+      "name": "Bez",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Deadlock"
+    },
+    {
+      "name": "Frankie",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Deadlock"
+    },
+    {
+      "name": "The Triplets",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Deadlock"
+    },
+    {
+      "name": "Asa",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Shimada",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Genji",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Hanzo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Kiriko",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Kamori-san",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Shimada",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Kiriko",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sojiro",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Shimada",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Genji",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Hanzo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Toshiro",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Shimada",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Genji",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Hanzo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Kiriko",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Mizuki",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Kuroura",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Hashimoto"
+    },
+    {
+      "name": "Pompamoto",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Hashimoto",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Shion",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Chikasa",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Yokai"
+    },
+    {
+      "name": "Nobuto",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Yokai",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Mizuki",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ryota",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Yokai"
+    },
+    {
+      "name": "Sakura",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Yokai"
+    },
+    {
+      "name": "Geiger",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Junkers"
+    },
+    {
+      "name": "Mason",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Junkers",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Roadhog",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Junker Queen",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Meri",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Junkers",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Junker Queen",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Carmilla",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Gladiators"
+    },
+    {
+      "name": "Magnus",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Gladiators"
+    },
+    {
+      "name": "Maximus",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Gladiators"
+    },
+    {
+      "name": "Titus",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Gladiators"
+    },
+    {
+      "name": "Zephyrus",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Gladiators"
+    },
+    {
+      "name": "Chao",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Lucheng",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Winston",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Wrecking Ball",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Sigma",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Harold",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Lucheng",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Winston",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Wrecking Ball",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Sigma",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Jiayi",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Lucheng",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Mei",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Juno",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Adawe",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Orisa",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Athena",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Winston",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Juno",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Claudio",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Torbjörn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Efi",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Orisa",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Sojourn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Gérard",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Reaper",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Widowmaker",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Hector",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Torbjörn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Liao",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Overwatch",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Torbjörn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Ashe",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Cassidy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Adeyemi",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Talon",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Antonio",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Talon",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Reaper",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Vendetta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Chernobog",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Talon",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Emre",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Maximillien",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Talon",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Vendetta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Freja",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ngumi",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sanjay",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Talon",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Vialli",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Talon",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Doomfist",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Vendetta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Lanet",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Null Sector"
+    },
+    {
+      "name": "Nameless",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Null Sector",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Ramattra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Zera",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Null Sector"
+    },
+    {
+      "name": "Alisa",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures"
+    },
+    {
+      "name": "Anubis",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Ramattra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Torbjörn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Aurora",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Balderich",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Reinhardt",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Bhatt",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Domina",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Symmetra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Zenyatta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Lifeweaver",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Katya",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Zarya",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Sombra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Mondatta",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Ramattra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Widowmaker",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Zenyatta",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Naughton",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Reaper",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Soldier 76",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Widowmaker",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Moira",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Osai",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures"
+    },
+    {
+      "name": "Palak",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Venture",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Lifeweaver",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Portero",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Influential Figures"
+    },
+    {
+      "name": "Benicio",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Lúcio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Emily",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Tracer",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Iggy",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Tracer",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Lúcio",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ingrid",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Torbjörn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Mercy",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Brigitte",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Kace",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Civilians"
+    },
+    {
+      "name": "Kendra",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Sierra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Sojourn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Lynx 17",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Zarya",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Sombra",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Ming",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Wuyang",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sam",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Pharah",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Ana",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Sven",
+      "description": "No description available.",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Echo",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        },
+        {
+          "kind": "hero",
+          "name": "Torbjörn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Trembley",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Sojourn",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    },
+    {
+      "name": "Vincent",
+      "description": "",
+      "relevantLocations": [],
+      "npcCategory": "Civilians",
+      "connections": [
+        {
+          "kind": "hero",
+          "name": "Soldier 76",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "thisEntryLane": "A",
+          "showInCodex": true
+        }
+      ]
+    }
+  ]
+}

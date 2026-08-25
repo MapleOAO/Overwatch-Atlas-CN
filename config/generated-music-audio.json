@@ -1,0 +1,536 @@
+{
+  "version": 2,
+  "codec": "libopus",
+  "bitrate": "64k",
+  "channels": 2,
+  "files": {
+    "src/assets/audio/music/Adventurer.ogg": {
+      "source": "src/assets/audio/music/Adventurer.mp3",
+      "sourceGitBlob": "e6d9474515396653a1939bdb7bc0e51855088f41",
+      "sha256": "105a873f7497b9d1ad4042dc5f6def846def00876820f057e51d691123bdfa6b",
+      "sourceBytes": 912377,
+      "bytes": 455526,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Aatlis.ogg": {
+      "source": "src/assets/audio/music/Aatlis.mp3",
+      "sourceGitBlob": "339a350bb041461a8d1073ff3b72e5b3725d95d5",
+      "sha256": "56ac6da435ea287416caaa0d18c5b872e26d39af6685fab4d3277c81055e663f",
+      "sourceBytes": 1125749,
+      "bytes": 475979,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/A New Era.ogg": {
+      "source": "src/assets/audio/music/A New Era.mp3",
+      "sourceGitBlob": "a5e085f2512c23cfd786ae87887db4bb66732653",
+      "sha256": "19b80966b1ca7a64295404647853222bbaa74267dad54b57d2fa75e8aa67c054",
+      "sourceBytes": 2805061,
+      "bytes": 835339,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Amaterasu.ogg": {
+      "source": "src/assets/audio/music/Amaterasu.mp3",
+      "sourceGitBlob": "c8a889c866fb937b73bebc1e67facf62e6ca732c",
+      "sha256": "284ba5158fa85f82f71fef542b47a21713bcbcdf8f7369ccf802f90320f42e0a",
+      "sourceBytes": 908387,
+      "bytes": 512343,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Anniversary Suite.ogg": {
+      "source": "src/assets/audio/music/Anniversary Suite.mp3",
+      "sourceGitBlob": "de127579a3d595ac24def98261a6c20f4032262a",
+      "sha256": "8521a798f19cd65b174329ef2a6b3c71c83c406c1cc0f2357e9ecf0787709498",
+      "sourceBytes": 2445279,
+      "bytes": 1131749,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Ayutthaya.ogg": {
+      "source": "src/assets/audio/music/Ayutthaya.mp3",
+      "sourceGitBlob": "2917736f21ff3c7853e82922def4acb2a81e7b93",
+      "sha256": "4ba01a4a5bd34ad395f9505e7aca04e27c00d71b3faaeb57ebc42e7d487ce62b",
+      "sourceBytes": 1605164,
+      "bytes": 691401,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Answering the Call.ogg": {
+      "source": "src/assets/audio/music/Answering the Call.mp3",
+      "sourceGitBlob": "d7ebe4903bf259723847e031481f9286c14d799d",
+      "sha256": "7b2edd6bd70a71cf21039e0f7bd67fe709c856b6b41a52b0237a5becddae7d58",
+      "sourceBytes": 3912862,
+      "bytes": 1123725,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Blizzard World.ogg": {
+      "source": "src/assets/audio/music/Blizzard World.mp3",
+      "sourceGitBlob": "689add7fb3a9948257105d9259d9d94b7bbb0410",
+      "sha256": "87fb847a2209bcb8e3f14a1b964f7e38e009d1c36012b3669d3efbd4d27d28d4",
+      "sourceBytes": 1718784,
+      "bytes": 738244,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Busan.ogg": {
+      "source": "src/assets/audio/music/Busan.mp3",
+      "sourceGitBlob": "0cc69c38aebf6e33a286b1bcc3bdf56b6b1fa0b1",
+      "sha256": "051a00fdaab2183735a8f5cce9815a1e7c360379af379d0f5a2c80412934cf18",
+      "sourceBytes": 1993004,
+      "bytes": 884154,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Call of the Hunt.ogg": {
+      "source": "src/assets/audio/music/Call of the Hunt.mp3",
+      "sourceGitBlob": "49c37c9befdbafae5e8c746d36b8e26940d450b3",
+      "sha256": "878f9360b44787e89a87127b62df4693f9da91a8e9139a3c6b91d8f9345cb8d5",
+      "sourceBytes": 1912275,
+      "bytes": 903451,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Château Guillard.ogg": {
+      "source": "src/assets/audio/music/Château Guillard.mp3",
+      "sourceGitBlob": "6fa89b8e27516d4d8d09db576a2a2b06ae4b644d",
+      "sha256": "86f3b388f6bab47412390b94de7abc1978ef36845ae797ece6af535a400fa62c",
+      "sourceBytes": 1421996,
+      "bytes": 631606,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Colosseo.ogg": {
+      "source": "src/assets/audio/music/Colosseo.mp3",
+      "sourceGitBlob": "1ef06776b0d3a127c7c50e2e1a3ddf1eaf4964c1",
+      "sha256": "957df0ee5a12ba59c2a2372b0e290481a1630b402527a4561bc452dc8e7c0d0c",
+      "sourceBytes": 2035807,
+      "bytes": 606720,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Desperado.ogg": {
+      "source": "src/assets/audio/music/Desperado.mp3",
+      "sourceGitBlob": "64dfe194fcdab670e4bb5e0b11389d504812c67d",
+      "sha256": "c21083c2d34a1e6a9266d9ef4d1fae3bf87afadf6e8cf75c235e8f74a27a3665",
+      "sourceBytes": 1077231,
+      "bytes": 476800,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Dokiwatch.ogg": {
+      "source": "src/assets/audio/music/Dokiwatch.mp3",
+      "sourceGitBlob": "76490fedc4308eabddbf19ebbc7d8d9e42b0c858",
+      "sha256": "47fec62420415d85ee7fe6fc3a1d2b36ecf2c7f626878437ceaa0f2f29b7648e",
+      "sourceBytes": 1111538,
+      "bytes": 513730,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Conquest.ogg": {
+      "source": "src/assets/audio/music/Conquest.mp3",
+      "sourceGitBlob": "0abb0b131fd143954c7726f10495f048995c266c",
+      "sha256": "edec0993d8d8e18a53bbfb6af65d3ebaf8fe34fa4fa749746e269618fb50986b",
+      "sourceBytes": 2081597,
+      "bytes": 965988,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Eichenwalde.ogg": {
+      "source": "src/assets/audio/music/Eichenwalde.mp3",
+      "sourceGitBlob": "0f73d458a784e5912e186a17a2e65ef2db9323c5",
+      "sha256": "8328a51b0d91d3040dfece550b31291bde71eddc54c4c69f9d5dc15cc908a74a",
+      "sourceBytes": 1046287,
+      "bytes": 428977,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Dorado.ogg": {
+      "source": "src/assets/audio/music/Dorado.mp3",
+      "sourceGitBlob": "edf50c749800c09080522c214377eb4e43a687ab",
+      "sha256": "0f6750431d5a27f165ef7fd9097bce2acfc5b1135302edf1b3363e342d13a455",
+      "sourceBytes": 1641260,
+      "bytes": 742807,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Emperor.ogg": {
+      "source": "src/assets/audio/music/Emperor.mp3",
+      "sourceGitBlob": "e50c8e00d272b2d404efad00c14cfdcef485d54c",
+      "sha256": "fccf8eda6009237d1d007dc56540733b7cefa109d2d6a9c17508359b49f18434",
+      "sourceBytes": 1890690,
+      "bytes": 797157,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Hanamura.ogg": {
+      "source": "src/assets/audio/music/Hanamura.mp3",
+      "sourceGitBlob": "54c2bf1cd7ac0ff7aea4fc60f277391b3d26e368",
+      "sha256": "5c4350eab594b8688c92931e0f35a211bbd896dca4bf239ac11b86b7237c5602",
+      "sourceBytes": 1829036,
+      "bytes": 852040,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Gothenburg.ogg": {
+      "source": "src/assets/audio/music/Gothenburg.mp3",
+      "sourceGitBlob": "8e4b29cbd568069d2cbcfc17817cbff1b718d58b",
+      "sha256": "ad39145172df5fb63f593cb8f3eb977a11e2f3260d8b443cb527252ed6c3cdc1",
+      "sourceBytes": 5026106,
+      "bytes": 973017,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Hollywood.ogg": {
+      "source": "src/assets/audio/music/Hollywood.mp3",
+      "sourceGitBlob": "65610ce75fa631822a46eabd050eee4b149e8346",
+      "sha256": "fd009651036d9aceec2e35e70ae5825b0c4d8a32d93b6eb527808fd88efe3765",
+      "sourceBytes": 1265324,
+      "bytes": 543513,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Hold Your Ground.ogg": {
+      "source": "src/assets/audio/music/Hold Your Ground.mp3",
+      "sourceGitBlob": "d2a6b6b629aaa757b316bc98bc5a8a12f52fea7a",
+      "sha256": "c51c1a5793d820956f9ef00628f2a318ec3185db94f6f915ab51dead2c53f9a6",
+      "sourceBytes": 1448120,
+      "bytes": 656466,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Havana.ogg": {
+      "source": "src/assets/audio/music/Havana.mp3",
+      "sourceGitBlob": "27d5ea30c25f721415fbe71c0107dceb00a30c39",
+      "sha256": "d0ab281e65570e7dcff682a6ab427561189634a825a267e189c2e20c87914e8d",
+      "sourceBytes": 2774444,
+      "bytes": 1202038,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Horizon Lunar Colony.ogg": {
+      "source": "src/assets/audio/music/Horizon Lunar Colony.mp3",
+      "sourceGitBlob": "8bac7d0fcc28a329621e526e29f4f63a759c6ddb",
+      "sha256": "1d66cd822d3b3b118945e7a1cec25cb5a66044d160c3fd6a79d9f01a62cc582b",
+      "sourceBytes": 1881644,
+      "bytes": 879176,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Ilios.ogg": {
+      "source": "src/assets/audio/music/Ilios.mp3",
+      "sourceGitBlob": "68ddfd0f211d9217f75b3c70d98a534b2667779e",
+      "sha256": "b493a368ed34a5c82996f4767a7c8e8c9c4c33f3c767405f4bfb7156d25e5557",
+      "sourceBytes": 1549100,
+      "bytes": 693949,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Hop Online.ogg": {
+      "source": "src/assets/audio/music/Hop Online.mp3",
+      "sourceGitBlob": "29bc3664aaf57ac5ac8152802bdd67662060e272",
+      "sha256": "586e4bfed23bfa3e172a4edcba482862e2a4844f644cc60a01c7d94df8df4912",
+      "sourceBytes": 2754048,
+      "bytes": 1630927,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Juno's Theme.ogg": {
+      "source": "src/assets/audio/music/Juno's Theme.mp3",
+      "sourceGitBlob": "0e2e3b000b255e37075bae25ca157f9e40f83b2a",
+      "sha256": "ad60af1a224b02cd159030bb23c308dd895b28ac4fad2170c78c7d697efb5daf",
+      "sourceBytes": 2274044,
+      "bytes": 671404,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Illari's Theme.ogg": {
+      "source": "src/assets/audio/music/Illari's Theme.mp3",
+      "sourceGitBlob": "5325f03365492aec1254a4c1fc7336d39ef13133",
+      "sha256": "e54b3e856acb26e9deea511c4f293dd5fcc7a1a412c822f54856cd5257948b5e",
+      "sourceBytes": 2439555,
+      "bytes": 708260,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/King’s Row.ogg": {
+      "source": "src/assets/audio/music/King’s Row.mp3",
+      "sourceGitBlob": "505d8a52e0c7f238e8d30af389ec3e2056accaba",
+      "sha256": "4ecf92f4452dce0ce172c5819b7f22c77d13819a2619db513411e122d79785a0",
+      "sourceBytes": 1580021,
+      "bytes": 656768,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Lijiang Tower.ogg": {
+      "source": "src/assets/audio/music/Lijiang Tower.mp3",
+      "sourceGitBlob": "f263c30047fbb593a4d1148b16bb0c78358c981f",
+      "sha256": "e081883a89804c4a518a4544a34bd404f6bfacc4ab1b5fba48ca9adabd528859",
+      "sourceBytes": 1428720,
+      "bytes": 605173,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Lifeweaver's Theme.ogg": {
+      "source": "src/assets/audio/music/Lifeweaver's Theme.mp3",
+      "sourceGitBlob": "e68bb310c797b98e83878d4ed2b307e797621392",
+      "sha256": "c156c120701c6bda8dd8f4aca3939bfee6f541732b54d931e44b888da9388ac7",
+      "sourceBytes": 2185563,
+      "bytes": 971523,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Lunar Year.ogg": {
+      "source": "src/assets/audio/music/Lunar Year.mp3",
+      "sourceGitBlob": "067c62ef7108bf72a52d3e59688cd8c70e800f44",
+      "sha256": "95a536db6e1308c573a9d0bc211648287c35ada4f67c8a521b04db05d5047c41",
+      "sourceBytes": 994427,
+      "bytes": 493673,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Loverwatch.ogg": {
+      "source": "src/assets/audio/music/Loverwatch.mp3",
+      "sourceGitBlob": "02f5880a14d73f9948a6159df070a96589f48fdf",
+      "sha256": "a82ada805319f41978b1f629da93919ea4e3129c03d91f7a877df288ea9af706",
+      "sourceBytes": 4073985,
+      "bytes": 1289857,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Mauga's Theme.ogg": {
+      "source": "src/assets/audio/music/Mauga's Theme.mp3",
+      "sourceGitBlob": "2bc24fbf4450524aaa514b560f9dd17e605373ab",
+      "sha256": "3506e7c23a46b75ad9aa278672e512430cec98c1b5ba2607b91373816e4f2cfb",
+      "sourceBytes": 3205675,
+      "bytes": 889787,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Mei's Theme.ogg": {
+      "source": "src/assets/audio/music/Mei's Theme.mp3",
+      "sourceGitBlob": "6b20654b7b76b9817e4409597fb6f1eb0fe3b2c6",
+      "sha256": "3f5dd2f0d4129e45043ff1dcc9e48dfe48d7cb0d46a0b12d74619df91cf59821",
+      "sourceBytes": 4480241,
+      "bytes": 1317259,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Midtown.ogg": {
+      "source": "src/assets/audio/music/Midtown.mp3",
+      "sourceGitBlob": "45228f5689b154b0d7b135c017a9fc7d88f0c4d1",
+      "sha256": "123c22eef0735c00c06b56f087a473e966ed756f4a91ee6031eaa7868887d3b5",
+      "sourceBytes": 2819480,
+      "bytes": 876396,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Nepal.ogg": {
+      "source": "src/assets/audio/music/Nepal.mp3",
+      "sourceGitBlob": "b4f380e316573b8ee88758985295aa8b1126d43a",
+      "sha256": "e768c53f6151dff71f2e1e8ada8cf81f6421f7db94695a1cf429e561d87ab1c2",
+      "sourceBytes": 2037548,
+      "bytes": 893168,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Numbani.ogg": {
+      "source": "src/assets/audio/music/Numbani.mp3",
+      "sourceGitBlob": "d193d2961a7db7d07b30a9e541d9de0fc198d4e9",
+      "sha256": "fcc8f9a832efec18ce5ccd96bf076342e583b3ba8144fd87f838522e4a99a51f",
+      "sourceBytes": 1152044,
+      "bytes": 537410,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Oasis.ogg": {
+      "source": "src/assets/audio/music/Oasis.mp3",
+      "sourceGitBlob": "f84e41807acf8e14377e93aeb021c8c950eaf54f",
+      "sha256": "19f9197be1f7aad65ab6e90da26a357ed9f0d22540769c339f80637b098d3551",
+      "sourceBytes": 2294444,
+      "bytes": 994616,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Null Sector.ogg": {
+      "source": "src/assets/audio/music/Null Sector.mp3",
+      "sourceGitBlob": "05b30f70e3f468a1de6cd22abf95d184646a9408",
+      "sha256": "94b5e500d8d32a1e6717be3883aef39871320df1ceb6436d2cde88a6b8ef744a",
+      "sourceBytes": 4868973,
+      "bytes": 1367786,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Paraiso.ogg": {
+      "source": "src/assets/audio/music/Paraiso.mp3",
+      "sourceGitBlob": "0383ffa22232c022887bbf26412aaace7eafb2c3",
+      "sha256": "bfcc5d87af70b74edb9a900065681b1a5edebdc8c224b99bb31c2e1c3d843190",
+      "sourceBytes": 3985586,
+      "bytes": 1204255,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Questwatch.ogg": {
+      "source": "src/assets/audio/music/Questwatch.mp3",
+      "sourceGitBlob": "07a2a058e61fc31784798179ba88e1a76ede2b8c",
+      "sha256": "d934492cb6ff1fa9c4c386b778881c5d487698ee2c7711e24dd76cda1d6e4322",
+      "sourceBytes": 1211229,
+      "bytes": 598545,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Paris.ogg": {
+      "source": "src/assets/audio/music/Paris.mp3",
+      "sourceGitBlob": "b2fc82ef9974bb64fb4e1e35de93a0c1d1e8ef78",
+      "sha256": "047d19190b852011c3a244d28b32693d168a19e42ecb49c22040421d6e6c9e3b",
+      "sourceBytes": 2462636,
+      "bytes": 1109194,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Route 66.ogg": {
+      "source": "src/assets/audio/music/Route 66.mp3",
+      "sourceGitBlob": "516b75deb94f6617f8740a3f018decaca0fa17bd",
+      "sha256": "fd4225c7cae4cbb09a6fc6c22326617dd32a8ae8cdf9dce2d00648ab97ed50b8",
+      "sourceBytes": 1333292,
+      "bytes": 603555,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Runasapi.ogg": {
+      "source": "src/assets/audio/music/Runasapi.mp3",
+      "sourceGitBlob": "6fa123f6e5ec90cfb97003041a748f0e95121741",
+      "sha256": "29721bfc0bd770861a12b1731c206ee1e200c1e41753efbeaf2ef8ef56de3613",
+      "sourceBytes": 1179117,
+      "bytes": 484261,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Rialto.ogg": {
+      "source": "src/assets/audio/music/Rialto.mp3",
+      "sourceGitBlob": "ab10198b8e932f019c03d5bafbdce9c05ebabd46",
+      "sha256": "b01a7627fb712ed69a0a389a07470dfeb160629b3a547397db9d3726dc795eb2",
+      "sourceBytes": 3241388,
+      "bytes": 1456600,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Starwatch.ogg": {
+      "source": "src/assets/audio/music/Starwatch.mp3",
+      "sourceGitBlob": "358deab0dd2743b345957235ed076d29ca9649de",
+      "sha256": "a3b6fbf5f79da17fad7f0b35b9c816274729fc95ccb39601961aba41802353b0",
+      "sourceBytes": 1352494,
+      "bytes": 755286,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Summer Games.ogg": {
+      "source": "src/assets/audio/music/Summer Games.mp3",
+      "sourceGitBlob": "78fd4b97bc2eaff1b48740421044ce65491b1a1c",
+      "sha256": "0cae4524fffa05bc919dc6297cf109f2203f0d1fa0d9f2810f8ee68e15cbbf40",
+      "sourceBytes": 1491343,
+      "bytes": 780097,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Suravasa Market.ogg": {
+      "source": "src/assets/audio/music/Suravasa Market.mp3",
+      "sourceGitBlob": "a7c50dbb3352918f7172cb616b9b6674ce47ba00",
+      "sha256": "19616cdc52e2a97afaa72acca62398230e022922ea61f476baaa9bd5e314e483",
+      "sourceBytes": 1474697,
+      "bytes": 472393,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Summit Breach.ogg": {
+      "source": "src/assets/audio/music/Summit Breach.mp3",
+      "sourceGitBlob": "0584d7bb1aac3473725c68ebe0c5b517b0d60c02",
+      "sha256": "fe5915d77183e039ee23dbc885d960b745ffaba4c162bff3effa85b586540e2f",
+      "sourceBytes": 2133227,
+      "bytes": 1030594,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Temple of Anubis.ogg": {
+      "source": "src/assets/audio/music/Temple of Anubis.mp3",
+      "sourceGitBlob": "f2b4019a006dbff954a3fdba965b5f250f9c97bf",
+      "sha256": "2ce94fa0fe45d7b368e7b91cc7b6548e4e3404bf6bfd16fcf6197165d4cb4939",
+      "sourceBytes": 1926091,
+      "bytes": 821205,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Vendetta.ogg": {
+      "source": "src/assets/audio/music/Vendetta.mp3",
+      "sourceGitBlob": "9b96e81b445cc006808c0ce2302fdfa8156c8227",
+      "sha256": "b4a4973204eb7cd4c20452acd393c9dd021148adb3d4051a6c66781f9d2304d9",
+      "sourceBytes": 1097282,
+      "bytes": 478577,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Watchpoint Gibraltar.ogg": {
+      "source": "src/assets/audio/music/Watchpoint Gibraltar.mp3",
+      "sourceGitBlob": "2dddf9f62bf5d37e1369bad6c6568069bfb8a9b2",
+      "sha256": "a7c87908e57d5ffd91feaa3892d3e66a0108f603a25cceb5d67a578938eb95a0",
+      "sourceBytes": 1048364,
+      "bytes": 486885,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Volskaya Industries.ogg": {
+      "source": "src/assets/audio/music/Volskaya Industries.mp3",
+      "sourceGitBlob": "de8b2f643b3bd195e09c028353e1478ec950af6d",
+      "sha256": "ab5a8d5c3a8fa0f76dfa732c17aa263d2bcbcff5f4bd995aa17ddc4b5379cf88",
+      "sourceBytes": 1839788,
+      "bytes": 848886,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Winter Wonderland.ogg": {
+      "source": "src/assets/audio/music/Winter Wonderland.mp3",
+      "sourceGitBlob": "db0d1bfaf0d409b20086ac1aac6fe26ae4e202a9",
+      "sha256": "9814381d180e5052b9cd047751dd102625b73b19405325b04ebe6489b2f90f40",
+      "sourceBytes": 641389,
+      "bytes": 293234,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Wrecking Ball's Theme.ogg": {
+      "source": "src/assets/audio/music/Wrecking Ball's Theme.mp3",
+      "sourceGitBlob": "a74f874ce532425b3b6bf6de48bcfd1ead30802e",
+      "sha256": "f7f315f2a42e2b2c795cd530c16b4943e29a8cc906fa397004def8fbcaf85e89",
+      "sourceBytes": 2747382,
+      "bytes": 804885,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/The Wastelander.ogg": {
+      "source": "src/assets/audio/music/The Wastelander.mp3",
+      "sourceGitBlob": "bc26c7dddaf1b56aa9b4af716ac40d1d6ac2f746",
+      "sha256": "020234c566bbeeed671c707fa46e384c7bd553f160ede8935d0b66c63e341542",
+      "sourceBytes": 7142428,
+      "bytes": 2998041,
+      "bitrate": "56k",
+      "channels": 2
+    },
+    "src/assets/audio/music/Winston's Desk.ogg": {
+      "source": "src/assets/audio/music/Winston's Desk.mp3",
+      "sourceGitBlob": "f654c5084f1cf75c970c8fa0b0b67a56ca694b93",
+      "sha256": "4552bfe27641954c23a3bf2f0aa6716dc2dc92c1825fd833a8a18764ab7dd6f3",
+      "sourceBytes": 10253720,
+      "bytes": 3037569,
+      "bitrate": "56k",
+      "channels": 2
+    }
+  },
+  "generatedAt": "2026-08-24T17:09:50.637Z",
+  "sourceRef": "upstream/main",
+  "sourceFileCount": 58,
+  "optimizedThisRun": 0,
+  "unchangedThisRun": 58,
+  "savedBytesThisRun": 0
+}

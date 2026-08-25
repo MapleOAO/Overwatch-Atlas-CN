@@ -1,0 +1,986 @@
+/* ========================================
+   LAYOUT COMPONENTS
+   ======================================== */
+
+/*
+ * Header chrome geometry on `body` so descendants (e.g. rotate subbar `.header-hub-btn`)
+ * inherit `--header-hub-btn-slant` and hub strip math.
+ */
+body {
+    --header-chrome-align-top: 0px;
+    --header-chrome-align-extra: 22px;
+    /*
+     * Hub strip vs title-badge SVG (viewBox 0–100, preserveAspectRatio none):
+     * y 22 = chamfer tips; y 98 = bottom (path d="… L82 98 H18 …").
+     */
+    --header-hub-hex-y-top: 22;
+    --header-hub-hex-y-bottom: 98;
+    /* Hex long sides (82,98)→(94,22) and (18,98)→(6,22): |Δx|/|Δy| = 12/76 in viewBox units */
+    --header-hub-hex-edge-dx: 12;
+    --header-hub-hex-edge-dy: 76;
+    /* Title badge / hex box uses inner bar + extension; slant + hubs derive from this (not --header-height) */
+    --header-title-badge-box-h: calc(var(--header-inner-height) + var(--header-chrome-align-extra));
+    /* Same clamp as .header-title-badge width — on body so hub slant can match stretched SVG (W/H). */
+    --header-badge-outer-w: clamp(240px, 22vw, 320px);
+    --header-badge-half: calc(var(--header-badge-outer-w) / 2);
+    /* Black header paints to hub row bottom (aligned with buttons) */
+    --header-chrome-paint-h: calc(
+        var(--header-chrome-align-top)
+        + var(--header-title-badge-box-h) * var(--header-hub-hex-y-bottom) / 100
+    );
+    /* Layout clearance: match painted chrome so content clears the black bar */
+    --header-height: var(--header-chrome-paint-h);
+    /*
+     * Parallelogram clip-path slant: same screen slope as hex diagonals.
+     * ViewBox run is 12×76 with non-uniform stretch → multiply 12/76 by (badge W / badge H).
+     */
+    --header-hub-btn-slant: calc(
+        var(--header-title-badge-box-h)
+        * (var(--header-hub-hex-y-bottom) - var(--header-hub-hex-y-top))
+        / 100
+        * var(--header-hub-hex-edge-dx)
+        / var(--header-hub-hex-edge-dy)
+        * var(--header-badge-outer-w)
+        / var(--header-title-badge-box-h)
+    );
+    /* Hub button row height (matches .header-hub height) — used to scale outline slant */
+    --header-hub-strip-h: calc(
+        var(--header-title-badge-box-h) * (var(--header-hub-hex-y-bottom) - var(--header-hub-hex-y-top)) / 100
+    );
+    /*
+     * Hub column white rim (#headerHubButtonGroup / #headerHubRightButtonGroup), asymmetric:
+     * 0 top, 10 bottom, 20 toward center badge; viewport outer edges 0.
+     */
+    --header-hub-outline-top: 0px;
+    --header-hub-outline-bottom: 10px;
+    --header-hub-outline-inward: 20px;
+    --header-hub-outline-outward: 0px;
+    /*
+     * ::before clip-path slant: match button diagonals after the rim extends only past the bottom
+     * (and inward on one horizontal side per hub).
+     */
+    --header-hub-outline-slant: calc(
+        var(--header-hub-btn-slant)
+        * (var(--header-hub-strip-h) + var(--header-hub-outline-bottom))
+        / var(--header-hub-strip-h)
+    );
+    /* Portrait main menu: hub rim + skewed tile overhang below header box */
+    --main-menu-header-clearance: calc(
+        var(--header-hub-outline-bottom, 10px) + clamp(14px, 3vh, 26px)
+    );
+    /* Mode toggle rail (World / Codex / Story / Gallery) — flush under header chrome */
+    --mode-dock-rail-top: calc(var(--header-height) + clamp(12px, 2.4vh, 20px));
+    --mode-dock-rail-height: 48px;
+    --sun-yaw-panel-top: calc(
+        var(--mode-dock-rail-top) + var(--mode-dock-rail-height) + clamp(12px, 2vh, 20px)
+    );
+    /* Scroll/content inset below portrait mode toggle rail */
+    --mode-dock-rail-clearance: calc(
+        var(--mode-dock-rail-top) + var(--mode-dock-rail-height) + clamp(10px, 1.8vh, 16px)
+    );
+}
+
+/* Header Styles */
+header {
+    background: #000;
+    --header-title-size: 26px;
+    /*
+     * Hub inner edges vs badge bbox: small negative % pulls toward hex; tune for a sliver of gap.
+     * #headerTitleBadge z-index stays above hubs in overlap with the link hit area.
+     */
+    --header-badge-gap: calc(var(--header-badge-outer-w) * -0.08);
+    --header-hub-stack-w: clamp(56px, 7.5vw, 88px);
+    padding: 0; /* allow hub sections to be seamless full-height blocks */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    /* Above side panels (filters / info / music ~540) so hub white rim stays visible; below dock (~620) and modals (1000+) */
+    z-index: 560;
+    height: var(--header-chrome-paint-h);
+    min-height: var(--header-chrome-paint-h);
+    max-height: var(--header-chrome-paint-h);
+    display: flex;
+    align-items: center;
+    justify-content: center; /* title badge is absolutely centered */
+    margin: 0;
+    border: none;
+    border-bottom: none; /* Explicitly remove bottom border */
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible; /* allow title badge to protrude */
+}
+
+/* Center title badge (inverted trapezoid) */
+.header-title-badge {
+    position: absolute;
+    left: 50%;
+    top: var(--header-chrome-align-top);
+    transform: translateX(-50%);
+    height: var(--header-title-badge-box-h);
+    width: var(--header-badge-outer-w);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* SVG shape uses currentColor */
+    color: var(--accent-primary);
+    background: transparent;
+    z-index: 3;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.header-title-badge-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.35));
+}
+
+.header-title-badge-path {
+    fill: currentColor;
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 2;
+}
+
+/* If the title badge is a link, make it feel clickable */
+.header-title-badge--link {
+    cursor: pointer;
+}
+
+.header-title-badge--link:hover {
+    color: var(--accent-primary-hover);
+}
+
+.header-title-badge--link:active {
+    color: var(--accent-primary);
+}
+
+.header-title-badge--link:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.55);
+    outline-offset: 4px;
+}
+
+.header-title-badge--link,
+.header-hub-btn {
+    touch-action: manipulation;
+}
+
+.header-title-badge-logo {
+    height: 72%;
+    max-height: 64px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    pointer-events: none; /* click should go to the link container */
+    user-select: none;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+    position: relative;
+    z-index: 1;
+}
+
+.header-title-badge-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Header hub (mode buttons) */
+.header-hub {
+    position: absolute;
+    left: 0;
+    top: calc(
+        var(--header-chrome-align-top)
+        + var(--header-title-badge-box-h) * var(--header-hub-hex-y-top) / 100
+    );
+    bottom: auto;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    z-index: 2;
+    height: calc(
+        var(--header-title-badge-box-h) * (var(--header-hub-hex-y-bottom) - var(--header-hub-hex-y-top)) / 100
+    );
+    min-width: 0;
+}
+
+/*
+ * Left hub: flush to viewport start → inner edge at 50% − half − gap (--header-badge-gap may be negative).
+ * Padding-left reserves the map stack only while it holds controls; when empty, padding would
+ * leave a dead gap (right hub has no equivalent). Icon row uses flex-start so equal flex children
+ * fill the band (flex-end left a gap on the outer edge when parallelogram overlaps shrink the row).
+ */
+#headerHub.header-hub {
+    left: 0;
+    right: calc(50% + var(--header-badge-half) + var(--header-badge-gap));
+    width: auto;
+    justify-content: flex-start;
+    padding-left: var(--header-hub-stack-w);
+    box-sizing: border-box;
+}
+
+/* Empty map stack: no reserved strip — first mode button aligns to the screen edge like the right hub */
+#headerHub.header-hub:not(:has(#headerHubMapStack .header-hub-btn)) {
+    padding-left: 0;
+}
+
+/* Mode strips: left 5 · right 4 (Palette spans two flex segments) */
+.header-hub-group {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: visible;
+}
+
+/*
+ * White rim under hub rows — asymmetric inset: no top, bottom + inward (toward badge) only.
+ * Left hub: inward = right; right hub: inward = left.
+ */
+#headerHub .header-hub-group::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: calc(-1 * var(--header-hub-outline-top));
+    right: calc(-1 * var(--header-hub-outline-inward));
+    bottom: calc(-1 * var(--header-hub-outline-bottom));
+    left: calc(-1 * var(--header-hub-outline-outward));
+    pointer-events: none;
+    background: #fff;
+    clip-path: polygon(
+        0% 0%,
+        calc(100% - var(--header-hub-outline-slant)) 0%,
+        100% 100%,
+        0% 100%
+    );
+}
+
+.header-hub.header-hub--right .header-hub-group::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: calc(-1 * var(--header-hub-outline-top));
+    right: calc(-1 * var(--header-hub-outline-outward));
+    bottom: calc(-1 * var(--header-hub-outline-bottom));
+    left: calc(-1 * var(--header-hub-outline-inward));
+    pointer-events: none;
+    background: #fff;
+    clip-path: polygon(
+        var(--header-hub-outline-slant) 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%
+    );
+}
+
+#headerHub .header-hub-group > .header-hub-btn,
+.header-hub.header-hub--right .header-hub-group > .header-hub-btn {
+    z-index: 1;
+}
+
+/* Stack container inside the left hub (Map/Globe + Rotate) */
+.header-hub-stack {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    gap: 0;
+    width: var(--header-hub-stack-w);
+    padding: 0;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+/* In the stack, don't use the horizontal overlap trick. */
+.header-hub-stack .header-hub-btn + .header-hub-btn {
+    margin-left: 0 !important;
+}
+
+.header-hub-stack .header-hub-btn {
+    /* Do not change hub button sizing inside the stack. */
+    flex: 1 1 0;
+    width: auto;
+    height: 100%;
+}
+
+/* Sliding sub-bar below the header (desktop only) */
+.header-subbar {
+    position: fixed;
+    top: 0;   /* positioned dynamically via JS (below Map/Globe button) */
+    left: 0;  /* positioned dynamically via JS */
+    /* Below header chrome (header z-index 560) so the bar tucks behind the hub; still above panels (~540) */
+    z-index: 550;
+    /* Keep the container fixed for a large hover hit area.
+       We animate the inner content instead so it's easy to grab even when tucked. */
+    pointer-events: none; /* enable only when open */
+}
+
+body.rotate-subbar-open .header-subbar {
+    pointer-events: auto;
+}
+
+/* When the user interacts with it, slide fully into view */
+body.rotate-subbar-open .header-subbar:hover .header-subbar-inner,
+body.rotate-subbar-open .header-subbar:focus-within .header-subbar-inner {
+    transform: translateY(0);
+}
+
+.header-subbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0;
+    width: 100%;
+    /* Default (closed): hide up behind header */
+    transform: translateY(-100%);
+    transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+    will-change: transform;
+}
+
+/* Open (globe mode) resting state: tuck up ~65% (40px bar → 26px) */
+body.rotate-subbar-open .header-subbar-inner {
+    transform: translateY(-26px);
+}
+
+/* The rotate button inside the subbar should look like a compact header button */
+.header-hub-btn.header-subbar-btn {
+    /* Match header hub button look/size */
+    width: 100%;
+    height: 40px;
+    /* Match the header icon buttons (icon + label inline) */
+    padding: 0 12px;
+    justify-content: center; /* center icon + label like header buttons */
+    /* Palette-aware: blue in default palette, gray in gray palette */
+    background: var(--btn-primary-bg);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: none; /* blend into header edge above */
+    box-shadow: none;
+}
+.header-hub-btn.header-subbar-btn.active {
+    /* Override the generic `.header-hub-btn.active { background: transparent; }` rule. */
+    background: var(--btn-primary-bg);
+}
+.header-hub-btn.header-subbar-btn:hover {
+    background: var(--btn-primary-bg-hover);
+    /* Strong "pop" like header hover */
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.16),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+    color: rgba(255, 255, 255, 1);
+}
+.header-hub-btn.header-subbar-btn.active:hover {
+    background: var(--btn-primary-bg-hover);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.16),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+    color: rgba(255, 255, 255, 1);
+}
+
+@media (max-width: 768px) {
+    /* On mobile we mount these buttons outside the header, so hide the empty stack. */
+    .header-hub-stack {
+        display: none;
+    }
+
+    .header-subbar {
+        display: none !important;
+    }
+}
+
+/* Simplified header mode:
+   - Start directly in Global Timeline (no mode hub)
+   - Hide Timeline/Glossary/Bios buttons and Exit-to-menu */
+body.app-timeline-default #headerHub .header-hub-btn[data-mode] {
+    display: none !important;
+}
+
+body.app-timeline-default #headerHubRight .header-hub-btn--exit,
+body.app-timeline-default #headerHubRight .header-hub-btn[data-action="menu"] {
+    display: none !important;
+}
+
+.header-hub.header-hub--right {
+    left: calc(50% + var(--header-badge-half) + var(--header-badge-gap));
+    right: 0;
+    width: auto;
+    min-width: 0;
+    /* Theater first (inner edge toward the hex); Palette last (viewport edge) */
+    justify-content: flex-start;
+}
+
+.header-hub.header-hub--right .header-hub-btn {
+    border-right: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    flex: 1 1 0;
+}
+
+/* Palette = two equal segments so right hub still balances a 5-slot left hub */
+.header-hub.header-hub--right .header-hub-btn.header-hub-btn--wide,
+#colorPaletteToggle.header-hub-btn {
+    flex: 2 1 0;
+}
+
+.header-hub-btn.header-hub-btn--exit {
+    background: transparent;
+}
+
+.header-hub-btn.header-hub-btn--exit:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.header-hub-btn.header-hub-btn--icon {
+    /* Icon buttons can have a label; align icon + text nicely */
+    padding: 0 12px;
+    gap: 4px;
+    justify-content: center; /* center icon + label within button */
+    /* Let icon buttons shrink to fit (we can have many on the right hub) */
+    width: auto;
+    min-width: 0;
+}
+
+.header-hub-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    flex: 0 0 auto;
+}
+
+/* Force consistent icon sizing even if JS injects inline width/height */
+.header-hub-btn.header-hub-btn--icon img {
+    width: auto !important;
+    height: 65% !important;
+    max-height: 48px;
+    object-fit: contain !important;
+}
+
+.header-hub-icon {
+    width: auto;
+    height: 65%;
+    max-height: 48px;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.header-hub-btn-label {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-menu-title, var(--font-default, 'Config', sans-serif));
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0.92;
+}
+
+/*
+ * Primary mode hubs (Home…Gallery / Theater…Palette):
+ * desktop = label only; mobile = icon only. Map-stack / dock tiles keep icons.
+ */
+#headerHubButtonGroup .header-hub-icon-wrap,
+#headerHubRightButtonGroup .header-hub-icon-wrap {
+    display: none;
+}
+
+#headerHubButtonGroup .header-hub-btn-label,
+#headerHubRightButtonGroup .header-hub-btn-label {
+    display: inline-flex;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+
+/* Vehicles icon often has more transparent padding; boost slightly */
+#hyperloopToggle .header-hub-icon,
+#hyperloopToggle img.header-hub-icon {
+    height: 84% !important;
+    max-height: 62px;
+}
+
+/* Weather icon: same rail as vehicles; asset reads small at default 78% header icon height */
+#weatherEffectsToggle .header-hub-icon,
+#weatherEffectsToggle img.header-hub-icon {
+    height: 86% !important;
+    max-height: 64px;
+}
+
+/* Hide old floating exit button in favor of header section */
+#exitButton {
+    display: none !important;
+}
+
+.header-hub-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 100%;
+    flex: 1 1 0;
+    width: auto;
+    padding: 0 10px;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0;
+    /* Parallelogram: slant matches hex edges 6→3 / 5→4 (see --header-hub-hex-edge-*) */
+    --hub-btn-slant: var(--header-hub-btn-slant);
+    position: relative;
+    overflow: hidden;
+    /* Default: right hub — same slant sense as hex edge 6→3 */
+    clip-path: polygon(
+        var(--hub-btn-slant) 0%,
+        100% 0%,
+        calc(100% - var(--hub-btn-slant)) 100%,
+        0% 100%
+    );
+    /* Blend into header by default; highlight on hover only */
+    background: transparent;
+    color: rgba(255, 255, 255, 0.90);
+    font-weight: 500;
+    font-size: var(--header-title-size);
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    user-select: none;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Left hub + rotate subbar: mirror parallelogram to match hex edge 5→4 */
+#headerHub .header-hub-btn,
+.header-hub-btn.header-subbar-btn {
+    clip-path: polygon(
+        0% 0%,
+        calc(100% - var(--hub-btn-slant)) 0%,
+        100% 100%,
+        var(--hub-btn-slant) 100%
+    );
+}
+
+/* Viewport-side edge: straight vertical (no slant) on outer side */
+#headerHub #homeBtn.header-hub-btn {
+    clip-path: polygon(
+        0% 0%,
+        calc(100% - var(--hub-btn-slant)) 0%,
+        100% 100%,
+        0% 100%
+    );
+}
+
+#headerHubRight #colorPaletteToggle.header-hub-btn {
+    clip-path: polygon(
+        var(--hub-btn-slant) 0%,
+        100% 0%,
+        100% 100%,
+        0% 100%
+    );
+}
+
+/* Overlap neighboring buttons so angled edges meet cleanly */
+.header-hub .header-hub-btn + .header-hub-btn {
+    margin-left: calc(var(--hub-btn-slant) * -1);
+}
+
+/* Icon buttons must override the base padding rule above. */
+.header-hub-btn.header-hub-btn--icon {
+    padding: 0 12px;
+}
+
+.header-hub-btn:last-child {
+    border-right: none;
+}
+
+.header-hub-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.header-hub-btn:active {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.header-hub-btn.header-hub-btn--active {
+    background: transparent;
+    box-shadow: inset 0 -3px 0 rgba(76, 175, 80, 0.85);
+    color: rgba(255, 255, 255, 1);
+}
+
+/* Many toggle buttons add/remove `.active` (not `--active`). Map it to the same header styling. */
+.header-hub-btn.active {
+    background: transparent;
+    box-shadow: inset 0 -3px 0 rgba(76, 175, 80, 0.85);
+    color: rgba(255, 255, 255, 1);
+}
+
+/* Header bar is black; hub segments use palette button colors (skip ghost exit + subbar clones). */
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn) {
+    background: var(--btn-primary-bg);
+}
+
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn):hover {
+    background: var(--btn-primary-bg-hover);
+    color: rgba(255, 255, 255, 1);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.16),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn):active {
+    background: var(--btn-primary-bg-hover);
+}
+
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn).header-hub-btn--active,
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn).active {
+    background: var(--btn-primary-bg);
+    box-shadow: inset 0 -3px 0 rgba(76, 175, 80, 0.85);
+    color: rgba(255, 255, 255, 1);
+}
+
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn).header-hub-btn--active:hover,
+.header-hub .header-hub-btn:not(.header-hub-btn--exit):not(.header-subbar-btn).active:hover {
+    background: var(--btn-primary-bg-hover);
+}
+
+/* Vehicles header control: crimson tint only (gray matches default header) */
+body.color-palette-crimson #hyperloopToggle.header-hub-btn {
+    background: rgba(211, 47, 47, 0.18);
+}
+
+body.color-palette-crimson #hyperloopToggle.header-hub-btn:hover {
+    background: rgba(211, 47, 47, 0.32);
+    box-shadow: inset 0 0 0 1px rgba(239, 83, 80, 0.5);
+}
+
+body.color-palette-crimson #hyperloopToggle.header-hub-btn:active {
+    background: rgba(211, 47, 47, 0.38);
+}
+
+body.color-palette-crimson #hyperloopToggle.header-hub-btn.active,
+body.color-palette-crimson #hyperloopToggle.header-hub-btn.header-hub-btn--active {
+    background: transparent;
+}
+
+body.color-palette-nulled #hyperloopToggle.header-hub-btn {
+    background: rgba(103, 58, 183, 0.22);
+}
+
+body.color-palette-nulled #hyperloopToggle.header-hub-btn:hover {
+    background: rgba(103, 58, 183, 0.36);
+    box-shadow: inset 0 0 0 1px rgba(179, 136, 255, 0.45);
+}
+
+body.color-palette-nulled #hyperloopToggle.header-hub-btn:active {
+    background: rgba(103, 58, 183, 0.42);
+}
+
+body.color-palette-nulled #hyperloopToggle.header-hub-btn.active,
+body.color-palette-nulled #hyperloopToggle.header-hub-btn.header-hub-btn--active {
+    background: transparent;
+}
+
+@media (max-width: 768px) {
+    body {
+        --header-chrome-align-top: 2px;
+        --header-chrome-align-extra: 12px;
+        --header-badge-outer-w: clamp(200px, 52vw, 280px);
+        --header-badge-half: calc(var(--header-badge-outer-w) / 2);
+    }
+
+    header {
+        --header-title-size: 18px;
+        --header-hub-stack-w: clamp(48px, 12vw, 72px);
+    }
+
+    /* Match desktop: each hub button grows to fill its column (flex 1 1 0 from .header-hub-btn). */
+    #headerHub.header-hub,
+    .header-hub.header-hub--right {
+        min-width: 0;
+    }
+
+    /* Map stack is hidden on small screens — no reserved strip */
+    #headerHub.header-hub {
+        justify-content: flex-start;
+        padding-left: 0;
+    }
+
+    .header-hub.header-hub--right {
+        justify-content: flex-start;
+    }
+
+    /* Mode hubs: icon-only on mobile (labels restored above 768 via desktop rules). */
+    .header-hub-btn-label {
+        display: none;
+    }
+
+    #headerHubButtonGroup .header-hub-icon-wrap,
+    #headerHubRightButtonGroup .header-hub-icon-wrap {
+        display: flex;
+    }
+
+    #headerHubButtonGroup .header-hub-btn-label,
+    #headerHubRightButtonGroup .header-hub-btn-label {
+        display: none;
+    }
+
+    #headerHubButtonGroup .header-hub-btn.header-hub-btn--icon,
+    #headerHubRightButtonGroup .header-hub-btn.header-hub-btn--icon {
+        padding: 0;
+        justify-content: center;
+    }
+
+    .header-title-badge {
+        width: var(--header-badge-outer-w);
+        padding: 0 8px;
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    /* Narrow desktop/tablet: hide non–mode-hub labels (dock etc.) to reduce crowding.
+     * Mode hub tiles keep text until the 768px mobile breakpoint. */
+    .header-hub-btn-label {
+        display: none;
+    }
+
+    #headerHubButtonGroup .header-hub-btn-label,
+    #headerHubRightButtonGroup .header-hub-btn-label {
+        display: inline-flex;
+    }
+
+    .header-hub-btn.header-hub-btn--icon {
+        padding: 0;
+        justify-content: center;
+    }
+
+    #headerHubButtonGroup .header-hub-btn.header-hub-btn--icon,
+    #headerHubRightButtonGroup .header-hub-btn.header-hub-btn--icon {
+        padding: 0 8px;
+    }
+}
+
+/*
+ * Left hub icon row: equal-width columns like the right hub.
+ * Placed after .header-hub-btn--icon { width: auto } so this wins without relying on import/cache order.
+ */
+#headerHub.header-hub > .header-hub-btn.header-hub-btn--icon {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    box-sizing: border-box;
+    border-left: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 420px) {
+    body {
+        --header-badge-outer-w: clamp(180px, 58vw, 260px);
+        --header-badge-half: calc(var(--header-badge-outer-w) / 2);
+    }
+
+    header {
+        --header-title-size: 16px;
+        --header-hub-stack-w: clamp(44px, 14vw, 68px);
+    }
+
+    .header-title-badge {
+        width: var(--header-badge-outer-w);
+        padding: 0 6px;
+    }
+
+    /* On very small phones, keep hub labels from fighting the center badge */
+    .header-hub-btn {
+        font-size: 13px;
+        padding: 0 6px;
+    }
+
+    /* Keep icon buttons compact even under the global `.header-hub-btn` padding rule. */
+    .header-hub-btn.header-hub-btn--icon {
+        padding: 0;
+    }
+}
+
+/* Layout Container */
+.layout-container {
+    display: flex;
+    flex-direction: row; /* Horizontal layout for event-slide + main content */
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: none;
+    /* Ensure no gaps between header, main, and footer */
+    gap: 0;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: none;
+    border-top: none; /* Explicitly remove top border */
+    border-bottom: none; /* Explicitly remove bottom border */
+}
+
+/* Footer */
+footer {
+    background: var(--bg-primary);
+    text-align: center;
+    padding: 0.5rem 1rem;
+    height: var(--footer-height);
+    min-height: var(--footer-height);
+    max-height: var(--footer-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: none;
+    border-top: none; /* Explicitly remove top border */
+    box-sizing: border-box;
+    position: relative;
+    /* Remove any potential white line at top */
+    outline: none;
+    box-shadow: none;
+}
+
+/* Atlas News image on left side of footer */
+.footer-atlas-news {
+    position: absolute;
+    left: 1rem;
+    width: var(--footer-height);
+    height: var(--footer-height);
+    background: #ff0000; /* Red square background */
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    box-sizing: border-box;
+}
+
+.footer-atlas-news img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+footer p {
+    color: white;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+/* Footer when timeline loaded: dark blue headline strip (75%) + primary blue bottom bar */
+footer.timeline-loaded {
+    background: linear-gradient(
+        to bottom,
+        var(--bg-secondary) 0%,
+        var(--bg-secondary) 75%,
+        var(--bg-primary) 75%,
+        var(--bg-primary) 100%
+    );
+    position: relative;
+    z-index: 700; /* Keep headlines/logo above pagination dock (~620), below modals (~1000) */
+}
+
+/* Gray palette: headline strip + bottom bar (theme file may override with !important) */
+body.color-palette-gray footer.timeline-loaded {
+    background: linear-gradient(
+        to bottom,
+        var(--secondary-gray) 0%,
+        var(--secondary-gray) 75%,
+        var(--primary-gray) 75%,
+        var(--primary-gray) 100%
+    );
+}
+
+footer.timeline-loaded p {
+    display: none;
+}
+
+/* Show and enlarge Atlas News when timeline is loaded - bottom left, aligned with bottom of screen */
+footer.timeline-loaded .footer-atlas-news {
+    display: flex; /* Show when timeline is loaded */
+    background: #C93439; /* Red trapezoid background */
+    width: 120px; /* Reduced from 160px */
+    height: 100px; /* Reduced from 130px */
+    left: -10px; /* Moved slightly left from screen border */
+    bottom: 0; /* Align bottom with screen bottom */
+    top: auto; /* Remove top positioning */
+    z-index: 710; /* Above footer headline strip and dock chrome */
+    padding: 0.5rem; /* Reduced from 0.7rem */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Add shadow for depth */
+    transform: none; /* Remove centering transform */
+    /* Trapezoid shape: straight left, sloped right, top longer than bottom - extended top side to the right */
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 0% 100%);
+    /* Rounded edges on right half only (top-right and bottom-right corners) */
+    border-top-right-radius: 6px; /* Reduced from 8px */
+    border-bottom-right-radius: 6px; /* Reduced from 8px */
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Mobile responsive adjustments for Atlas News */
+@media (max-width: 768px) {
+    footer.timeline-loaded .footer-atlas-news {
+        width: 100px; /* Reduced from 130px */
+        height: 85px; /* Reduced from 110px */
+        left: -8px; /* Moved slightly left from screen border */
+        bottom: 0; /* Align bottom with screen bottom */
+        top: auto; /* Remove top positioning */
+        padding: 0.4rem; /* Reduced from 0.6rem */
+        transform: none; /* Remove centering transform */
+        /* Maintain trapezoid shape with extended top side and rounded right edges */
+        clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 0% 100%);
+        border-top-right-radius: 5px; /* Reduced from 6px */
+        border-bottom-right-radius: 5px; /* Reduced from 6px */
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    footer.timeline-loaded .footer-atlas-news {
+        width: 85px; /* Reduced from 110px */
+        height: 70px; /* Reduced from 90px */
+        left: -6px; /* Moved slightly left from screen border */
+        bottom: 0; /* Align bottom with screen bottom */
+        top: auto; /* Remove top positioning */
+        padding: 0.35rem; /* Reduced from 0.5rem */
+        transform: none; /* Remove centering transform */
+        /* Maintain trapezoid shape with extended top side and rounded right edges */
+        clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 0% 100%);
+        border-top-right-radius: 4px; /* Reduced from 5px */
+        border-bottom-right-radius: 4px; /* Reduced from 5px */
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

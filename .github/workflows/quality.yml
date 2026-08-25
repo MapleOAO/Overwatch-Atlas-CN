@@ -1,0 +1,42 @@
+name: quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run generate
+      - run: git diff --exit-code -- src/data/platform/manifest.json
+      - run: pnpm run l10n:audit
+      - run: pnpm run assets:audit -- --check
+      - run: pnpm run upstream:audit
+      - run: pnpm run upstream:test
+      - name: Syntax check maintenance scripts
+        shell: bash
+        run: |
+          node --check scripts/localization/sync-official-heroes.mjs
+          node --check scripts/localization/audit-untranslated.mjs
+          node --check scripts/assets/audit-assets.mjs
+          node --check scripts/assets/optimize-core-raster-assets.mjs
+          node --check scripts/assets/convert-animated-webp-worker.mjs
+          node --check scripts/assets/optimize-archive-images.mjs
+          node --check scripts/assets/optimize-voice-audio.mjs
+          node --check scripts/assets/optimize-music-audio.mjs
+          node --check scripts/assets/dedupe-exact-images.mjs
+          node --check scripts/assets/optimize-interface-audio.mjs
+          node --check scripts/upstream/sync-upstream.mjs
+          node --check scripts/upstream/post-sync.mjs

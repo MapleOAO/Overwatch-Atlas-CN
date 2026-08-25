@@ -1,0 +1,38 @@
+// Generated from the adjacent JSON catalog. Run `pnpm l10n:terms:generate` after editing JSON.
+export const ZH_CN_CORE_TERMS = Object.freeze({
+    "Overwatch": "守望先锋",
+    "Blackwatch": "暗影守望",
+    "Null Sector": "归零者",
+    "Talon Empire": "黑爪",
+    "The Phreaks": "怪咖盟",
+    "Hashimoto Clan": "桥元家族",
+    "Yokai Gang": "妖怪团",
+    "Wuxing University": "五行大学",
+    "Lucheng Interstellar": "漓江集团",
+    "Vishkar Corporation": "费斯卡集团",
+    "Volskaya Industries": "沃斯卡娅工业",
+    "Helix Securities": "海力士国际安保公司",
+    "Shimada Clan": "岛田家族",
+    "Deadlock Rebels": "死局帮",
+    "Los Muertos": "亡灵帮",
+    "Shambali Order": "香巴里",
+    "M.E.K.A Squad": "MEKA小队",
+    "Omnica Corporation": "奥尼卡集团",
+    "SST Laboratories": "SST实验室",
+    "Russian Defense Forces": "俄罗斯防御部队",
+    "Svyatogor": "斯维亚托戈尔",
+    "Anubis Directives": "阿努比斯指令",
+    "The Gwishin": "鬼神",
+    "Horizon Lunar Colony": "地平线月球基地",
+    "Watchpoint: Gibraltar": "监测站：直布罗陀",
+    "Ecopoint: Antarctica": "生态监测站：南极洲",
+    "Omnic Crisis": "智械危机",
+    "Australian Liberation Front": "澳大利亚解放阵线",
+    "Niran": "涅兰",
+    "Niran Pruksamanee": "涅兰·普克夏曼尼",
+    "Architect Academy": "费斯卡光子建筑师学院",
+    "Architech Academy": "费斯卡光子建筑师学院",
+    "Biolight": "生物光束"
+});
+
+export default ZH_CN_CORE_TERMS;

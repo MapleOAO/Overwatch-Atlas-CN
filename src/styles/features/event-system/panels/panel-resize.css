@@ -1,0 +1,543 @@
+/* Desktop-only panel resize handles (width set via --user-panel-* on :root from panel-resize/installPanelResize.js) */
+/* Loaded after other panel CSS so overflow + handle positioning win. */
+
+/* Desktop: let handles protrude past the panel edge (requires overflow: visible on the panel). */
+@media (min-width: 769px) {
+    .filters-panel,
+    .music-panel,
+    .events-manage-panel,
+    .event-slide {
+        overflow: visible;
+    }
+
+    /* Closing animation: keep protruding trapeziums + border PNGs visible (panel--closing must not clip). */
+    .filters-panel.panel--closing {
+        overflow: visible;
+    }
+
+    /*
+     * Middle seam art between the two filters-side trapeziums (vars on .filters-panel).
+     * panel-pattern-overlay.css also uses .filters-panel::before for the tiled pattern + opacity: 0.62;
+     * this block replaces that pseudo for desktop so we must reset opacity/inset or the border looks washed out.
+     */
+    /*
+     * Palette theme files set body.color-palette-* .filters-panel::before { background-image: Pattern*.png }
+     * with higher specificity than .filters-panel::before — without !important the seam shows faint tiled pattern.
+     */
+    .filters-panel::before {
+        content: '';
+        position: absolute;
+        inset: auto;
+        left: calc(-1 * var(--event-info-side-border-w));
+        top: calc(50% - (var(--filters-middle-gap-h) / 2) - var(--filters-middle-overlap, 0px));
+        right: auto;
+        bottom: auto;
+        width: var(--event-info-side-border-w);
+        height: calc(var(--filters-middle-gap-h) + (2 * var(--filters-middle-overlap, 0px)));
+        background-image: url('../../../../assets/images/Misc/UI/Mirrored%20Middle%20Panel%20Border.png') !important;
+        background-repeat: no-repeat !important;
+        background-size: 100% 100% !important;
+        background-position: center center !important;
+        opacity: 1 !important;
+        mix-blend-mode: normal;
+        pointer-events: none;
+        z-index: 204;
+    }
+
+    /* Show resize handle regardless of panel state, but only when event system is loaded */
+    body.event-system-loaded .event-slide .panel-resize-handle,
+    .filters-panel .panel-resize-handle,
+    .music-panel.open .panel-resize-handle,
+    .events-manage-panel.open .panel-resize-handle {
+        display: flex;
+    }
+
+    /* Rim eases in via --panel-resize-rim-strength (0–1) after sustained pull past clamp */
+    .event-slide.panel--resizing.panel-resize--at-limit::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 22px;
+        pointer-events: none;
+        z-index: 203;
+        opacity: var(--panel-resize-rim-strength, 0);
+        transition: opacity 120ms ease-out;
+        background: linear-gradient(to left, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+        box-shadow:
+            inset 0 0 36px 8px rgba(255, 255, 255, 0.32),
+            0 0 20px 4px rgba(255, 255, 255, 0.38),
+            0 0 44px 8px rgba(255, 255, 255, 0.16);
+    }
+
+    .filters-panel.panel--resizing.panel-resize--at-limit::after,
+    .music-panel.panel--resizing.panel-resize--at-limit::after,
+    .events-manage-panel.panel--resizing.panel-resize--at-limit::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 22px;
+        pointer-events: none;
+        z-index: 203;
+        opacity: var(--panel-resize-rim-strength, 0);
+        transition: opacity 120ms ease-out;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+        box-shadow:
+            inset 0 0 36px 8px rgba(255, 255, 255, 0.32),
+            0 0 20px 4px rgba(255, 255, 255, 0.38),
+            0 0 44px 8px rgba(255, 255, 255, 0.16);
+    }
+}
+
+.panel-resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* Default: fits pill width; event info handle overrides total width to trapezium + pill. */
+    width: 40px;
+    z-index: 205;
+    cursor: ew-resize;
+    touch-action: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    display: none;
+    align-items: center;
+}
+
+.panel-resize-handle:focus {
+    outline: none;
+}
+
+/* Entire handle sits outside the panel: inner edge of handle flush with panel edge */
+.panel-resize-handle--inner-left {
+    left: 0;
+    right: auto;
+    transform: translateX(-100%);
+    justify-content: flex-end;
+    /* Sideways pill: anchor border art on seam (right); hover widens away from panel. */
+    --panel-resize-pill-bg-x: right;
+}
+
+.panel-resize-handle--inner-right {
+    right: 0;
+    left: auto;
+    transform: translateX(100%);
+    justify-content: flex-start;
+    --panel-resize-pill-bg-x: left;
+}
+
+/* Event info side chrome: top + bottom border art bands around the center trapezium. */
+.event-slide .panel-resize-handle--inner-right {
+    /* Nudge trap icons vs flex center; negative = toward long vertical seam / panel side. */
+    --trap-icon-optical-shift-x: -6px;
+    --trap-icon-optical-shift-y: 0px;
+    /* Horizontal offset for the drag pill only (border + trapezium stay put). Positive = toward panel interior. */
+    --event-info-pill-nudge-x: 0px;
+    /* Trapezium is 64px wide; short vertical ~x=64. Slight negative offset pulls pill left to close anti-alias gap. */
+    width: calc(64px + 38px);
+    padding-left: calc(64px - 2px);
+    justify-content: flex-start;
+    --event-info-side-trapezium-h: 160px;
+    --event-info-side-border-w: 54px;
+    --event-info-side-gap-h: calc((100% - var(--event-info-side-trapezium-h)) / 2);
+    align-items: center;
+    box-sizing: border-box;
+    background-image: url('../../../../assets/images/Misc/UI/Panel%20Border.png');
+    background-repeat: no-repeat;
+    background-size: var(--event-info-side-border-w) max(0px, var(--event-info-side-gap-h));
+    background-position: left top;
+}
+
+/* Bottom border band: dedicated art (top uses Panel Border.png). */
+.event-slide .panel-resize-handle--inner-right::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    /* Pull upward slightly so thicker outline keeps touching the bottom band. */
+    bottom: -4px;
+    width: var(--event-info-side-border-w);
+    height: calc(max(0px, var(--event-info-side-gap-h)) + 4px);
+    background-image: url('../../../../assets/images/Misc/UI/Cut%20Panel%20Border.png');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center center;
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* Dock-style trapezium fill + dock-style 3-side white outline (no bottom stroke). */
+.event-slide .panel-resize-handle--inner-right::after {
+    content: '';
+    position: absolute;
+    /* Overlap top/bottom border-image bands slightly to avoid anti-aliased seam gaps. */
+    top: calc(var(--event-info-side-gap-h) - 2px);
+    left: 0;
+    width: 64px;
+    height: calc(var(--event-info-side-trapezium-h) + 8px);
+    /* Sideways trapezium (flipped): long side at drag-control start (left), short side outward (right). */
+    clip-path: polygon(0% 0%, 100% 12%, 100% 88%, 0% 100%);
+    background-color: rgb(13, 71, 161);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M 0,0 L 100,12 L 100,88 L 0,100' fill='none' stroke='%23ffffff' stroke-width='20' vector-effect='non-scaling-stroke' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-shadow: none;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.color-palette-gray .event-slide .panel-resize-handle--inner-right::after {
+    background-color: var(--btn-gray-bg-hover);
+}
+
+body.color-palette-crimson .event-slide .panel-resize-handle--inner-right::after {
+    background-color: var(--btn-crimson-bg-hover);
+}
+
+body.color-palette-nulled .event-slide .panel-resize-handle--inner-right::after {
+    background-color: var(--btn-nulled-bg-hover);
+}
+
+/* Trapezium text (dock-style fill behind at z-index -1; label sits on top, clipped to same polygon). */
+.event-slide .panel-resize-handle--inner-right .panel-resize-handle__trap-label,
+.filters-panel .panel-resize-handle--inner-left .panel-resize-handle__trap-label {
+    position: absolute;
+    top: calc(var(--event-info-side-gap-h) - 2px);
+    width: 64px;
+    height: calc(var(--event-info-side-trapezium-h) + 8px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Icon-only: keep horizontal-tb so flex axes match the trapezium box (sideways-* skews “center”). */
+    writing-mode: horizontal-tb;
+    padding: 8px 0;
+    /* Hit target for trapezium strip (paired with pointer-events:none on parent handle on desktop). */
+    pointer-events: auto;
+    user-select: none;
+    z-index: 0;
+    color: #fff;
+    /* Big Noodle Too Oblique — same stack as --font-title (variables.css @font-face). */
+    font-family: var(--font-title, 'BigNoodleToo', 'Impact', 'Arial Black', sans-serif);
+    font-weight: normal;
+    font-style: oblique;
+    font-size: clamp(22px, 5.5vmin, 44px);
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-orientation: mixed;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.event-slide .panel-resize-handle--inner-right .panel-resize-handle__trap-icon,
+.filters-panel .panel-resize-handle--inner-left .panel-resize-handle__trap-icon {
+    width: clamp(22px, 9.5vmin, 45px);
+    height: auto;
+    max-height: 62%;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+    transform: translate(var(--trap-icon-optical-shift-x, 0px), var(--trap-icon-optical-shift-y, 0px));
+}
+
+.event-slide .panel-resize-handle--inner-right .panel-resize-handle__trap-label {
+    left: 0;
+    clip-path: polygon(0% 0%, 100% 12%, 100% 88%, 0% 100%);
+}
+
+.filters-panel .panel-resize-handle--inner-left .panel-resize-handle__trap-label {
+    right: 0;
+    left: auto;
+    clip-path: polygon(100% 0%, 0% 12%, 0% 88%, 100% 100%);
+}
+
+.event-slide .panel-resize-handle--inner-right .panel-resize-handle__pill,
+.filters-panel .panel-resize-handle--inner-left .panel-resize-handle__pill {
+    position: relative;
+    z-index: 2;
+}
+
+.event-slide .panel-resize-handle--inner-right .panel-resize-handle__pill {
+    margin-left: var(--event-info-pill-nudge-x);
+}
+
+/*
+ * Dual trapezium handles: seam metrics must live on .filters-panel so ::before (middle border) can resolve them.
+ * (--event-info-side-gap-h stays on the handle: its % height is the full handle / panel height.)
+ */
+.filters-panel {
+    --event-info-side-border-w: 54px;
+    --event-info-side-trapezium-h: 160px;
+    --filters-dual-handle-offset: 180px;
+    --filters-trap-visual-h: calc(var(--event-info-side-trapezium-h) + 8px);
+    --filters-middle-gap-h: calc(max(0px, (var(--filters-dual-handle-offset) * 2) - var(--filters-trap-visual-h)));
+    --filters-middle-overlap: 4px;
+}
+
+/* Filters (right edge): mirrored chrome vs event — Mirrored *Border.png assets, seam on handle’s right. */
+.filters-panel .panel-resize-handle--inner-left {
+    /* Mirror of event: opposite sign on X so icons move the same visual direction. */
+    --trap-icon-optical-shift-x: 6px;
+    --trap-icon-optical-shift-y: 0px;
+    width: calc(64px + 38px);
+    padding-right: calc(64px - 2px);
+    /* inner-left default flex-end: pill sits at seam-side of content strip (matches event pill vs trapezium). */
+    --event-info-side-gap-h: calc((100% - var(--event-info-side-trapezium-h)) / 2);
+    align-items: center;
+    box-sizing: border-box;
+    background-image: none;
+}
+
+.filters-panel .panel-resize-handle--inner-left.panel-resize-handle--filters-launch {
+    transform: translateX(-100%) translateY(calc(var(--filters-dual-handle-offset) * -1));
+    background-image: url('../../../../assets/images/Misc/UI/Mirrored%20Panel%20Border.png');
+    background-repeat: no-repeat;
+    background-size: var(--event-info-side-border-w) max(0px, var(--event-info-side-gap-h));
+    background-position: right top;
+}
+
+.filters-panel .panel-resize-handle--inner-left.panel-resize-handle--music-launch {
+    transform: translateX(-100%) translateY(var(--filters-dual-handle-offset));
+}
+
+.filters-panel .panel-resize-handle--inner-left.panel-resize-handle--filters-launch::before {
+    content: none;
+}
+
+/*
+ * Mirrored Cut bottom band: only on music-launch handle.
+ * Do NOT anchor with bottom: — the handle uses translateY(...) so bottom-aligned pseudos drift vs the
+ * trapezium + dock seam. Match trapezium ::after stack: top = gap - 2px, height = trap + 8px, then band below.
+ */
+.filters-panel .panel-resize-handle--inner-left.panel-resize-handle--music-launch::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: auto;
+    /* Slight overlap with trapezium ::after (same -2px language as top band / ::after top). */
+    top: calc(var(--event-info-side-gap-h) - 2px + var(--event-info-side-trapezium-h) + 8px - 2px);
+    width: var(--event-info-side-border-w);
+    height: calc(max(0px, var(--event-info-side-gap-h)) + 4px);
+    background-image: url('../../../../assets/images/Misc/UI/Mirrored%20Cut%20Panel%20Border.png');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center center;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.filters-panel .panel-resize-handle--inner-left::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--event-info-side-gap-h) - 2px);
+    right: 0;
+    left: auto;
+    width: 64px;
+    height: calc(var(--event-info-side-trapezium-h) + 8px);
+    /* Mirror of event trapezium: short vertical at seam (right), long side outward (left). */
+    clip-path: polygon(100% 0%, 0% 12%, 0% 88%, 100% 100%);
+    background-color: rgb(13, 71, 161);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M 100,0 L 0,12 L 0,88 L 100,100' fill='none' stroke='%23ffffff' stroke-width='20' vector-effect='non-scaling-stroke' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-shadow: none;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.color-palette-gray .filters-panel .panel-resize-handle--inner-left::after {
+    background-color: var(--btn-gray-bg-hover);
+}
+
+body.color-palette-crimson .filters-panel .panel-resize-handle--inner-left::after {
+    background-color: var(--btn-crimson-bg-hover);
+}
+
+body.color-palette-nulled .filters-panel .panel-resize-handle--inner-left::after {
+    background-color: var(--btn-nulled-bg-hover);
+}
+
+/* Filters only: flip Drag Border asset; counter-flip arrow (borders stay unflipped). */
+.filters-panel .panel-resize-handle--inner-left .panel-resize-handle__pill {
+    transform: scaleX(-1);
+}
+
+.filters-panel .panel-resize-handle--inner-left .panel-resize-handle__arrow {
+    transform: scaleX(-1);
+}
+
+.panel-resize-handle__pill {
+    width: 32px;
+    height: 112px;
+    border-radius: 5px 0 0 5px;
+    background-color: transparent;
+    background-image: url('../../../../assets/images/Misc/UI/Drag%20Border.png');
+    background-repeat: no-repeat;
+    /* Sideways: anchor on panel seam (left or right via handle var); hover widens like dock grows on height. */
+    background-position: var(--panel-resize-pill-bg-x, left) center;
+    background-size: 100% 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: none;
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.panel-resize-handle--inner-left .panel-resize-handle__pill {
+    border-radius: 6px 0 0 6px;
+}
+
+.panel-resize-handle--inner-right .panel-resize-handle__pill {
+    border-radius: 0 6px 6px 0;
+}
+
+/* Same arrow asset as pagination; mirror on inner-right so it points into the drag direction */
+.panel-resize-handle .panel-resize-handle__arrow {
+    display: block;
+    width: 30px;
+    height: auto;
+    max-height: 30px;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    filter: brightness(0);
+}
+
+.panel-resize-handle:hover .panel-resize-handle__pill,
+.panel-resize-handle:focus-visible .panel-resize-handle__pill {
+    background-color: transparent;
+    background-image: url('../../../../assets/images/Misc/UI/Drag%20Border.png');
+    background-repeat: no-repeat;
+    background-position: var(--panel-resize-pill-bg-x, left) center;
+    background-size: 100% 100%;
+    /* +6px on the cross-axis vs default 32 — dock uses +6 on height; here width grows from seam outward. */
+    width: 38px;
+    height: 112px;
+}
+
+.panel-resize-handle:focus-visible .panel-resize-handle__pill {
+    box-shadow: none;
+}
+
+.panel--resizing .panel-resize-handle__pill {
+    background-color: transparent;
+    background-image: url('../../../../assets/images/Misc/UI/Drag%20Border.png');
+    background-repeat: no-repeat;
+    background-position: var(--panel-resize-pill-bg-x, left) center;
+    background-size: 100% 100%;
+    width: 38px;
+    height: 112px;
+}
+
+/* Force image pill across palette themes (theme files set solid backgrounds with !important). */
+body.color-palette-gray .panel-resize-handle__pill,
+body.color-palette-crimson .panel-resize-handle__pill,
+body.color-palette-nulled .panel-resize-handle__pill,
+body.color-palette-gray .panel-resize-handle:hover .panel-resize-handle__pill,
+body.color-palette-gray .panel-resize-handle:focus-visible .panel-resize-handle__pill,
+body.color-palette-crimson .panel-resize-handle:hover .panel-resize-handle__pill,
+body.color-palette-crimson .panel-resize-handle:focus-visible .panel-resize-handle__pill,
+body.color-palette-nulled .panel-resize-handle:hover .panel-resize-handle__pill,
+body.color-palette-nulled .panel-resize-handle:focus-visible .panel-resize-handle__pill,
+body.color-palette-gray .panel--resizing .panel-resize-handle__pill,
+body.color-palette-crimson .panel--resizing .panel-resize-handle__pill,
+body.color-palette-nulled .panel--resizing .panel-resize-handle__pill {
+    background-color: transparent !important;
+    background-image: url('../../../../assets/images/Misc/UI/Drag%20Border.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: var(--panel-resize-pill-bg-x, left) center !important;
+    background-size: 100% 100% !important;
+}
+
+@media (max-width: 768px) {
+    .panel-resize-handle {
+        display: none !important;
+    }
+
+    .filters-panel::before {
+        content: none !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .event-slide.panel--resizing,
+    .filters-panel.panel--resizing,
+    .music-panel.panel--resizing,
+    .events-manage-panel.panel--resizing {
+        transition: none !important;
+    }
+
+    /*
+     * Pagination dock present (collapsed or expanded): reserve dock top-cap border image space so
+     * Cut / Mirrored Cut bands stop above that chrome instead of clipping into it.
+     */
+    body:has(#paginationDock) .event-slide .panel-resize-handle--inner-right::before {
+        bottom: calc(
+            var(--side-panel-dock-cut-bottom-lift, 0px) - var(--event-info-dock-border-overlap, 8px)
+        );
+        height: max(
+            0px,
+            calc(
+                var(--event-info-side-gap-h)
+                - var(--side-panel-dock-cut-bottom-lift, 0px)
+                + var(--event-info-dock-border-overlap, 8px)
+            )
+        );
+    }
+
+    /*
+     * Same dock reserve on filters music-launch (top-anchored pseudo): keep top anchor fixed and
+     * reduce height only, so both collapsed and expanded states behave consistently.
+     */
+    body:has(#paginationDock)
+        .filters-panel
+        .panel-resize-handle--inner-left.panel-resize-handle--music-launch::before {
+        bottom: auto;
+        top: calc(var(--event-info-side-gap-h) - 2px + var(--event-info-side-trapezium-h) + 8px - 2px);
+        height: max(
+            0px,
+            calc(
+                var(--event-info-side-gap-h)
+                - var(--side-panel-dock-cut-bottom-lift, 0px)
+                - var(--filters-dual-handle-offset, 0px)
+                + var(--filters-music-dock-border-overlap, 0px)
+            )
+        );
+    }
+
+    /*
+     * Info + Filters: border PNG bands are non-interactive; only trapezoid strip + drag pill hit-test.
+     * Events still use the <button> listeners (bubble from children). Music / Manager unchanged (full button).
+     */
+    body.event-system-loaded #eventSlide .panel-resize-handle.panel-resize-handle--inner-right,
+    body.event-system-loaded .event-slide .panel-resize-handle.panel-resize-handle--inner-right,
+    #filtersPanel .panel-resize-handle.panel-resize-handle--inner-left,
+    .filters-panel .panel-resize-handle.panel-resize-handle--inner-left {
+        pointer-events: none;
+    }
+
+    body.event-system-loaded #eventSlide .panel-resize-handle--inner-right .panel-resize-handle__trap-label,
+    body.event-system-loaded #eventSlide .panel-resize-handle--inner-right .panel-resize-handle__pill,
+    body.event-system-loaded .event-slide .panel-resize-handle--inner-right .panel-resize-handle__trap-label,
+    body.event-system-loaded .event-slide .panel-resize-handle--inner-right .panel-resize-handle__pill,
+    #filtersPanel .panel-resize-handle--inner-left .panel-resize-handle__trap-label,
+    #filtersPanel .panel-resize-handle--inner-left .panel-resize-handle__pill,
+    .filters-panel .panel-resize-handle--inner-left .panel-resize-handle__trap-label,
+    .filters-panel .panel-resize-handle--inner-left .panel-resize-handle__pill {
+        pointer-events: auto;
+        cursor: ew-resize;
+    }
+
+}

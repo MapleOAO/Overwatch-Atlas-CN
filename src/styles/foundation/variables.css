@@ -1,0 +1,293 @@
+/* ========================================
+   CUSTOM FONTS
+   ======================================== */
+
+/* Config font family - default for entire application */
+@font-face {
+    font-family: 'Config';
+    src: url('../../assets/fonts/Config Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Config';
+    src: url('../../assets/fonts/Config Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Config';
+    src: url('../../assets/fonts/Config Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Config';
+    src: url('../../assets/fonts/Config Bold Italic.ttf') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Big Noodle Too Oblique - for titles and headings */
+@font-face {
+    font-family: 'BigNoodleToo';
+    src: url('../../assets/fonts/bignoodletoooblique.ttf') format('truetype');
+    font-weight: normal;
+    font-style: oblique;
+    font-display: swap;
+}
+
+/* ========================================
+   CSS CUSTOM PROPERTIES (Design Tokens)
+   ======================================== */
+
+:root {
+    /* Font families */
+    --font-default: 'Config', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Config Bold (700) — globe toggles, filter/music tile labels, panel action buttons */
+    --font-control-bold: 'Config', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Main menu tile title (Config Bold Italic) and description (Config Italic) */
+    --font-menu-title: 'Config', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-menu-desc: 'Config', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-title: 'BigNoodleToo', 'Impact', 'Arial Black', sans-serif;
+    /* Color Palette - Blue Theme (Default) */
+    --primary-blue: #0D47A1;
+    --secondary-blue: #2196F3;
+    --primary-gray: #4a4a4a;
+    --secondary-gray: #707070;
+    
+    /* Accent Colors - Blue Theme */
+    --accent-primary: #2196F3;
+    --accent-primary-rgb: 33, 150, 243;
+    --accent-primary-hover: #42a5f5;
+    --accent-primary-active: rgba(33, 150, 243, 0.4);
+    --accent-primary-active-hover: rgba(33, 150, 243, 0.6);
+    
+    /* Background Colors - Blue Theme */
+    --bg-primary: #0D47A1;
+    --bg-secondary: #0a1929;
+    --bg-main: #0a1929;
+    
+    /* Accent Colors - Gray Theme (Orange) */
+    --accent-gray-primary: #ff6600;
+    --accent-gray-primary-rgb: 255, 102, 0;
+    --accent-gray-primary-hover: #ff8833;
+    --accent-gray-primary-active: rgba(255, 102, 0, 0.4);
+    --accent-gray-primary-active-hover: rgba(255, 102, 0, 0.6);
+    
+    /* Background Colors - Gray Theme */
+    --bg-gray-primary: #1a1a1a;
+    --bg-gray-secondary: #4a4a4a;
+    --bg-gray-tertiary: rgba(74, 74, 74, 0.9);
+    --bg-gray-quaternary: rgba(112, 112, 112, 0.3);
+    
+    /* Scrollbar Colors - Blue Theme */
+    --scrollbar-thumb: rgba(33, 150, 243, 0.6);
+    --scrollbar-thumb-hover: rgba(33, 150, 243, 0.8);
+    --scrollbar-track: rgba(0, 0, 0, 0.2);
+    --scrollbar-width: 24px;
+    --scrollbar-width-slim: 16px;
+    --scrollbar-radius: 8px;
+    --scrollbar-radius-slim: 6px;
+    --scrollbar-firefox-width: auto;
+    
+    /* Scrollbar Colors - Gray Theme */
+    --scrollbar-thumb-gray: rgba(255, 102, 0, 0.6);
+    --scrollbar-thumb-gray-hover: rgba(255, 102, 0, 0.8);
+    
+    /* Button Colors - Blue Theme */
+    --btn-primary-bg: rgba(13, 71, 161, 0.9);
+    --btn-primary-bg-hover: rgba(13, 71, 161, 1);
+    --btn-primary-bg-active: rgba(27, 94, 32, 0.9);
+    --btn-primary-bg-active-hover: rgba(27, 94, 32, 1);
+    
+    /* Button Colors - Gray Theme */
+    --btn-gray-bg: rgba(74, 74, 74, 0.9);
+    --btn-gray-bg-hover: rgba(74, 74, 74, 1);
+
+    /* Color Palette - Crimson Theme */
+    --primary-crimson: #5c1018;
+    --secondary-crimson: #8b1c24;
+    --accent-crimson-primary: #ef5350;
+    --accent-crimson-primary-rgb: 239, 83, 80;
+    --accent-crimson-primary-hover: #ff867c;
+    --accent-crimson-primary-active: rgba(239, 83, 80, 0.4);
+    --accent-crimson-primary-active-hover: rgba(239, 83, 80, 0.6);
+    --bg-crimson-primary: #140608;
+    --bg-crimson-quaternary: rgba(139, 28, 36, 0.35);
+    --btn-crimson-bg: rgba(92, 16, 24, 0.92);
+    --btn-crimson-bg-hover: rgba(120, 22, 32, 1);
+    --scrollbar-thumb-crimson: rgba(239, 83, 80, 0.65);
+    --scrollbar-thumb-crimson-hover: rgba(239, 83, 80, 0.85);
+
+    /* Color Palette - Nulled (purple) Theme */
+    --primary-nulled: #3d2468;
+    --secondary-nulled: #5e3d8a;
+    --accent-nulled-primary: #b388ff;
+    --accent-nulled-primary-rgb: 179, 136, 255;
+    --accent-nulled-primary-hover: #d4bfff;
+    --accent-nulled-primary-active: rgba(179, 136, 255, 0.4);
+    --accent-nulled-primary-active-hover: rgba(179, 136, 255, 0.6);
+    --bg-nulled-primary: #0f081a;
+    --bg-nulled-quaternary: rgba(94, 61, 138, 0.35);
+    --btn-nulled-bg: rgba(104, 58, 168, 0.92);
+    --btn-nulled-bg-hover: rgba(124, 74, 196, 1);
+    --scrollbar-thumb-nulled: rgba(179, 136, 255, 0.65);
+    --scrollbar-thumb-nulled-hover: rgba(179, 136, 255, 0.85);
+    
+    /*
+     * Global UI scale on `body` (see foundation/base.css).
+     * 0.5025 ≈ 0.67 × 0.75 — matches authoring with ~67% site scale + Chrome at 75% zoom.
+     * Keep the browser at 100%; adjust only this variable for global size.
+     */
+    --desktop-scale: 0.5025;
+    --desktop-scale-inverse: 199.004975%; /* 100% / 0.5025 */
+    --header-height: 60px;
+    /* Core bar height before title-badge extension; body overrides --header-height to painted chrome bottom */
+    --header-inner-height: 60px;
+    --footer-height: 65px; /* Increased for more space for news ticker */
+    --pagination-dock-height: 360px; /* Desktop pagination thumbnails dock */
+    --pagination-dock-height-collapsed: 200px; /* Slider + collapse grip + compact number row */
+    /* Expanded dock height — stable; --pagination-dock-height shrinks on collapse. */
+    --pagination-dock-height-expanded: 360px;
+    /* Dock collapse: keep dock, globe band, slide, overlay, and thumbs in sync */
+    --pagination-dock-transition-duration: 0.42s;
+    --pagination-dock-transition-easing: cubic-bezier(0.32, 0.72, 0.25, 1);
+    --panel-transition: 0.3s ease;
+
+    /* Info-panel / gallery intel description text scale (1.45 = default; updated by JS). */
+    --info-description-text-scale: 1.45;
+    --info-description-font-size: calc(18px * var(--info-description-text-scale));
+    --info-description-font-size-mobile: calc(16px * var(--info-description-text-scale));
+    --info-description-font-size-mobile-compact: calc(14px * var(--info-description-text-scale));
+    --info-description-gallery-font-size: calc(clamp(0.92rem, 1.35vw, 1.05rem) * var(--info-description-text-scale));
+    
+    /* Breakpoints */
+    --breakpoint-mobile: 768px;
+    --breakpoint-small-mobile: 480px;
+    
+    /* Panel Dimensions - Desktop */
+    --panel-event-width: 1248px; /* Default + resize minimum (panel-resize/) */
+    --panel-event-width-max: 1584px; /* Resize maximum; capped by viewport in JS */
+    --panel-event-width-collapsed: 1px; /* Collapsed width showing handle */
+    --panel-filters-width: 1248px; /* Default + resize minimum (right edge; expands left — panel-resize/) */
+    --panel-filters-width-max: 1584px; /* Resize maximum; capped by viewport in JS */
+    --panel-filters-width-collapsed: 1px; /* Collapsed width showing handle */
+    --panel-music-width: 800px;
+    --panel-events-manage-width: 1040px;
+    /* Event info + Filters: thick bottom accent (shared) */
+    --panel-bottom-accent-border: 5px solid #c93439;
+
+    /* Opacity Values */
+    --opacity-light: 0.3;
+    --opacity-medium: 0.6;
+    --opacity-heavy: 0.9;
+    --opacity-full: 1;
+    
+    /* Border & Shadow */
+    --border-radius: 8px;
+    --border-radius-small: 6px;
+    --shadow-default: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.4);
+    
+    /* Event info panel: hero/faction image chip background (match Filters panel) */
+    --event-filter-icon-bg: #122E49;
+
+    /* Pagination dock Pattern.png tint — matches GlobeInitHelpers getPaletteAccentHex (gray = white for pattern) */
+    --dock-pattern-tint-rgb: 33, 150, 243;
+
+    /* Pattern image path — palette-specific */
+    --pattern-image: url('../../assets/images/Background%20Pattern/Pattern Blue.webp');
+}
+
+/* Gray Color Palette Override */
+body.color-palette-gray {
+    --primary-color: var(--primary-gray);
+    --secondary-color: var(--secondary-gray);
+    
+    /* Override accent colors to orange */
+    --accent-primary: var(--accent-gray-primary);
+    --accent-primary-rgb: 255, 102, 0;
+    --accent-primary-hover: var(--accent-gray-primary-hover);
+    --accent-primary-active: var(--accent-gray-primary-active);
+    --accent-primary-active-hover: var(--accent-gray-primary-active-hover);
+    
+    /* Override backgrounds to gray */
+    --bg-secondary: var(--bg-gray-primary);
+    --bg-main: #1a1a1a;
+    
+    /* Override scrollbar colors */
+    --scrollbar-thumb: var(--scrollbar-thumb-gray);
+    --scrollbar-thumb-hover: var(--scrollbar-thumb-gray-hover);
+    
+    /* Override button colors */
+    --btn-primary-bg: var(--btn-gray-bg);
+    --btn-primary-bg-hover: var(--btn-gray-bg-hover);
+
+    --event-filter-icon-bg: #383838;
+
+    --dock-pattern-tint-rgb: 255, 255, 255;
+    --pattern-image: url('../../assets/images/Background%20Pattern/Pattern Dark.webp');
+}
+
+/* Crimson Color Palette Override */
+body.color-palette-crimson {
+    --primary-color: var(--primary-crimson);
+    --secondary-color: var(--secondary-crimson);
+
+    --accent-primary: var(--accent-crimson-primary);
+    --accent-primary-rgb: 239, 83, 80;
+    --accent-primary-hover: var(--accent-crimson-primary-hover);
+    --accent-primary-active: var(--accent-crimson-primary-active);
+    --accent-primary-active-hover: var(--accent-crimson-primary-active-hover);
+
+    --bg-secondary: var(--bg-crimson-primary);
+    --bg-main: #140608;
+    /* Match header/footer; default --bg-primary is blue and can show as a hairline above the footer */
+    --bg-primary: var(--primary-crimson);
+
+    --scrollbar-thumb: var(--scrollbar-thumb-crimson);
+    --scrollbar-thumb-hover: var(--scrollbar-thumb-crimson-hover);
+
+    --btn-primary-bg: var(--btn-crimson-bg);
+    --btn-primary-bg-hover: var(--btn-crimson-bg-hover);
+
+    --event-filter-icon-bg: #3d1a1f;
+
+    --dock-pattern-tint-rgb: 239, 83, 80;
+    --pattern-image: url('../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+}
+
+/* Nulled (purple) Color Palette Override */
+body.color-palette-nulled {
+    --primary-color: var(--primary-nulled);
+    --secondary-color: var(--secondary-nulled);
+
+    --accent-primary: var(--accent-nulled-primary);
+    --accent-primary-rgb: 179, 136, 255;
+    --accent-primary-hover: var(--accent-nulled-primary-hover);
+    --accent-primary-active: var(--accent-nulled-primary-active);
+    --accent-primary-active-hover: var(--accent-nulled-primary-active-hover);
+
+    --bg-secondary: var(--bg-nulled-primary);
+    --bg-main: #0f081a;
+    --bg-primary: var(--primary-nulled);
+
+    --scrollbar-thumb: var(--scrollbar-thumb-nulled);
+    --scrollbar-thumb-hover: var(--scrollbar-thumb-nulled-hover);
+
+    --btn-primary-bg: var(--btn-nulled-bg);
+    --btn-primary-bg-hover: var(--btn-nulled-bg-hover);
+
+    --event-filter-icon-bg: #2a1f3d;
+
+    --dock-pattern-tint-rgb: 179, 136, 255;
+    --pattern-image: url('../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+}

@@ -1,0 +1,909 @@
+{
+  "generatedAt": "2026-08-24T18:00:24.691Z",
+  "locale": "zh-CN",
+  "coverage": {
+    "officialHeroNames": {
+      "translated": 53,
+      "total": 53
+    },
+    "factionNames": {
+      "translated": 41,
+      "total": 41
+    },
+    "npcNames": {
+      "translated": 76,
+      "total": 76
+    },
+    "codexEntityNames": {
+      "translated": 170,
+      "total": 170
+    },
+    "profileDescriptions": {
+      "translated": 33,
+      "total": 33
+    },
+    "profileRelevantLocationFields": {
+      "translated": 168,
+      "total": 168
+    },
+    "profileClassificationFields": {
+      "translated": 223,
+      "total": 223
+    },
+    "timelineEvents": {
+      "translated": 309,
+      "total": 408
+    },
+    "timelineTextUnits": {
+      "translated": 5088,
+      "total": 6034
+    },
+    "dialogueConversations": {
+      "translated": 1370,
+      "total": 1749
+    },
+    "dialogueTitles": {
+      "translated": 1739,
+      "total": 1739
+    },
+    "dialogueTextUnits": {
+      "translated": 9367,
+      "total": 10267
+    }
+  },
+  "inventory": {
+    "profiles": {
+      "heroes": 53,
+      "factions": 41,
+      "npcs": 76,
+      "nonemptyDescriptions": 34,
+      "relevantLocations": 56
+    },
+    "timeline": {
+      "events": 408,
+      "textUnits": 6034,
+      "placeholderDescriptions": 116,
+      "headlines": 444,
+      "sourceLabels": 481
+    },
+    "dialogue": {
+      "conversations": 1749,
+      "lines": 6129,
+      "pathLabels": 446,
+      "textUnits": 10267
+    }
+  },
+  "quality": {
+    "staleTimelineEntries": [],
+    "mismatchedTimelineEntries": [],
+    "partialTimelineEventKeys": [
+      "2056|On the Run"
+    ],
+    "provisionalCoreTerms": [
+      "Deadlock Rebels",
+      "Anubis Directives"
+    ],
+    "missingHeroTerms": [],
+    "staleHeroTerms": [],
+    "missingFactionTerms": [],
+    "staleFactionTerms": [],
+    "provisionalFactionTerms": [
+      "The Chernobog Conspiracy",
+      "Junker Monarchy",
+      "La Coterie",
+      "The Sombra Collective",
+      "Crusader Initiative",
+      "Caribbean Coalition",
+      "Deepsea Raiders",
+      "Colosseo Gladiatori",
+      "Anubis Directives",
+      "Oasis Ministries",
+      "Pacific Energy Solutions",
+      "The Martins Collective",
+      "Heliotech Industries",
+      "Yamagami Blades",
+      "Wayfinder Society",
+      "Numbani City of Harmony",
+      "Search & Rescue"
+    ],
+    "missingNpcTerms": [],
+    "staleNpcTerms": [],
+    "provisionalNpcTerms": [
+      "Casino",
+      "King",
+      "Myung",
+      "Overlord",
+      "Jackdaw",
+      "Susannah",
+      "Bars",
+      "Bez",
+      "Frankie",
+      "The Triplets",
+      "Kuroura",
+      "Pompamoto",
+      "Geiger",
+      "Mason",
+      "Meri",
+      "Carmilla",
+      "Magnus",
+      "Maximus",
+      "Titus",
+      "Zephyrus",
+      "Chao",
+      "Harold",
+      "Claudio",
+      "Hector",
+      "Chernobog",
+      "Ngumi",
+      "Lanet",
+      "Nameless",
+      "Zera",
+      "Alisa",
+      "Bhatt",
+      "Naughton",
+      "Osai",
+      "Palak",
+      "Benicio",
+      "Iggy",
+      "Kace",
+      "Kendra",
+      "Ming",
+      "Sven",
+      "Trembley"
+    ],
+    "missingArchivePlaceTerms": [],
+    "staleArchivePlaceTerms": [
+      "Nampula",
+      "Mozambique",
+      "Bogota",
+      "Colombia",
+      "Honolulu",
+      "Hawaii",
+      "Pacific Islanders",
+      "Cook Islands",
+      "New Zealand",
+      "Great Basin",
+      "Coral Sea",
+      "Oceania",
+      "Esperança",
+      "Portugal",
+      "Venezuela",
+      "Pakistan",
+      "Karachi",
+      "Shanghai"
+    ],
+    "staleDialogueEntries": [],
+    "mismatchedDialogueEntries": [],
+    "mismatchedDialogueEvidence": [],
+    "missingDialogueTitles": [],
+    "staleDialogueTitles": [],
+    "mismatchedDialogueTitles": [],
+    "staleDialogueMetadata": [],
+    "mismatchedDialogueMetadata": [],
+    "staleProfileEntries": [],
+    "mismatchedProfileEntries": [],
+    "profileSourceDataDefects": [
+      {
+        "key": "hero|Ana",
+        "field": "description",
+        "issue": "repeated-character placeholder"
+      }
+    ],
+    "timelineSourceDataDefects": [
+      {
+        "key": "2070|Mass Backlash",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Infiltration",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Answering the Call",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Genius Grant",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|A New Empire",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Reflections",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Old Soldiers",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2070|Failed Recovery",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Bastet",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Old Dragons",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|The World could use more Heroes",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2077|Travelling Monk",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Idina Troopers",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Heroes Never Die",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Doomfist Escapes",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Binary",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Business Meeting",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Masquerade",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Venture's Adventures",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Stolen Gauntlet",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Stone by Stone",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Idina Unit OR15A Goes Online",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "undefined|Waging War",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|System Reboot",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Searching",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Failed Exams",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Yokais",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Hero of Numbani",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Sending a Message",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Meeting your Heroes",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Curse Breaker",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Tangle with Talon",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2078|Last Child of the Sun",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Reunion",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Double Life",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|The Plan",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Worsening Atmosphere",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|New Blood",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Suspicious activity",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Lost Family",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Stalker",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Friendly Rivalry",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Surprise attack",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Zero Hour",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Shockwaves",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Luck of the Draw",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Busan Defense",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Thoughtless Gods",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Where Honor Lives",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Resistance",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Randevu",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Unity",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Rebuilding Ruins",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Liberation",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Lost Ghosts",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Ironclad Help",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|A Great Day",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Lucky Man",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Water Fighter",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Visitor",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Vested Interests",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Stalemate",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|The Hunt Begins",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Emergency Landing",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Against the Tide",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Picture of Sucesss",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Warm Welcome",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Free the Phreaks",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Partnership",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|The Upper Hand",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Hazardous Tactics",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Final Failsafe",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Futures Past",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Together",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Sentinels",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|Ongoing Operations",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2079|New Heights",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|The Invitation",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|External Partners",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Elemental Kin",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Signs of Life",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Old Friend",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Growing Pains",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Jetpack Katt",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Reign of Talon",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Successors",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Search and Destroy",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Vengance Comes",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|New Charter",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|The Gibraltar Attack",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|From the Ashes",
+        "field": "description",
+        "value": "<br>",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Shelter",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Living Weapon",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Summit Breach",
+        "field": "description",
+        "value": "<br>",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Cat Training",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Crossroads",
+        "field": "description",
+        "value": "\n",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|The Tiger's Den",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Old Love",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|A Rare Power",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Distress Signal",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Progress",
+        "field": "description",
+        "value": "<br>",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Anima Strike",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Call to Action",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|End of the Line",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Rookie Mission",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Deep Sea Deception",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Facing Demons",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Ambush",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Ulterior Motive",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Expanding Operations",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Paths We Choose",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Rematch",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|The Luft Akan",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Tough Call",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Left Behind",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      },
+      {
+        "key": "2080|Castaway",
+        "field": "description",
+        "value": "No description available.",
+        "issue": "missing or placeholder upstream description"
+      }
+    ],
+    "dialogueSourceDataDefects": [
+      {
+        "conversationId": "96e1f389-2b35-4fa1-9d71-0eaacba132d5",
+        "pathId": "b0ba686e-732f-4030-84e2-3ecf240e8a26",
+        "field": "label",
+        "value": "Zarya — Coffee — D.Va ��� Genji",
+        "issue": "replacement characters indicate upstream encoding corruption"
+      },
+      {
+        "conversationId": "96e1f389-2b35-4fa1-9d71-0eaacba132d5",
+        "pathId": "4853d5d1-649d-4915-8fe2-44b0a0ef44f4",
+        "field": "label",
+        "value": "Zarya — Sheep massage ����������� Sigma — Genji",
+        "issue": "replacement characters indicate upstream encoding corruption"
+      }
+    ],
+    "staleTimelinePhrases": [],
+    "mismatchedTimelinePhrases": []
+  }
+}

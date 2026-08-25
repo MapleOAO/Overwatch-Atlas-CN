@@ -1,0 +1,206 @@
+/* ========================================
+   Sliding panels — Pattern.png + palette tint (same language as .pagination-dock)
+   Event management, filters, music, event info (event-slide). Static texture (no motion).
+   ======================================== */
+
+.events-manage-panel,
+.filters-panel,
+.music-panel,
+.event-slide,
+.codex-view-root {
+    isolation: isolate;
+}
+
+.events-manage-panel::before,
+.filters-panel::before,
+.music-panel::before,
+.event-slide::before,
+.codex-view-root::before,
+.main-menu-buttons::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+    background-repeat: repeat;
+    background-size: clamp(720px, 58vw, 1360px) auto;
+    background-position: center center;
+    opacity: 0.62;
+}
+
+.events-manage-panel::after,
+.music-panel::after,
+.codex-view-root::after,
+.main-menu-buttons::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28);
+    mix-blend-mode: color;
+}
+
+/* Event info + filters: same tint, plus thin black U at bottom (50px tall, 1px stroke). */
+.event-slide::after,
+.filters-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: color;
+    background:
+        linear-gradient(#000, #000) left bottom / 1px 50px no-repeat,
+        linear-gradient(#000, #000) right bottom / 1px 50px no-repeat,
+        linear-gradient(#000, #000) left bottom / 100% 1px no-repeat,
+        rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28);
+}
+
+.events-manage-content,
+.filters-panel-content,
+.music-panel-content,
+.event-slide-content,
+.main-menu-buttons > * {
+    position: relative;
+    z-index: 1;
+}
+
+/*
+ * Shared side panel note:
+ * panel-resize.css uses .filters-panel::before for the middle seam border image (desktop),
+ * so the original panel pattern pseudo on .filters-panel::before is no longer available there.
+ * Re-apply the same pattern language on the active content wrappers.
+ */
+.filters-panel .filters-panel-content,
+.filters-panel .music-panel-content {
+    isolation: isolate;
+}
+
+.filters-panel .filters-panel-content::before,
+.filters-panel .music-panel-content::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+    background-repeat: repeat;
+    background-size: clamp(720px, 58vw, 1360px) auto;
+    background-position: center center;
+    opacity: 0.62;
+}
+
+.filters-panel .filters-panel-content::after,
+.filters-panel .music-panel-content::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28);
+    mix-blend-mode: color;
+}
+
+.filters-panel .filters-panel-content > *,
+.filters-panel .music-panel-content > * {
+    position: relative;
+    z-index: 1;
+}
+
+.filters-panel .filters-panel-content,
+.filters-panel .music-panel-content {
+    background-image:
+        linear-gradient(rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28), rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28)),
+        url('../../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+    background-repeat: repeat, repeat;
+    background-size: clamp(720px, 58vw, 1360px) auto, clamp(720px, 58vw, 1360px) auto;
+    background-position: center center, center center;
+    background-blend-mode: normal;
+}
+
+/* Palette-specific pattern images */
+body.color-palette-blue .events-manage-panel::before,
+body.color-palette-blue .filters-panel::before,
+body.color-palette-blue .music-panel::before,
+body.color-palette-blue .event-slide::before,
+body.color-palette-blue .main-menu-buttons::before,
+body.color-palette-blue .codex-view-root::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+}
+
+body.color-palette-blue .filters-panel .filters-panel-content,
+body.color-palette-blue .filters-panel .music-panel-content {
+    background-image:
+        linear-gradient(rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28), rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28)),
+        url('../../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+}
+
+body.color-palette-blue .filters-panel .filters-panel-content::before,
+body.color-palette-blue .filters-panel .music-panel-content::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+}
+
+body.color-palette-gray .events-manage-panel::before,
+body.color-palette-gray .filters-panel::before,
+body.color-palette-gray .music-panel::before,
+body.color-palette-gray .event-slide::before,
+body.color-palette-gray .main-menu-buttons::before,
+body.color-palette-gray .codex-view-root::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Dark.webp');
+}
+
+body.color-palette-gray .filters-panel .filters-panel-content,
+body.color-palette-gray .filters-panel .music-panel-content {
+    background-image:
+        linear-gradient(rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28), rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28)),
+        url('../../../../assets/images/Background%20Pattern/Pattern Dark.webp');
+}
+
+body.color-palette-gray .filters-panel .filters-panel-content::before,
+body.color-palette-gray .filters-panel .music-panel-content::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Dark.webp');
+}
+
+body.color-palette-crimson .events-manage-panel::before,
+body.color-palette-crimson .filters-panel::before,
+body.color-palette-crimson .music-panel::before,
+body.color-palette-crimson .event-slide::before,
+body.color-palette-crimson .main-menu-buttons::before,
+body.color-palette-crimson .codex-view-root::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+}
+
+body.color-palette-crimson .filters-panel .filters-panel-content,
+body.color-palette-crimson .filters-panel .music-panel-content {
+    background-image:
+        linear-gradient(rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28), rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28)),
+        url('../../../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+}
+
+body.color-palette-crimson .filters-panel .filters-panel-content::before,
+body.color-palette-crimson .filters-panel .music-panel-content::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+}
+
+body.color-palette-nulled .events-manage-panel::before,
+body.color-palette-nulled .filters-panel::before,
+body.color-palette-nulled .music-panel::before,
+body.color-palette-nulled .event-slide::before,
+body.color-palette-nulled .main-menu-buttons::before,
+body.color-palette-nulled .codex-view-root::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+}
+
+body.color-palette-nulled .filters-panel .filters-panel-content,
+body.color-palette-nulled .filters-panel .music-panel-content {
+    background-image:
+        linear-gradient(rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28), rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.28)),
+        url('../../../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+}
+
+body.color-palette-nulled .filters-panel .filters-panel-content::before,
+body.color-palette-nulled .filters-panel .music-panel-content::before {
+    background-image: url('../../../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+}

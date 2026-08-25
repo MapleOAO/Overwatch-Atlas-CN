@@ -1,0 +1,60 @@
+/* ========================================
+   CSS IMPORTS — feature-aligned layout
+   (Entry file: linked from index.html as src/styles/app.css)
+   ======================================== */
+
+/* Foundation */
+@import url('foundation/variables.css?v=23');
+@import url('foundation/base.css?v=10');
+@import url('foundation/animations.css?v=10');
+
+/* App shell */
+@import url('shell/layout.css?v=23');
+@import url('features/world/globe-map-launch-hub.css?v=4');
+
+/* World + Codex */
+@import url('features/world/globe.css?v=55');
+@import url('features/codex/codex.css?v=3');
+@import url('features/world/map-2d-lite.css?v=21');
+@import url('features/event-system/preview-badge-icons.css?v=7');
+
+/* Color palettes */
+@import url('themes/gray-palette.css?v=15');
+@import url('themes/crimson-palette.css?v=15');
+@import url('themes/nulled-palette.css?v=15');
+
+/* Mobile */
+@import url('mobile.css?v=35');
+
+/* Shared UI */
+@import url('ui/modals.css?v=9');
+@import url('ui/external-link-confirm.css?v=9');
+@import url('ui/loading-asset-slot.css?v=1');
+@import url('features/system-interface/info-description-text-scale.css?v=1');
+
+/* Story */
+@import url('features/story/hero.css?v=9');
+@import url('features/story/story-viewer.css?v=83');
+@import url('features/gallery/gallery-mode.css?v=92');
+@import url('features/dialogue-theater/dialogue-theater-list.css?v=16');
+@import url('features/dialogue-theater/dialogue-theater-stage.css?v=22');
+@import url('features/dialogue-theater/dialogue-theater-edit-panel.css?v=18');
+
+/* Event system */
+@import url('features/event-system/variants.css?v=9');
+@import url('features/event-system/event-filters.css?v=12');
+@import url('features/event-system/event-sources.css?v=13');
+@import url('features/event-system/event-buttons.css?v=15');
+@import url('features/event-system/event-image-overlay.css?v=23');
+@import url('features/event-system/event-item.css?v=52');
+@import url('features/event-system/event-pagination.css?v=126');
+@import url('features/event-system/news-ticker.css?v=10');
+
+/* Event system panels */
+@import url('features/event-system/panels/event-slide.css?v=39');
+@import url('features/event-system/panels/filters.css?v=15');
+@import url('features/music/panels/music.css?v=29');
+@import url('features/event-system/panels/events-manage.css?v=30');
+@import url('features/event-system/panels/story-events-merge.css?v=6');
+@import url('features/event-system/panels/panel-pattern-overlay.css?v=4');
+@import url('features/event-system/panels/panel-resize.css?v=26');

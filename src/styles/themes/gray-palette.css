@@ -1,0 +1,537 @@
+/* ========================================
+   GRAY PALETTE THEME OVERRIDES
+   ======================================== */
+
+/* Layout Components */
+body.color-palette-gray header {
+    background: #000 !important;
+}
+
+body.color-palette-gray footer {
+    background: var(--primary-gray) !important;
+}
+
+/* Headlines strip: gray field + white type (inverted from default white/black) */
+body.color-palette-gray footer.timeline-loaded {
+    background: linear-gradient(
+        to bottom,
+        var(--secondary-gray) 0%,
+        var(--secondary-gray) 75%,
+        var(--primary-gray) 75%,
+        var(--primary-gray) 100%
+    ) !important;
+}
+
+body.color-palette-gray footer.timeline-loaded p {
+    display: none !important;
+}
+
+body.color-palette-gray main {
+    background: var(--bg-main);
+}
+
+body.color-palette-gray .panel-resize-handle__pill {
+    background: rgba(var(--accent-gray-primary-rgb), var(--opacity-medium)) !important;
+}
+
+body.color-palette-gray .panel-resize-handle:hover .panel-resize-handle__pill,
+body.color-palette-gray .panel-resize-handle:focus-visible .panel-resize-handle__pill {
+    background: rgba(var(--accent-gray-primary-rgb), var(--opacity-heavy)) !important;
+}
+
+body.color-palette-gray .panel--resizing .panel-resize-handle__pill {
+    background: rgba(var(--accent-gray-primary-rgb), var(--opacity-heavy)) !important;
+}
+
+body.color-palette-gray .pagination-dock-collapse-pill {
+    background-color: transparent !important;
+    background-image: url('../../assets/images/Misc/UI/Controller%20Border.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+    background-size: 100% 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.color-palette-gray .pagination-dock-collapse-handle:hover .pagination-dock-collapse-pill,
+body.color-palette-gray .pagination-dock-collapse-handle:focus-visible .pagination-dock-collapse-pill {
+    background-image: url('../../assets/images/Misc/UI/Controller%20Border.png') !important;
+    background-size: 100% 100% !important;
+    box-shadow: none !important;
+}
+
+/* Globe Control Buttons */
+body.color-palette-gray .globe-control-btn {
+    background: var(--btn-gray-bg) !important;
+}
+
+body.color-palette-gray .globe-control-btn:hover {
+    background: var(--btn-gray-bg-hover) !important;
+}
+
+body.color-palette-gray .globe-control-btn.active {
+    background: rgba(27, 94, 32, 0.9) !important; /* Keep green for active state */
+}
+
+body.color-palette-gray .globe-control-btn.active:hover {
+    background: rgba(27, 94, 32, 1) !important; /* Keep green for active hover */
+}
+
+/* Variant Toggle Buttons */
+body.color-palette-gray .variant-toggle-btn,
+body.color-palette-gray .variant-tab-btn {
+    background: var(--bg-gray-quaternary) !important;
+    border-color: rgba(112, 112, 112, var(--opacity-medium)) !important;
+}
+
+body.color-palette-gray .variant-toggle-btn:hover,
+body.color-palette-gray .variant-tab-btn:hover {
+    background: rgba(112, 112, 112, 0.5) !important;
+    border-color: rgba(112, 112, 112, var(--opacity-heavy)) !important;
+}
+
+body.color-palette-gray .variant-toggle-btn.active,
+body.color-palette-gray .variant-tab-btn.active {
+    background: rgba(112, 112, 112, 0.8) !important;
+    border-color: var(--secondary-gray) !important;
+}
+
+/* Page Buttons and Pagination */
+body.color-palette-gray .page-btn {
+    background: var(--btn-gray-bg) !important;
+}
+
+body.color-palette-gray .page-btn:hover:not(:disabled) {
+    background: var(--btn-gray-bg-hover) !important;
+}
+
+body.color-palette-gray .page-input-container {
+    background: var(--btn-gray-bg) !important;
+}
+
+/* Center rail buttons should match palette colors */
+body.color-palette-gray .dock-globe-rail--center > .page-btn,
+body.color-palette-gray .dock-globe-rail--center > #prevPageBtn,
+body.color-palette-gray .dock-globe-rail--center > #nextPageBtn,
+body.color-palette-gray .dock-globe-rail--center > #prevEventBtn,
+body.color-palette-gray .dock-globe-rail--center > #nextEventBtn {
+    background: var(--btn-gray-bg) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+body.color-palette-gray .dock-globe-rail--center > .page-input-container {
+    background: var(--btn-gray-bg) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center .dock-trapezium-mid-strip > #globalImageToggle.dock-globe-rail__btn,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center .dock-trapezium-mid-strip > #erasToggle.dock-globe-rail__btn {
+    background: var(--btn-gray-bg) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center .dock-trapezium-mid-strip > #globalImageToggle.dock-globe-rail__btn:hover,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center .dock-trapezium-mid-strip > #erasToggle.dock-globe-rail__btn:hover,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center > #prevPageBtn:hover,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center > #nextPageBtn:hover,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center > #prevEventBtn:hover,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center > #nextEventBtn:hover,
+body.color-palette-gray .pagination-dock-top-trapezoid .dock-globe-rail--center .dock-trapezium-mid-strip > .page-input-container:hover {
+    background: var(--btn-gray-bg-hover) !important;
+    border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Globe page scrub bar */
+body.color-palette-gray .event-page-slider::-webkit-slider-runnable-track {
+    border-color: rgba(255, 102, 0, 0.45) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.color-palette-gray .event-page-slider::-webkit-slider-thumb {
+    background: url('../../assets/images/Misc/Website%20Icons/Website.png') center/contain no-repeat !important;
+    border: none !important;
+    filter: sepia(1) saturate(3) hue-rotate(-15deg) brightness(1.1);
+}
+
+body.color-palette-gray .event-page-slider::-moz-range-track {
+    border-color: rgba(255, 102, 0, 0.45) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.color-palette-gray .event-page-slider::-moz-range-thumb {
+    background: url('../../assets/images/Misc/Website%20Icons/Website.png') center/contain no-repeat !important;
+    border: none !important;
+    filter: sepia(1) saturate(3) hue-rotate(-15deg) brightness(1.1);
+}
+
+body.color-palette-gray .event-page-slider-tick--major {
+    background: rgba(255, 140, 64, 0.85) !important;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.color-palette-gray .event-page-slider-tick--sub {
+    background: rgba(255, 180, 120, 0.55) !important;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Filter match: same green semantics as filter counts */
+body.color-palette-gray .event-page-slider-tick--sub.event-page-slider-tick--filter-hit {
+    background: rgba(76, 175, 80, 0.95) !important;
+    box-shadow: 0 0 6px rgba(76, 175, 80, 0.65) !important;
+}
+
+body.color-palette-gray .event-page-slider-tick--unfinished-slot {
+    background: rgba(244, 67, 54, 0.96) !important;
+    box-shadow: 0 0 7px rgba(244, 67, 54, 0.72) !important;
+}
+
+body.color-palette-gray .event-number-btn {
+    background: rgba(74, 74, 74, 0.9) !important;
+}
+
+body.color-palette-gray .event-number-btn:hover:not(:disabled) {
+    background: rgba(74, 74, 74, 1) !important;
+}
+
+body.color-palette-gray .event-number-btn:disabled,
+body.color-palette-gray .event-number-btn.locked {
+    filter: brightness(0.5) !important; /* Darken the button */
+}
+
+body.color-palette-gray .event-nav-btn {
+    background: rgba(74, 74, 74, 0.9) !important;
+}
+
+body.color-palette-gray .event-nav-btn:hover:not(:disabled) {
+    background: rgba(74, 74, 74, 1) !important;
+}
+
+/* Event Manager Modal */
+body.color-palette-gray .event-item-variant-name,
+body.color-palette-gray .event-item-variant-description {
+    color: var(--secondary-gray) !important;
+}
+
+body.color-palette-gray .event-item-variant-name:hover {
+    color: var(--primary-gray) !important;
+}
+
+/* Panels - Event Slide */
+body.color-palette-gray .event-slide {
+    background: var(--bg-gray-primary);
+}
+
+body.color-palette-gray .event-slide::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+}
+
+body.color-palette-gray .event-slide::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+body.color-palette-gray .event-slide {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+body.color-palette-gray .event-slide-top h2,
+body.color-palette-gray .event-slide-content h2 {
+    color: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .event-slide-scrollable::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+}
+
+body.color-palette-gray .event-slide-scrollable::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+body.color-palette-gray .event-slide-scrollable {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Panels - Filters */
+body.color-palette-gray .filters-panel {
+    background: var(--bg-secondary) !important;
+}
+
+body.color-palette-gray .filters-panel-close:hover {
+    color: var(--accent-primary);
+}
+
+body.color-palette-gray .filter-tab .filter-count,
+body.color-palette-gray .filter-tab.active .filter-count {
+    color: #4caf50 !important; /* Always green on both palettes */
+}
+
+body.color-palette-gray .filter-btn.selected .filter-image-container {
+    background: rgba(27, 94, 32, 0.9) !important; /* Green when selected on both palettes */
+}
+
+body.color-palette-gray .filter-btn .filter-label {
+    background: #707070; /* Light gray background */
+}
+
+body.color-palette-gray .filter-btn.selected .filter-label {
+    background: rgba(76, 175, 80, 0.9) !important; /* Light green for label background */
+}
+
+body.color-palette-gray .filters-actions {
+    border-bottom: 2px solid rgba(var(--accent-primary-rgb), var(--opacity-light));
+}
+
+body.color-palette-gray .filters-confirm-btn {
+    background: rgba(255, 102, 0, 0.4);
+    border-color: #ff6600;
+}
+
+body.color-palette-gray .filters-confirm-btn:hover {
+    background: rgba(255, 102, 0, 0.6);
+    border-color: #ff8833;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.4);
+}
+
+/* Panels - Music */
+body.color-palette-gray .music-panel {
+    background: var(--bg-secondary) !important;
+}
+
+body.color-palette-gray .music-panel-close:hover {
+    color: var(--accent-primary);
+}
+
+body.color-palette-gray .music-title {
+    color: var(--accent-primary);
+}
+
+body.color-palette-gray .volume-slider::-webkit-slider-thumb {
+    background: var(--accent-primary); /* Orange for gray palette */
+}
+
+body.color-palette-gray .volume-slider::-moz-range-thumb {
+    background: var(--accent-primary); /* Orange for gray palette */
+}
+
+body.color-palette-gray .volume-value {
+    color: var(--accent-primary); /* Orange for gray palette */
+}
+
+body.color-palette-gray .music-mute-btn {
+    background: rgba(var(--accent-primary-rgb), var(--opacity-light));
+    border-color: var(--accent-primary);
+}
+
+body.color-palette-gray .music-mute-btn:hover {
+    background: rgba(var(--accent-primary-rgb), 0.5);
+    border-color: var(--accent-primary-hover);
+}
+
+body.color-palette-gray .music-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 102, 0, 0.6); /* Orange for gray palette */
+}
+
+body.color-palette-gray .music-grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 102, 0, 0.8);
+}
+
+body.color-palette-gray .music-grid {
+    scrollbar-color: rgba(255, 102, 0, 0.6) rgba(0, 0, 0, 0.2);
+}
+
+body.color-palette-gray .music-grid-btn .music-label {
+    background: #707070; /* Light gray background */
+}
+
+/* Gray palette: ensure selected music shows green label on both palettes (match filters) */
+body.color-palette-gray .music-grid-btn.selected .music-label {
+    background: rgba(76, 175, 80, 0.9) !important; /* Light green for label background */
+    color: white;
+    font-weight: bold;
+}
+
+body.color-palette-gray .music-actions {
+    border-bottom: 2px solid rgba(255, 102, 0, 0.3); /* Orange for gray palette */
+}
+
+body.color-palette-gray .music-current-song {
+    color: var(--accent-primary); /* Orange for gray palette */
+}
+
+body.color-palette-gray .music-progress-bar::-webkit-slider-thumb {
+    background: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .music-progress-bar::-moz-range-thumb {
+    background: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .music-control-btn.active {
+    background: rgba(255, 102, 0, 0.4);
+    border-color: #ff6600;
+}
+
+body.color-palette-gray .music-control-btn.active:hover {
+    background: rgba(255, 102, 0, 0.6);
+    border-color: #ff8833;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.4);
+}
+
+/* Panels - Events Manage */
+body.color-palette-gray .events-manage-panel {
+    background: #1a1a1a !important;
+}
+
+body.color-palette-gray .events-manage-close:hover {
+    color: #ff6600;
+}
+
+body.color-palette-gray .events-manage-header {
+    border-bottom: 2px solid rgba(255, 102, 0, 0.3);
+}
+
+body.color-palette-gray .events-manage-title {
+    color: #ff6600;
+}
+
+body.color-palette-gray .events-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 102, 0, 0.6);
+}
+
+body.color-palette-gray .events-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 102, 0, 0.8);
+}
+
+body.color-palette-gray .events-list {
+    scrollbar-color: rgba(255, 102, 0, 0.6) rgba(0, 0, 0, 0.2);
+}
+
+body.color-palette-gray .events-pagination-btn {
+    background: rgba(255, 102, 0, 0.3);
+    border-color: rgba(255, 102, 0, 0.6);
+}
+
+body.color-palette-gray .events-pagination-btn:hover:not(:disabled) {
+    background: rgba(255, 102, 0, 0.5);
+    border-color: rgba(255, 102, 0, 0.9);
+}
+
+body.color-palette-gray .events-pagination-input {
+    border-color: rgba(255, 102, 0, 0.6);
+}
+
+body.color-palette-gray .events-pagination-input:focus {
+    border-color: rgba(255, 102, 0, 0.9);
+}
+
+/* Event Items */
+body.color-palette-gray .event-item.multi-event {
+    border-left: 4px solid #ff6600;
+}
+
+body.color-palette-gray .event-item-title {
+    color: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .event-item:hover {
+    border-color: rgba(255, 102, 0, 0.5);
+}
+
+body.color-palette-gray .event-item.drag-over {
+    border-color: #ff6600;
+    background: rgba(255, 102, 0, 0.1);
+}
+
+body.color-palette-gray .event-number-badge {
+    background: rgba(255, 102, 0, 0.9);
+}
+
+body.color-palette-gray .event-number-badge:hover {
+    background: rgba(229, 90, 0, 0.9);
+}
+
+/* Multi-event trapezoid selector: always green (match blue palette) */
+body.color-palette-gray .multi-event-badge {
+    background: #4caf50;
+}
+body.color-palette-gray .multi-event-badge:hover {
+    background: #2e7d32;
+}
+
+/* Event Variants */
+body.color-palette-gray .event-variant-header {
+    border-bottom: 2px solid rgba(var(--accent-primary-rgb), var(--opacity-light));
+}
+
+body.color-palette-gray .event-filters-section h3 {
+    color: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .event-filter-header {
+    color: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .event-filter-tag {
+    background: rgba(255, 102, 0, 0.2); /* Orange for gray palette */
+    color: #ff6600;
+    border: 1px solid rgba(255, 102, 0, 0.3);
+}
+
+/* Event info panel: selected filter tags green on gray (match main filters and music) */
+body.color-palette-gray .event-filter-tag.selected {
+    background: rgba(76, 175, 80, 0.3) !important;
+    color: #4caf50 !important;
+    border-color: #4caf50 !important;
+    font-weight: 600;
+}
+
+body.color-palette-gray .event-sources-section {
+    border-left: 3px solid #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .event-relevant-locations-section {
+    border-left: 3px solid #ff6600; /* match sources */
+}
+
+body.color-palette-gray .event-image-toggle-btn {
+    background: #ff6600; /* Orange for gray palette */
+}
+
+body.color-palette-gray .event-image-toggle-btn:hover {
+    background: #ff8833;
+}
+
+body.color-palette-gray .lookup-city-btn {
+    background: rgba(255, 102, 0, 0.3); /* Orange for gray palette */
+    border: 1px solid rgba(255, 102, 0, 0.6);
+}
+
+body.color-palette-gray .lookup-city-btn:hover {
+    background: rgba(255, 102, 0, 0.5);
+}
+
+body.color-palette-gray .location-type-btn {
+    background: rgba(112, 112, 112, 0.2);
+    border-color: rgba(112, 112, 112, 0.4);
+}
+
+body.color-palette-gray .location-type-btn:hover {
+    background: rgba(112, 112, 112, 0.3);
+    border-color: rgba(112, 112, 112, 0.6);
+}
+
+body.color-palette-gray .location-type-btn.active {
+    background: rgba(112, 112, 112, 0.8);
+    border-color: rgba(112, 112, 112, 1);
+    box-shadow: 0 2px 8px rgba(112, 112, 112, 0.4);
+}
+
+body.color-palette-gray .location-type-btn.active:hover {
+    background: rgba(112, 112, 112, 0.9);
+    box-shadow: 0 4px 12px rgba(112, 112, 112, 0.6);
+}
+
+/* Palette Options */
+body.color-palette-gray .palette-option-btn.active {
+    border-color: #4CAF50; /* Green highlight for active palette (always green) */
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+}

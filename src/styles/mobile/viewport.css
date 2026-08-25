@@ -1,0 +1,934 @@
+/**
+ * Mobile viewport – layout, panels, event-slide, body/html, grids, sidebar.
+ * Split from mobile.css per deslop: Separation of Concerns, Modularity.
+ * Only @media (max-width: 768px) and (max-width: 480px) overrides.
+ */
+
+@media (max-width: 768px) {
+    :root {
+        /* Slightly shorter footer on tall phones to reduce dead space */
+        --footer-height: 60px;
+        /* Include notch safe area in header height on mobile */
+        --header-inner-height: calc(60px + env(safe-area-inset-top));
+        --header-height: calc(60px + env(safe-area-inset-top));
+    }
+
+    header {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    body {
+        /* Match layout.css ≤768; hubs + hex + subbar slant read from `body` */
+        --header-chrome-align-top: 2px;
+        --header-chrome-align-extra: 12px;
+    }
+
+    /* Title badge: keep it fully visible below notch */
+    .header-title-badge {
+        min-width: 0 !important;
+        width: var(--header-badge-outer-w) !important;
+        max-width: unset !important;
+        padding: 0 6px !important;
+    }
+
+    .header-title-badge-logo {
+        max-width: 100% !important;
+        height: 66% !important;
+        max-height: 40px !important;
+    }
+
+    /* Reduce button sizes for mobile vertical displays */
+    .globe-control-btn {
+        width: 60px !important;
+        height: 50px !important;
+        font-size: 12px !important;
+    }
+
+    /* Hide labels on all globe control buttons on mobile - show only icons */
+    .globe-control-btn .header-hub-btn-label,
+    .globe-control-btn .globe-control-btn__label,
+    .globe-control-btn span:not([id$="Icon"]) {
+        display: none !important;
+    }
+
+    /* Center icons in all globe control buttons on mobile */
+    .globe-control-btn {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    .globe-control-btn [id$="Icon"] {
+        margin-right: 0 !important;
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    .page-btn {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 18px !important;
+    }
+
+    /* Dock thumb numerals use pagination-dock mobile-locked slots — not the generic chip size */
+    body:not(.pagination-dock-mobile-locked) .event-number-buttons--thumbs-desktop .event-number-btn,
+    .event-number-buttons:not(.event-number-buttons--thumbs-desktop) .event-number-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+    }
+
+    .dock-globe-rail--center > .globe-control-btn.dock-globe-rail__btn,
+    .dock-globe-rail--right > .globe-control-btn.dock-globe-rail__btn {
+        width: 48px !important;
+        height: 42px !important;
+        font-size: 12px !important;
+    }
+
+    @media (orientation: landscape) {
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn {
+            width: 48px !important;
+            height: 42px !important;
+            font-size: 12px !important;
+        }
+    }
+
+    /* Remove gap from dock rail on mobile */
+    .dock-globe-rail {
+        gap: 8px !important;
+        justify-content: center !important;
+    }
+
+    /* Landscape: keep mode toggles centered above the dock */
+    @media (orientation: landscape) {
+        .dock-globe-rail--left {
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+        }
+    }
+
+    /*
+     * Portrait: mode toggles (World / Codex / Story / Gallery) — top center under header.
+     * Bottom-center placement hid them behind the dock trapezium.
+     */
+    @media (orientation: portrait) {
+        #dockGlobeRailLeft.dock-globe-rail.dock-globe-rail--left,
+        .dock-globe-rail--left {
+            top: var(--mode-dock-rail-top, calc(var(--header-height, 72px) + 6px)) !important;
+            bottom: auto !important;
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%) !important;
+            z-index: 280;
+            display: flex !important;
+            flex-direction: row !important;
+            width: calc(
+                100dvw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) -
+                    clamp(8px, 2vw, 16px)
+            ) !important;
+            max-width: calc(
+                100dvw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) -
+                    clamp(8px, 2vw, 16px)
+            ) !important;
+            min-width: 0 !important;
+            padding-inline: clamp(2px, 0.8vw, 6px);
+            box-sizing: border-box;
+            flex-wrap: nowrap !important;
+            justify-content: stretch !important;
+            gap: clamp(3px, 0.8vw, 6px) !important;
+            transition:
+                top var(--pagination-dock-transition-duration, 0.42s)
+                    var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1));
+        }
+
+        body:has(#paginationDock) .dock-globe-rail--left {
+            bottom: auto !important;
+        }
+
+        /* Labeled mode toggles — single row, equal flex share across full width */
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn {
+            flex: 1 1 0 !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            height: var(--mode-dock-rail-height, 48px) !important;
+            padding: 0 clamp(3px, 1vw, 6px) !important;
+            gap: clamp(2px, 0.6vw, 4px) !important;
+            font-size: clamp(9px, 2.4vw, 11px) !important;
+            line-height: 1.05 !important;
+            letter-spacing: 0.01em;
+            justify-content: center !important;
+        }
+
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn .header-hub-btn-label,
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn .globe-control-btn__label {
+            display: inline-block !important;
+            width: auto !important;
+            height: auto !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            margin-left: 0 !important;
+            white-space: nowrap;
+            max-width: 100%;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn [id$='Icon'] {
+            width: clamp(18px, 4.8vw, 22px) !important;
+            height: clamp(18px, 4.8vw, 22px) !important;
+            min-width: clamp(18px, 4.8vw, 22px) !important;
+            min-height: clamp(18px, 4.8vw, 22px) !important;
+            margin-right: 0 !important;
+            flex-shrink: 0;
+        }
+
+        /* Beat mode-specific min-width rules (Codex etc.) — keep one row on portrait */
+        body.codex-mode-active #dockGlobeRailLeft > #codexToggleViewDev.dock-globe-rail__btn,
+        body.codex-mode-active #dockGlobeRailLeft > #codexLinkFiltersToggle.dock-globe-rail__btn,
+        body.codex-mode-active #dockGlobeRailLeft > #codexTogglePackets.dock-globe-rail__btn,
+        body.codex-mode-active #dockGlobeRailLeft > #codexToggleInfo.dock-globe-rail__btn,
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            width: auto !important;
+            flex-shrink: 1 !important;
+        }
+
+        /*
+         * Story / Gallery: one centered chip — not full-width stretch.
+         */
+        body:has(#storyViewerContainer.story-viewer-container--timeline-mode.active)
+            #dockGlobeRailLeft.dock-globe-rail.dock-globe-rail--left,
+        body:has(#atlasGalleryHost) #dockGlobeRailLeft.dock-globe-rail.dock-globe-rail--left {
+            justify-content: center !important;
+            width: auto !important;
+            max-width: calc(
+                100dvw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) -
+                    clamp(16px, 4vw, 32px)
+            ) !important;
+        }
+
+        body:has(#storyViewerContainer.story-viewer-container--timeline-mode.active)
+            #dockGlobeRailLeft
+            > #storyViewToggle.dock-globe-rail__btn,
+        body:has(#atlasGalleryHost) #dockGlobeRailLeft > #heroBiographyChipStripToggle.dock-globe-rail__btn {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: min(108px, 32vw) !important;
+            max-width: min(168px, 48vw) !important;
+            padding: 0 clamp(8px, 2.4vw, 12px) !important;
+            font-size: clamp(10px, 2.8vw, 12px) !important;
+        }
+
+        body:has(#storyViewerContainer.story-viewer-container--timeline-mode.active)
+            #dockGlobeRailLeft
+            > #storyViewToggle.dock-globe-rail__btn
+            .globe-control-btn__label,
+        body:has(#atlasGalleryHost)
+            #dockGlobeRailLeft
+            > #heroBiographyChipStripToggle.dock-globe-rail__btn
+            .globe-control-btn__label {
+            max-width: min(88px, 26vw) !important;
+            flex: 0 1 auto !important;
+        }
+    }
+
+    /* Keep right dock rail on right side (has 2 buttons) */
+    .dock-globe-rail--right {
+        left: auto !important;
+        right: 42px !important;
+        transform: none !important;
+    }
+
+    /* Hide labels on center/right dock rail — portrait left rail shows labels */
+    .dock-globe-rail--center > .globe-control-btn.dock-globe-rail__btn .header-hub-btn-label,
+    .dock-globe-rail--center > .globe-control-btn.dock-globe-rail__btn .globe-control-btn__label,
+    .dock-globe-rail--center > .globe-control-btn.dock-globe-rail__btn span:not([id$='Icon']),
+    .dock-globe-rail--right > .globe-control-btn.dock-globe-rail__btn .header-hub-btn-label,
+    .dock-globe-rail--right > .globe-control-btn.dock-globe-rail__btn .globe-control-btn__label,
+    .dock-globe-rail--right > .globe-control-btn.dock-globe-rail__btn span:not([id$='Icon']) {
+        display: none !important;
+    }
+
+    @media (orientation: landscape) {
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn .header-hub-btn-label,
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn .globe-control-btn__label,
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn span:not([id$='Icon']) {
+            display: none !important;
+        }
+    }
+
+    /* Center/right (+ landscape left): icon-only chip layout */
+    .dock-globe-rail--center > .globe-control-btn.dock-globe-rail__btn,
+    .dock-globe-rail--right > .globe-control-btn.dock-globe-rail__btn {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    @media (orientation: landscape) {
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn {
+            justify-content: center !important;
+            padding: 0 !important;
+        }
+    }
+
+    .dock-globe-rail--center > .globe-control-btn.dock-globe-rail__btn [id$='Icon'],
+    .dock-globe-rail--right > .globe-control-btn.dock-globe-rail__btn [id$='Icon'] {
+        margin-right: 0 !important;
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    @media (orientation: landscape) {
+        #dockGlobeRailLeft.dock-globe-rail > .globe-control-btn.dock-globe-rail__btn [id$='Icon'] {
+            margin-right: 0 !important;
+            width: 32px !important;
+            height: 32px !important;
+        }
+    }
+
+    /* Page field in trapezoid cap (portrait uses center rail like desktop) */
+    @media (orientation: landscape) {
+    body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-input-container {
+        flex: 0 1 auto !important;
+        width: auto !important;
+        max-width: 280px !important;
+        min-width: auto !important;
+        min-height: 44px !important;
+        padding: 6px 12px 7px !important;
+        gap: 6px !important;
+        border-radius: 8px !important;
+        clip-path: none !important;
+        background: var(--btn-primary-bg) !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+        filter: none !important;
+    }
+
+    /*
+     * Events / Image / Filters: identical 44×44 rounded chips in the page-controls row.
+     * (Previously image + filters used clip-path trapeziums; event manager did not — looked inconsistent and clipped icons.)
+     */
+    .page-controls-row--mobile-only #eventsManageToggle,
+    .page-controls-row--mobile-only #globalImageToggle,
+    .page-controls-row--mobile-only #erasToggle {
+        position: relative !important;
+        inset: auto !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        aspect-ratio: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        border-radius: 8px !important;
+        gap: 0 !important;
+        background: var(--btn-primary-bg) !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+        clip-path: none !important;
+        filter: none !important;
+    }
+
+    /* Hide labels for Events and Filters buttons in page controls row */
+    .page-controls-row--mobile-only #eventsManageToggle .header-hub-btn-label,
+    .page-controls-row--mobile-only #erasToggle .header-hub-btn-label,
+    .page-controls-row--mobile-only #globalImageToggle .header-hub-btn-label,
+    .page-controls-row--mobile-only #eventsManageToggle span:not([id$="Icon"]),
+    .page-controls-row--mobile-only #erasToggle span:not([id$="Icon"]),
+    .page-controls-row--mobile-only #globalImageToggle span:not([id$="Icon"]) {
+        display: none !important;
+    }
+
+    /* Icon sizing for Events and Filters buttons in page controls row */
+    .page-controls-row--mobile-only #eventsManageToggle [id$="Icon"],
+    .page-controls-row--mobile-only #erasToggle [id$="Icon"],
+    .page-controls-row--mobile-only #globalImageToggle [id$="Icon"] {
+        width: 28px !important;
+        height: 28px !important;
+        margin: 0 !important;
+    }
+
+    /* Adjust page label and total font size for smaller container */
+    body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-label,
+    body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-total {
+        font-size: clamp(13px, 3vmin, 16px) !important;
+    }
+
+    body.pagination-dock-mobile-locked:has(#paginationDock) .page-controls-row--mobile-only .page-input {
+        font-size: clamp(15px, 3.5vmin, 18px) !important;
+        width: 3.5rem !important;
+        max-width: 70px !important;
+        min-width: 50px !important;
+        height: 32px !important;
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
+        background: rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /*
+     * Prev/next page + prev/next event in the mobile page-controls row: same 44×44 chip as
+     * events / image / filters (those use id rules above). These four are .globe-control-btn and
+     * otherwise inherit 60×50 from the global mobile .globe-control-btn rule — which misaligns the row.
+     * Scope matches the hub toggles (no body.pagination-dock-mobile-locked) so landscape-wide ≤768
+     * still lines up when controls are moved into this row.
+     */
+    .page-controls-row--mobile-only #prevPageBtn,
+    .page-controls-row--mobile-only #nextPageBtn,
+    .page-controls-row--mobile-only #prevEventBtn,
+    .page-controls-row--mobile-only #nextEventBtn {
+        position: relative !important;
+        inset: auto !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        display: flex !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+        transform: none !important;
+        border-radius: 8px !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+        background: var(--btn-primary-bg) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+        clip-path: none !important;
+        filter: none !important;
+        pointer-events: auto !important;
+        gap: 0 !important;
+        aspect-ratio: 1 !important;
+    }
+
+    /* Prev: neutralize skew from dock styles. Next: keep .icon-flip-h horizontal mirror (dock rail rules don’t apply here). */
+    .page-controls-row--mobile-only #prevPageBtn > *,
+    .page-controls-row--mobile-only #prevEventBtn > * {
+        transform: none !important;
+    }
+
+    .page-controls-row--mobile-only #nextPageBtn [id$='Icon'].icon-flip-h,
+    .page-controls-row--mobile-only #nextEventBtn [id$='Icon'].icon-flip-h {
+        transform: scaleX(-1) !important;
+    }
+
+    .page-controls-row--mobile-only #prevPageBtn [id$='Icon'],
+    .page-controls-row--mobile-only #nextPageBtn [id$='Icon'],
+    .page-controls-row--mobile-only #prevEventBtn [id$='Icon'],
+    .page-controls-row--mobile-only #nextEventBtn [id$='Icon'] {
+        width: 28px !important;
+        height: 28px !important;
+        margin: 0 !important;
+    }
+    }
+
+    /* Hide codex controls on mobile portrait */
+    .codex-toolbar,
+    .codex-visual-panel {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    /* Globe-locked state for map view - same as desktop */
+    .globe-control-btn.globe-locked {
+        opacity: 0.25 !important;
+        pointer-events: none !important;
+        filter: grayscale(0.8) !important;
+        cursor: default !important;
+    }
+
+    .globe-control-btn.bottom-right-btn {
+        width: 60px !important;
+        height: 50px !important;
+        font-size: 12px !important;
+    }
+
+    /* Music and Color Palette – below exit button on mobile (exit is top: 20px, height 50px → start at 80px) */
+    .globe-control-btn.music-btn.bottom-right-btn,
+    .globe-control-btn.color-palette-btn.bottom-right-btn {
+        bottom: auto !important;
+        top: 80px !important;
+        right: 20px !important;
+    }
+    .globe-control-btn.music-btn.bottom-right-btn {
+        right: 90px !important; /* Next to palette (60px width + 10px gap) */
+    }
+    .globe-control-btn.color-palette-btn.bottom-right-btn {
+        right: 20px !important; /* Rightmost, aligned with exit */
+    }
+
+    .palette-option-btn {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .palette-menu {
+        /* Palette menu is positioned dynamically under the palette toggle. */
+        transform: translate(-50%, -20px) !important; /* Start above; keep centered under icon */
+    }
+    .palette-menu.open {
+        transform: translate(-50%, 0) !important; /* Slide down into place */
+    }
+
+    /* Panels: full width, slide in/out from right */
+    .filters-panel,
+    .music-panel,
+    .events-manage-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        right: -100% !important;
+        left: auto !important;
+        top: 60px !important;
+        bottom: var(--footer-height) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-sizing: border-box !important;
+        transition: right 0.3s ease !important;
+        -webkit-transition: right 0.3s ease !important;
+        will-change: right !important;
+    }
+
+    .filters-panel {
+        border-bottom: var(--panel-bottom-accent-border, 5px solid #c93439) !important;
+    }
+
+    .filters-panel.open,
+    .music-panel.open,
+    .events-manage-panel.open {
+        right: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        transition: right 0.3s ease !important;
+    }
+
+    .filters-panel:not(.open),
+    .music-panel:not(.open),
+    .events-manage-panel:not(.open) {
+        right: -100% !important;
+        left: auto !important;
+        transition: right 0.3s ease !important;
+    }
+
+    /* Event manager: hide search/filters block (literal 768px — reliable vs. var() in @media) */
+    .events-manage-panel--toolbar-collapsed #eventsManageControls,
+    .events-manage-panel--toolbar-collapsed .events-manage-controls {
+        display: none !important;
+    }
+
+    /* Event image overlay – top strip (height from event-image-overlay.css vars) */
+    .event-image-overlay {
+        top: var(--event-mobile-image-top, var(--header-height, 60px)) !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: auto !important;
+        height: var(--event-mobile-image-strip-height, min(calc(100vw * 9 / 16), min(44vh, 380px))) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-sizing: border-box !important;
+    }
+
+    .event-image-overlay.slide-open {
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+    }
+
+    .event-image-overlay * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Event slide — stacked below image strip */
+    .event-slide {
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        top: calc(
+            var(--event-mobile-image-top, var(--header-height, 60px))
+            + var(--event-mobile-image-strip-height, min(max(calc(100vw * 9 / 16), 36vh), 48vh))
+        ) !important;
+        bottom: var(--event-mobile-panel-bottom, var(--footer-height)) !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-bottom: var(--panel-bottom-accent-border, 5px solid #c93439) !important;
+        transform: translateY(100%);
+        transition: transform 0.3s ease, top 0.3s ease !important;
+        box-sizing: border-box !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        z-index: var(--event-mobile-info-panel-z, 540) !important;
+    }
+
+    .event-slide.open {
+        transform: translateY(0) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        top: calc(
+            var(--event-mobile-image-top, var(--header-height, 60px))
+            + var(--event-mobile-image-strip-height, min(max(calc(100vw * 9 / 16), 36vh), 48vh))
+        ) !important;
+        bottom: var(--event-mobile-panel-bottom, var(--footer-height)) !important;
+        height: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: var(--event-mobile-info-panel-z, 540) !important;
+    }
+
+    /* Full screen mode when image is hidden on mobile - higher specificity */
+    .event-slide.open.full-screen:not(.event-slide--mobile-full-text) {
+        top: var(--event-mobile-image-top, var(--header-height, 60px)) !important;
+        bottom: var(--event-mobile-panel-bottom, var(--footer-height)) !important;
+        height: auto !important;
+        transition: transform 0.3s ease, top 0.3s ease !important;
+    }
+
+    /* Ensure image overlay is hidden when not open on mobile */
+    .event-image-overlay:not(.open) {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        position: absolute !important;
+    }
+
+    .event-slide-close-cluster {
+        right: 10px !important;
+        left: auto !important;
+    }
+
+    /* Inline description edit buttons left of close cluster */
+    #eventSlideSaveBtn {
+        right: 118px !important;
+        top: 14px !important;
+        height: 34px !important;
+        padding: 0 10px !important;
+        font-size: 13px !important;
+    }
+    #eventSlideEditBtn {
+        right: 188px !important;
+        top: 14px !important;
+        height: 34px !important;
+        padding: 0 10px !important;
+        font-size: 13px !important;
+    }
+
+    .event-slide-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        padding: 15px !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .event-slide-scrollable {
+        flex: 1 !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding-right: 5px !important;
+        margin-bottom: 10px !important;
+        width: 100% !important;
+    }
+
+    /*
+     * Dock + trapezium paint above the panel; pad scroll so description/sources clear the band.
+     */
+    body:has(#paginationDock) .event-slide.open:not(.full-screen) .event-slide-scrollable {
+        --event-mobile-info-dock-scroll-pad: calc(
+            var(--pagination-dock-height, 200px)
+            + var(--side-panel-dock-cut-bottom-lift, 88px)
+            + 12px
+        );
+        padding-bottom: var(--event-mobile-info-dock-scroll-pad) !important;
+        scroll-padding-bottom: var(--event-mobile-info-dock-scroll-pad);
+    }
+
+    .event-slide-era-heading {
+        display: none !important;
+    }
+
+    .event-slide-content .event-slide-title-row,
+    .event-slide-scrollable .event-slide-title-row {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        flex-wrap: wrap !important;
+        margin: 0 0 10px 0 !important;
+        width: 100% !important;
+        padding-right: 40px !important;
+        box-sizing: border-box !important;
+    }
+
+    .event-slide-content h2#eventSlideTitle,
+    .event-slide-scrollable h2#eventSlideTitle {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        max-width: calc(100% - 52px) !important;
+        font-size: 1.5rem !important;
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    .event-slide-content .event-slide-title-row .event-glitch-toggle-btn,
+    .event-slide-scrollable .event-slide-title-row .event-glitch-toggle-btn {
+        flex: 0 0 auto !important;
+        align-self: center !important;
+    }
+
+    .event-slide-content p#eventSlideLocation,
+    .event-slide-scrollable p#eventSlideLocation.event-slide-location {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 0 0 10px 0 !important;
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    .event-slide-content p#eventSlideLocation[style*="display: none"],
+    .event-slide-scrollable p#eventSlideLocation[style*="display: none"] {
+        display: block !important;
+    }
+
+    .event-slide-content p#eventSlideText,
+    .event-slide-scrollable p#eventSlideText {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    .event-slide-bottom {
+        display: none !important;
+    }
+
+    .event-slide-content * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .event-image-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .event-image-container img {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+    }
+
+    .event-slide-content p#eventSlideText {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #e0e0e0 !important;
+        font-size: var(--info-description-font-size-mobile) !important;
+        line-height: 1.6 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        word-wrap: break-word !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+        max-width: 100% !important;
+    }
+
+    /* Float pagination only — dock mode uses event-pagination.css + flex layout */
+    body:not(:has(#paginationDock)) .event-pagination {
+        /* Anchor near footer (like desktop) to avoid huge empty middle space on tall phones */
+        top: auto !important;
+        bottom: calc(var(--footer-height) + 4px) !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        align-items: center;
+        gap: 6px !important;
+    }
+
+    body:not(:has(#paginationDock)) .event-page-slider-row--desktop-only {
+        display: none !important;
+    }
+
+    .page-controls-row {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .event-number-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+    }
+
+    /* Match desktop base.css: keep --desktop-scale so GitHub/narrow tabs match wide localhost (was transform:none → ~1.49× larger). */
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: hidden !important; /* Prevent page scroll; panels/slide handle their own scrolling */
+        transform: scale(var(--desktop-scale)) !important;
+        transform-origin: top left !important;
+        width: var(--desktop-scale-inverse) !important;
+        height: var(--desktop-scale-inverse) !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+    }
+
+    html {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+        height: 100% !important;
+        overflow-y: hidden !important; /* prevent the whole page from scrolling */
+    }
+
+    /* Force header + main + footer to fit in the visible viewport height */
+    .layout-container {
+        flex: none !important;
+        height: calc(100vh - var(--header-height) - var(--footer-height)) !important;  /* fallback */
+        height: calc(100dvh - var(--header-height) - var(--footer-height)) !important; /* modern mobile viewport */
+        overflow: hidden !important;
+    }
+
+    main#content {
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .filters-grid:not(.filters-grid--chip-board),
+    .music-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+    }
+
+    .events-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    @media (max-width: 480px) {
+        .filters-grid:not(.filters-grid--chip-board),
+        .music-grid {
+            grid-template-columns: repeat(4, 1fr) !important;
+        }
+
+        .events-list {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+    }
+
+    .filters-panel-content,
+    .music-panel-content {
+        height: 100% !important;
+        min-height: 100% !important;
+        max-height: 100% !important;
+        padding-bottom: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Skewed manager thumbs paint slightly past the grid cell — allow x so tips aren’t clipped */
+    .events-manage-content {
+        height: 100% !important;
+        min-height: 100% !important;
+        max-height: 100% !important;
+        padding-bottom: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    .filters-panel,
+    .music-panel {
+        overflow-y: hidden !important;
+        overflow-x: hidden !important;
+    }
+
+    .events-manage-panel {
+        overflow-y: hidden !important;
+        overflow-x: visible !important;
+    }
+
+    .filters-panel-content,
+    .music-panel-content {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .events-manage-content {
+        overflow-y: auto !important;
+        overflow-x: visible !important;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phone landscape: wide but short — toolbar collapse when JS adds class (matches events-manage.css) */
+@media (min-width: 769px) and (max-height: 599px) {
+    .events-manage-panel--toolbar-collapsed #eventsManageControls,
+    .events-manage-panel--toolbar-collapsed .events-manage-controls {
+        display: none !important;
+    }
+}

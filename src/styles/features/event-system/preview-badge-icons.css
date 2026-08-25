@@ -1,0 +1,86 @@
+/* Preview badge filter icons — map/globe marker callouts only */
+
+.preview-badge-icons {
+    --preview-badge-main: 52px;
+    --preview-badge-support: 36px;
+    --preview-badge-gap: 5px;
+    --preview-badge-row-gap: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--preview-badge-row-gap);
+    width: auto;
+    min-width: 0;
+}
+
+.preview-badge-icons--compact {
+    --preview-badge-main: 40px;
+    --preview-badge-support: 28px;
+    --preview-badge-gap: 4px;
+    --preview-badge-row-gap: 5px;
+}
+
+.map-hover-callout--globe .preview-badge-icons {
+    --preview-badge-main: 68px;
+    --preview-badge-support: 44px;
+    --preview-badge-gap: 6px;
+    --preview-badge-row-gap: 8px;
+}
+
+.map-hover-callout--globe .preview-badge-icons--compact {
+    --preview-badge-main: 48px;
+    --preview-badge-support: 32px;
+}
+
+.preview-badge-icons__row,
+.preview-badge-icons__main-group,
+.preview-badge-icons__secondary-group,
+.preview-badge-icons__factions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: var(--preview-badge-gap);
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.preview-badge-icons__img {
+    display: block;
+    width: var(--preview-badge-support);
+    height: var(--preview-badge-support);
+    object-fit: cover;
+    border-radius: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.preview-badge-icons__img--main,
+.preview-badge-icons__img--main.preview-badge-icons__img--hero,
+.preview-badge-icons__img--main.preview-badge-icons__img--npc,
+.preview-badge-icons__img--main.preview-badge-icons__img--faction {
+    width: var(--preview-badge-main);
+    height: var(--preview-badge-main);
+    border-radius: 6px;
+}
+
+.preview-badge-icons__img--support,
+.preview-badge-icons__img--secondary {
+    width: var(--preview-badge-support);
+    height: var(--preview-badge-support);
+}
+
+/* Three-column callout: Image | Summary | Badges */
+.map-hover-callout__panel:has(.map-hover-callout__badges) {
+    min-width: 320px;
+    max-width: 480px;
+}
+
+.map-hover-callout--globe .map-hover-callout__panel:has(.map-hover-callout__badges) {
+    min-width: 420px;
+    max-width: 620px;
+}
+
+.map-hover-callout__panel-inner--compact .preview-badge-icons {
+    --preview-badge-row-gap: 4px;
+}

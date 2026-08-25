@@ -1,0 +1,909 @@
+/* DOM flat Earth map (map view lite) — sits above the WebGL canvas, same container as globe */
+
+.map-2d-lite {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    display: none;
+    overflow: hidden;
+}
+
+.map-2d-lite--visible {
+    display: block;
+    pointer-events: auto;
+}
+
+.map-2d-lite__viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    /* If anything peeks past cover math, match deep space instead of UI chrome */
+    background: #050812;
+}
+
+.map-2d-lite__viewport:active {
+    cursor: grabbing;
+}
+
+.map-2d-lite__world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.map-2d-lite__map-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Pattern base layer - always visible at 10% opacity */
+.map-2d-lite__world::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+    background-repeat: repeat;
+    background-size: clamp(720px, 58vw, 1360px) auto;
+    background-position: center center;
+    opacity: 0.1;
+    mix-blend-mode: screen;
+    /* Tint the pattern with palette color */
+    background-color: rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.45);
+    background-blend-mode: screen, normal;
+}
+
+/* Pattern wave layer - adds extra brightness where wave passes */
+.map-2d-lite__world::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+    background-repeat: repeat;
+    background-size: clamp(720px, 58vw, 1360px) auto;
+    background-position: center center;
+    opacity: 0.5;
+    mix-blend-mode: screen;
+    /* Tint the pattern with palette color */
+    background-color: rgb(var(--dock-pattern-tint-rgb, 33, 150, 243) / 0.45);
+    background-blend-mode: screen, normal;
+    /* Animated wave sweep across the map */
+    animation: map-2d-lite-pattern-wave 12.5s linear infinite;
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,0.7) 10%,
+        rgba(255,255,255,1) 50%,
+        rgba(255,255,255,0.7) 90%,
+        transparent 100%
+    );
+    mask-size: 40% 100%;
+    mask-position: -40% 0;
+    mask-repeat: no-repeat;
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,0.7) 10%,
+        rgba(255,255,255,1) 50%,
+        rgba(255,255,255,0.7) 90%,
+        transparent 100%
+    );
+    -webkit-mask-size: 40% 100%;
+    -webkit-mask-position: -40% 0;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* Ensure world is positioned for absolute children */
+.map-2d-lite__world {
+    position: relative;
+}
+
+/* Palette-specific pattern images for map base layer (::before) */
+body.color-palette-blue .map-2d-lite__world::before {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+}
+
+body.color-palette-gray .map-2d-lite__world::before {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Dark.webp');
+}
+
+body.color-palette-crimson .map-2d-lite__world::before {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+}
+
+body.color-palette-nulled .map-2d-lite__world::before {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+}
+
+/* Palette-specific pattern images for wave layer (::after) */
+body.color-palette-blue .map-2d-lite__world::after {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Blue.webp');
+}
+
+body.color-palette-gray .map-2d-lite__world::after {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Dark.webp');
+}
+
+body.color-palette-crimson .map-2d-lite__world::after {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Crimson.webp');
+}
+
+body.color-palette-nulled .map-2d-lite__world::after {
+    background-image: url('../../../assets/images/Background%20Pattern/Pattern Nulled.webp');
+}
+
+/* Pattern wave animation - sweeps from right to left (counter-rotation, matches globe) */
+@keyframes map-2d-lite-pattern-wave {
+    0% {
+        mask-position: 160% 0;
+        -webkit-mask-position: 160% 0;
+    }
+    100% {
+        mask-position: -60% 0;
+        -webkit-mask-position: -60% 0;
+    }
+}
+
+.map-2d-lite__markers {
+    position: absolute;
+    inset: 0;
+}
+
+.map-2d-lite__marker {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    background: transparent;
+}
+
+/* Inner wrapper: grow/shrink animations (WebGL uses markerGrowShrink 300ms). */
+.map-2d-lite__marker-body {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+}
+
+.map-2d-lite__marker-body--grow {
+    animation: map2d-lite-marker-enter 300ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.map-2d-lite__marker-body--exit {
+    animation: map2d-lite-marker-exit 300ms cubic-bezier(0.32, 0, 0.67, 1) forwards;
+}
+
+@keyframes map2d-lite-marker-enter {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes map2d-lite-marker-exit {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(0);
+    }
+}
+
+/* Filled dot — matches MarkerPulseService idle pulse (~±10% via sin, period ~2π/8 s ≈ 785ms). */
+.map-2d-lite__marker-disk {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-sizing: border-box;
+    transform-origin: center center;
+    z-index: 1;
+}
+
+.map-2d-lite__marker-disk--pulse {
+    animation: map2d-lite-marker-breathe 0.785s linear infinite;
+}
+
+/*
+ * With hover wave: brighten center disk like MarkerPulseService._applyMarkerHoverGlow
+ * (intensity ≈ 1 + 0.85 * sqrt(1 - progress) as the ring fades).
+ */
+.map-2d-lite__marker:not(:disabled):hover .map-2d-lite__marker-disk--pulse,
+.map-2d-lite__marker:not(:disabled).map-2d-lite__marker--synthetic-hover .map-2d-lite__marker-disk--pulse {
+    animation:
+        map2d-lite-marker-breathe 0.785s linear infinite,
+        map2d-lite-disk-wave-glow 1.2s linear infinite;
+}
+
+.map-2d-lite__marker:not(:disabled):hover.map-2d-lite__marker--awakening .map-2d-lite__marker-disk--pulse,
+.map-2d-lite__marker:not(:disabled).map-2d-lite__marker--synthetic-hover.map-2d-lite__marker--awakening
+    .map-2d-lite__marker-disk--pulse {
+    animation:
+        map2d-lite-marker-breathe 0.785s linear infinite,
+        map2d-lite-disk-wave-glow-awakening 2.6s linear infinite;
+}
+
+@keyframes map2d-lite-disk-wave-glow {
+    0% {
+        filter: brightness(1.85);
+    }
+    25% {
+        filter: brightness(1.66);
+    }
+    50% {
+        filter: brightness(1.43);
+    }
+    75% {
+        filter: brightness(1.18);
+    }
+    100% {
+        filter: brightness(1);
+    }
+}
+
+@keyframes map2d-lite-disk-wave-glow-awakening {
+    0% {
+        filter: brightness(1.85);
+    }
+    25% {
+        filter: brightness(1.66);
+    }
+    50% {
+        filter: brightness(1.43);
+    }
+    75% {
+        filter: brightness(1.18);
+    }
+    100% {
+        filter: brightness(1);
+    }
+}
+
+@keyframes map2d-lite-marker-breathe {
+    0%,
+    100% {
+        transform: scale(0.9);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ~1.3 scale matches MarkerPulseService hoverScaleMultiplier on WebGL markers */
+.map-2d-lite__marker:not(:disabled):hover,
+.map-2d-lite__marker:not(:disabled).map-2d-lite__marker--synthetic-hover {
+    transform: translate(-50%, -50%) scale(1.3);
+    filter: brightness(1.14);
+    box-shadow: 0 0 22px 6px rgba(var(--map2d-fill-rgb, 255, 102, 0), 0.5);
+}
+
+/*
+ * Hover wave: matches MarkerPulseService default flat pulse — THREE.CircleGeometry disk,
+ * linear scale 1 → maxScale (5.2), opacity 0.9 * sqrt(1 - progress) approximated by keyframe stops.
+ * duration 1200ms matches ring.userData.duration.
+ */
+.map-2d-lite__marker-wave {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 50%;
+    box-sizing: border-box;
+    background: rgba(var(--map2d-pulse-rgb, 255, 170, 0), 0.88);
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+}
+
+.map-2d-lite__marker:not(:disabled):hover .map-2d-lite__marker-wave,
+.map-2d-lite__marker:not(:disabled).map-2d-lite__marker--synthetic-hover .map-2d-lite__marker-wave {
+    animation: map2d-lite-marker-wave 1.2s linear infinite;
+}
+
+@keyframes map2d-lite-marker-wave {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.9;
+    }
+    25% {
+        transform: translate(-50%, -50%) scale(2.05);
+        opacity: 0.78;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(3.1);
+        opacity: 0.636;
+    }
+    75% {
+        transform: translate(-50%, -50%) scale(4.15);
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(5.2);
+        opacity: 0;
+    }
+}
+
+/*
+ * The Awakening: 2600ms ring duration + map-wide max scale from JS (--map2d-wave-max-scale),
+ * matching MarkerPulseService awakening pulse (overshoot ×1.18 to farthest viewport corner).
+ */
+.map-2d-lite__marker:not(:disabled):hover.map-2d-lite__marker--awakening .map-2d-lite__marker-wave,
+.map-2d-lite__marker:not(:disabled).map-2d-lite__marker--synthetic-hover.map-2d-lite__marker--awakening
+    .map-2d-lite__marker-wave {
+    animation: map2d-lite-marker-wave-awakening 2.6s linear infinite;
+}
+
+@keyframes map2d-lite-marker-wave-awakening {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.9;
+    }
+    25% {
+        transform: translate(-50%, -50%)
+            scale(calc(1 + (var(--map2d-wave-max-scale, 5.2) - 1) * 0.25));
+        opacity: 0.78;
+    }
+    50% {
+        transform: translate(-50%, -50%)
+            scale(calc(1 + (var(--map2d-wave-max-scale, 5.2) - 1) * 0.5));
+        opacity: 0.636;
+    }
+    75% {
+        transform: translate(-50%, -50%)
+            scale(calc(1 + (var(--map2d-wave-max-scale, 5.2) - 1) * 0.75));
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(var(--map2d-wave-max-scale, 5.2));
+        opacity: 0;
+    }
+}
+
+.map-2d-lite__marker--locked {
+    cursor: not-allowed;
+    transform: translate(-50%, -50%) scale(0.75);
+}
+
+/* Moon / Mars: size & position from JS (projected WebGL plane); hosts are interactive for markers */
+.map-2d-lite__celestials {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.map-2d-lite__celestial-host {
+    position: absolute;
+    display: none;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: none;
+    border: none;
+    outline: none;
+    pointer-events: auto;
+}
+
+/* Page-turn: squash in (matches marker grow duration; do not strip class until animation ends — see Map2DLiteLayer). */
+.map-2d-lite__celestial-host--enter {
+    animation: map2d-lite-celestial-host-in 300ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+@keyframes map2d-lite-celestial-host-in {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.map-2d-lite__celestial-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    opacity: var(--map2d-celestial-img-opacity, 0.55);
+}
+
+.map-2d-lite__celestial-markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.map-2d-lite__celestial-markers .map-2d-lite__marker {
+    pointer-events: auto;
+}
+
+.map-2d-lite__celestial-host--callout-open {
+    overflow: visible;
+    z-index: 8;
+}
+
+/* Marker hover callout — earth: scaled world; moon/mars/orbit: inside host (tracks panel resize/zoom) */
+.map-hover-callout {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+    overflow: visible;
+}
+
+.map-hover-callout--celestial {
+    z-index: 6;
+}
+
+.map-hover-callout--globe {
+    z-index: 25;
+    --callout-thumb-size: 140px;
+    --callout-stack-thumb-size: 112px;
+    --callout-num-size: 17px;
+    --callout-title-size: 26px;
+    --callout-stack-title-size: 22px;
+    --callout-sub-size: 16px;
+    --callout-hint-size: 14px;
+    --callout-stack-header-size: 13px;
+    --callout-stack-footer-size: 12px;
+    --callout-thumb-radius: 10px;
+    --callout-inner-pad: 14px 16px 14px 14px;
+    --callout-line-width: 5px;
+}
+
+.map-hover-callout__svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.map-hover-callout__line {
+    stroke-width: 3px;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+}
+
+.map-hover-callout__line--draw {
+    animation: map-hover-callout-line-draw 280ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+@keyframes map-hover-callout-line-draw {
+    from {
+        stroke-dashoffset: var(--callout-line-len, 80);
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.map-hover-callout__panel-wrap {
+    position: absolute;
+    z-index: 2;
+}
+
+.map-hover-callout__panel-wrap--waiting {
+    pointer-events: none;
+}
+
+button.map-hover-callout__stack-row {
+    display: block;
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.map-hover-callout__panel {
+    min-width: 160px;
+    max-width: 280px;
+    padding: 0;
+    border: 2px solid;
+    border-radius: 6px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    pointer-events: auto;
+    cursor: default;
+    background-clip: padding-box;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    isolation: isolate;
+}
+
+.map-hover-callout__stack-row:hover,
+.map-hover-callout__stack-row:focus-visible {
+    filter: brightness(1.08);
+    background: rgba(255, 255, 255, 0.06);
+    outline: none;
+}
+
+.map-hover-callout__stack-row:focus-visible {
+    outline: 2px solid var(--callout-border, #2196f3);
+    outline-offset: -2px;
+}
+
+.map-hover-callout__stack-row--solo:hover,
+.map-hover-callout__stack-row--solo:focus-visible {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.map-hover-callout__panel--stack {
+    max-width: 300px;
+}
+
+.map-hover-callout__stack-header {
+    padding: 6px 10px 5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(245, 248, 255, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.map-hover-callout__stack-footer {
+    padding: 5px 10px 6px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(245, 248, 255, 0.62);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.map-hover-callout__stack-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-hover-callout__stack-row:first-of-type {
+    border-top: none;
+}
+
+.map-hover-callout__stack-row--current {
+    box-shadow: inset 3px 0 0 var(--callout-border, #2196f3);
+}
+
+.map-hover-callout__panel-inner--compact {
+    min-height: var(--callout-stack-thumb-size, 40px);
+    --callout-thumb-size: var(--callout-stack-thumb-size, 40px);
+    padding: var(--callout-inner-pad, 5px 8px 5px 6px);
+}
+
+.map-hover-callout__thumb--compact {
+    flex: 0 0 var(--callout-stack-thumb-size, 40px);
+    width: var(--callout-stack-thumb-size, 40px);
+    height: var(--callout-stack-thumb-size, 40px);
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__body {
+    padding: 2px 0;
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__title {
+    font-size: var(--callout-stack-title-size, 10px);
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__num-year {
+    margin-bottom: 2px;
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__num {
+    font-size: var(--callout-num-size, 9px);
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__year,
+.map-hover-callout__panel-inner--compact .map-hover-callout__num-year-sep {
+    font-size: var(--callout-sub-size, 9px);
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__meta,
+.map-hover-callout__panel-inner--compact .map-hover-callout__era {
+    margin-top: 3px;
+    font-size: var(--callout-sub-size, 9px);
+}
+
+.map-hover-callout__panel-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: var(--callout-thumb-size, 52px);
+    padding: var(--callout-inner-pad, 6px 8px 6px 6px);
+    box-sizing: border-box;
+}
+
+.map-hover-callout__panel-inner--no-thumb .map-hover-callout__body {
+    padding: 2px 0;
+}
+
+.map-hover-callout__badges {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    min-width: 0;
+}
+
+.map-hover-callout__badges .preview-badge-icons {
+    margin-top: 0;
+    width: auto;
+}
+
+.map-hover-callout__panel-inner--has-badges {
+    gap: 8px;
+}
+
+.map-hover-callout__panel-inner--has-badges.map-hover-callout__panel-inner--compact {
+    gap: 6px;
+}
+
+.map-hover-callout__thumb {
+    flex: 0 0 var(--callout-thumb-size, 52px);
+    width: var(--callout-thumb-size, 52px);
+    height: var(--callout-thumb-size, 52px);
+    align-self: flex-start;
+    overflow: hidden;
+    border-radius: var(--callout-thumb-radius, 6px);
+    background: rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+}
+
+.map-hover-callout__thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.map-hover-callout__body {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.map-hover-callout__panel-wrap--waiting .map-hover-callout__panel {
+    opacity: 0;
+    transform: scaleY(0);
+}
+
+.map-hover-callout__panel--enter {
+    animation: map-hover-callout-panel-in 300ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+@keyframes map-hover-callout-panel-in {
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* Panel anchor corner where the connector meets the label */
+.map-hover-callout__panel-wrap--anchor-bl {
+    transform: translate(0, -100%);
+    transform-origin: bottom left;
+}
+
+.map-hover-callout__panel-wrap--anchor-br {
+    transform: translate(-100%, -100%);
+    transform-origin: bottom right;
+}
+
+.map-hover-callout__panel-wrap--anchor-tl {
+    transform: translate(0, 0);
+    transform-origin: top left;
+}
+
+.map-hover-callout__panel-wrap--anchor-tr {
+    transform: translate(-100%, 0);
+    transform-origin: top right;
+}
+
+.map-hover-callout__panel-wrap--anchor-bl .map-hover-callout__panel {
+    transform-origin: bottom left;
+}
+
+.map-hover-callout__panel-wrap--anchor-br .map-hover-callout__panel {
+    transform-origin: bottom right;
+}
+
+.map-hover-callout__panel-wrap--anchor-tl .map-hover-callout__panel {
+    transform-origin: top left;
+}
+
+.map-hover-callout__panel-wrap--anchor-tr .map-hover-callout__panel {
+    transform-origin: top right;
+}
+
+.map-hover-callout--globe .map-hover-callout__panel {
+    min-width: 420px;
+    max-width: 580px;
+    border-width: 3px;
+    border-radius: 8px;
+}
+
+.map-hover-callout--globe .map-hover-callout__panel--stack {
+    max-width: 600px;
+}
+
+.map-hover-callout--globe .map-hover-callout__stack-header {
+    padding: 10px 16px 9px;
+    font-size: var(--callout-stack-header-size, 11px);
+}
+
+.map-hover-callout--globe .map-hover-callout__stack-footer {
+    padding: 9px 16px 10px;
+    font-size: var(--callout-stack-footer-size, 10px);
+}
+
+.map-hover-callout--globe .map-hover-callout__title {
+    line-height: 1.2;
+}
+
+.map-hover-callout--globe .map-hover-callout__num-year {
+    margin-bottom: 4px;
+}
+
+.map-hover-callout--globe .map-hover-callout__meta,
+.map-hover-callout--globe .map-hover-callout__era {
+    margin-top: 8px;
+}
+
+.map-hover-callout--globe .map-hover-callout__hint {
+    margin-top: 10px;
+}
+
+.map-hover-callout--globe .map-hover-callout__body {
+    padding: 2px 0;
+}
+
+.map-hover-callout--globe .map-hover-callout__line {
+    stroke-width: var(--callout-line-width, 3px);
+}
+
+.map-hover-callout__num-year {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em 0.45em;
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+
+.map-hover-callout__num-year-flag {
+    flex-shrink: 0;
+    line-height: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+.map-hover-callout__num-year-flag-img {
+    width: 18px;
+    height: auto;
+    border-radius: 2px;
+    display: block;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.map-hover-callout--globe .map-hover-callout__num-year-flag-img {
+    width: 28px;
+    border-radius: 3px;
+}
+
+.map-hover-callout__panel-inner--compact .map-hover-callout__num-year-flag-img {
+    width: 14px;
+}
+
+.map-hover-callout__num-year-sep {
+    font-size: var(--callout-sub-size, 9px);
+    font-weight: 500;
+    opacity: 0.72;
+}
+
+.map-hover-callout__num {
+    font-size: var(--callout-num-size, 9px);
+    font-weight: 700;
+}
+
+.map-hover-callout__year {
+    font-size: var(--callout-sub-size, 9px);
+    font-weight: 500;
+}
+
+.map-hover-callout__title {
+    font-size: var(--callout-title-size, 11px);
+    font-weight: 700;
+    color: #f5f8ff;
+    line-height: 1.25;
+}
+
+.map-hover-callout__variant {
+    font-size: var(--callout-sub-size, 9px);
+    font-weight: 500;
+    color: rgba(220, 228, 240, 0.82);
+    line-height: 1.25;
+    margin-top: 3px;
+}
+
+.map-hover-callout__meta {
+    font-size: var(--callout-sub-size, 9px);
+    font-weight: 500;
+    margin-top: 5px;
+    line-height: 1.2;
+}
+
+.map-hover-callout__era {
+    font-size: var(--callout-sub-size, 9px);
+    font-weight: 500;
+    margin-top: 3px;
+    line-height: 1.2;
+}
+
+.map-hover-callout__hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--callout-hint-size, 8px);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    opacity: 0.72;
+    color: rgba(245, 248, 255, 0.92);
+}
+
+.map-hover-callout__hint::after {
+    content: '→';
+    font-size: 10px;
+    transition: transform 0.15s ease;
+}
+
+.map-hover-callout__stack-row--solo:hover .map-hover-callout__hint,
+.map-hover-callout__stack-row--solo:focus-visible .map-hover-callout__hint {
+    opacity: 1;
+}
+
+.map-hover-callout__stack-row--solo:hover .map-hover-callout__hint::after,
+.map-hover-callout__stack-row--solo:focus-visible .map-hover-callout__hint::after {
+    transform: translateX(2px);
+}
